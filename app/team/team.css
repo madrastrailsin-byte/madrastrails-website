@@ -1,0 +1,232 @@
+.team-workspace ::selection {
+  background-color: #e8d9bb;
+  color: #123c3e;
+}
+
+.team-workspace input::selection,
+.team-workspace textarea::selection {
+  background-color: #e8d9bb;
+  color: #123c3e;
+}
+
+.team-workspace input,
+.team-workspace textarea {
+  caret-color: #123c3e;
+}
+
+/* Team Dashboard: consistent, upright numerals */
+.team-workspace {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+/* Team Dashboard: refined dropdown controls */
+.team-workspace select:not([multiple]) {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 46px 10px 16px;
+  border-radius: 10px;
+  line-height: 22px;
+  text-align: left;
+  text-align-last: left;
+  vertical-align: middle;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23173d3e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px 16px;
+}
+
+.team-workspace table select:not([multiple]) {
+  width: 100%;
+  min-width: 130px;
+  max-width: 180px;
+}
+
+.team-workspace select[aria-label="Filter by status"] {
+  min-width: 160px;
+}
+
+.crm-query-form h1,
+.crm-query-form h2 {
+  font-family: var(--font-catamaran), Arial, sans-serif;
+  font-weight: 600;
+}
+
+.crm-query-form input[type="number"],
+.crm-query-form input[type="date"],
+.crm-query-form input[type="tel"],
+.crm-query-form input[name="phone"] {
+  font-family: var(--font-team-outfit), sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Financial transaction entry */
+.mt-finance-entry {
+  margin: 0 16px 16px;
+  padding: 18px;
+  border: 1px solid #d8d5cd;
+  border-radius: 14px;
+  background: rgba(255,255,255,.35);
+}
+
+.mt-finance-entry h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.mt-finance-fields {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px 16px;
+}
+
+.mt-finance-fields label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.mt-finance-fields input,
+.mt-finance-fields select {
+  width: 100%;
+  min-height: 36px !important;
+  padding: 7px 12px !important;
+  border: 1px solid #d8d5cd;
+  border-radius: 9px;
+  background-color: rgba(255,255,255,.45) !important;
+  color: #292929;
+}
+
+.mt-finance-fields input[type="number"],
+.mt-finance-fields input[type="date"] {
+  font-family: var(--font-team-outfit), sans-serif;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-finance-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.mt-finance-actions button {
+  padding: 7px 20px;
+  border: 1px solid #cbc8c0;
+  border-radius: 999px;
+}
+
+.mt-finance-actions button[type="submit"] {
+  background: #e8e6df;
+}
+
+.mt-finance-message {
+  padding: 8px 18px;
+  font-size: 13px;
+}
+
+.mt-finance-entry [role="alert"] {
+  color: #a04f44;
+  margin-top: 10px;
+}
+
+
+.mt-receipt-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cbc8c0;
+  border-radius: 999px;
+  padding: 5px 13px;
+  background: rgba(255,255,255,.35);
+  font-size: 12px;
+  color: #292929;
+}
+
+.mt-receipt-link:hover {
+  background: #e8e6df;
+}
+
+/* Customer Queries typography */
+.mt-customer-query-table td,
+.mt-customer-query-table td span,
+.mt-customer-query-table td select,
+.mt-customer-query-table td button,
+.mt-customer-query-table td a {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  vertical-align: middle !important;
+  text-align: center !important;
+}
+
+.mt-customer-query-table td select {
+  text-align-last: center;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+}
+
+.mt-customer-query-table td {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+
+/* MT inline customer payments */
+
+.mt-inline-payment {
+  margin-top: 8px;
+  padding: 10px !important;
+  background: transparent !important;
+  border: 1px solid rgba(127,127,127,.25);
+  border-radius: 10px;
+}
+
+.mt-inline-payment h3 {
+  display: none;
+}
+
+.mt-inline-payment .mt-finance-fields {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.mt-inline-payment .mt-finance-fields label {
+  flex: 1 1 110px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.mt-inline-payment .mt-finance-fields label[hidden] {
+  display: none !important;
+}
+
+.mt-inline-payment input,
+.mt-inline-payment select {
+  width: 100%;
+  height: 32px;
+  font-size: 13px;
+}
+
+.mt-inline-payment .mt-finance-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mt-inline-payment .mt-finance-actions button {
+  min-width: 60px;
+  padding: 5px 14px;
+  font-size: 12px;
+}

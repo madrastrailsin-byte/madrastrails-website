@@ -1,0 +1,1316 @@
+.cinema {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #101b1b;
+  color: #f6d68d;
+  font-family: var(--font-catamaran), sans-serif;
+}
+
+.cinema::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: .13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 6%;
+  border-bottom: 1px solid #d6ab5740;
+}
+
+.navigation a:first-child {
+  font: 600 30px var(--font-cormorant-garamond), Georgia, serif;
+}
+
+.navigation a:last-child {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 45px 20px 35px;
+  background:
+    repeating-conic-gradient(
+      from 15deg at 50% 48%,
+      #c43d1620 0deg 12deg,
+      transparent 12deg 25deg
+    ),
+    radial-gradient(ellipse at center, #81331a, #101b1b 72%);
+}
+
+.kicker {
+  letter-spacing: .45em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tamil {
+  color: #ffcb56;
+  margin: 18px 0 0;
+  font-size: clamp(26px, 4vw, 55px);
+  font-weight: 900;
+  transform: rotate(-5deg);
+  text-shadow: 3px 4px #801b0e;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(60px, 12vw, 170px);
+  font-weight: 900;
+  line-height: .85;
+  letter-spacing: -.045em;
+  color: #ffcd53;
+  transform: skew(-7deg) rotate(-3deg);
+  text-shadow:
+    2px 2px #ffedb7,
+    5px 6px #a8220c,
+    9px 10px #711b0e,
+    14px 16px #080b0b;
+}
+
+.title strong {
+  font-size: .78em;
+  color: #ec572d;
+  -webkit-text-stroke: 1px #f8ce66;
+  font-weight: inherit;
+}
+
+.subtitle {
+  margin-top: 36px;
+  font-size: 12px;
+  letter-spacing: .24em;
+  color: #f0dfb8;
+}
+
+.marquee {
+  display: inline-flex;
+  gap: 22px;
+  align-items: center;
+  padding: 10px 25px;
+  margin-top: 25px;
+  border: 2px solid #be924a;
+  outline: 1px dashed #e2b85d;
+  outline-offset: 5px;
+  background: #701d12;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.marquee span {
+  color: #ffd15b;
+  text-shadow: 0 0 10px #ffbc42;
+}
+
+.destinationSection {
+  max-width: 1500px;
+  margin: auto;
+  padding: 35px 6% 65px;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.sectionHeading span {
+  flex: 1;
+  height: 1px;
+  background: #c99b514f;
+}
+
+.sectionHeading h2 {
+  font: 500 32px var(--font-cormorant-garamond), Georgia, serif;
+}
+
+.posters {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 24px;
+}
+
+.poster {
+  position: relative;
+  display: block;
+  min-height: 370px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #cba35c;
+  background: #254b48;
+  box-shadow: 5px 6px 0 #0005;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.poster:nth-child(2) {
+  background: #783e25;
+}
+
+.poster:nth-child(3) {
+  background: #394c2a;
+}
+
+.posterImage {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  transition: transform .6s ease;
+}
+
+.poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 15%, #090f0ec9 65%, #090f0e);
+}
+
+.posterContent {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28px;
+}
+
+.posterContent small {
+  letter-spacing: .2em;
+  font-size: 10px;
+}
+
+.posterTamil {
+  color: #e0a044;
+  font-size: 23px;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+.posterContent h3 {
+  font: 600 clamp(30px,4vw,55px)/1
+    var(--font-cormorant-garamond), Georgia, serif;
+  color: #fff0ca;
+  margin: 4px 0 10px;
+}
+
+.posterContent p {
+  color: #e7dac0;
+}
+
+.explore {
+  display: inline-block;
+  margin-top: 20px;
+  color: #ffcd64;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.poster:is(:hover,:focus-visible) {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px #0007;
+}
+
+.poster:hover .posterImage {
+  transform: scale(1.07);
+}
+
+.footer {
+  padding: 24px;
+  text-align: center;
+  border-top: 1px solid #d6ab5740;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title {
+    animation: titleArrival .7s ease-out both;
+  }
+
+  .marquee span {
+    animation: marqueeLight 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes titleArrival {
+  from { opacity: 0; scale: .92; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes marqueeLight {
+  to { opacity: .5; }
+}
+
+@media (max-width: 767px) {
+  .posters { grid-template-columns: 1fr; }
+  .poster { min-height: 300px; }
+  .marquee { font-size: 10px; gap: 10px; }
+  .sectionHeading h2 { font-size: 26px; }
+}
+
+/* Ghilli — live chase */
+.heroCopy { position:relative; z-index:2; }
+.tamil {
+  color:#88b7ca;
+  background: repeating-linear-gradient(159deg,#437c9f 0%,#a9d3e1 17%,#eff7f7 23%,#639cb5 35%,#386d8a 52%,#c5e2e6 69%,#7ea6b3 81%,#46748c 100%);
+  background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1px #365568;
+  text-shadow:none; filter:drop-shadow(2px 2px 0 #c6dde0) drop-shadow(4px 6px 2px #070e13);
+  font-family:'Tamil MN','Noto Sans Tamil',sans-serif;
+  font-weight:900; letter-spacing:-.065em;
+}
+.chase { position:relative; width:min(100%,560px); height:clamp(240px,32vw,420px); margin:30px auto 0; overflow:hidden; isolation:isolate; image-rendering:pixelated; }
+.chaseMountains,.chaseTrees { position:absolute; inset:0; background-repeat:repeat-x; background-position:0 bottom; }
+.chaseMountains { bottom:16%; background-image:url('/images/retro/ghilli/mountains.png'); background-size:200% 100%; opacity:.93; }
+.chaseTrees { top:30%; bottom:12%; background-image:url('/images/retro/ghilli/trees.png'); background-size:150% 100%; }
+.chaseRoad { position:absolute; inset:82% -5% 0; background:repeating-linear-gradient(168deg,transparent 0 65px,#d6a660 66px 95px,transparent 96px 150px) 0 80%/100% 12px repeat-x,linear-gradient(#9b6a42 0 7%,#574238 7% 100%); }
+.chaseShadow { position:absolute; left:15%; bottom:5%; width:63%; height:8%; background:#0c1112a0; clip-path:polygon(5% 20%,90% 0,100% 70%,10% 100%,0 65%); }
+.chaseCar { position:absolute; width:77%; left:5%; bottom:4%; transform-origin:50% 90%; }
+.chaseCar img { display:block; width:100%; height:auto; image-rendering:pixelated; }
+.wheelFront,.wheelRear { position:absolute; border-radius:50%; background:repeating-conic-gradient(#b39a76 0deg 12deg,#3b342c 12deg 62deg); border:2px solid #554739; }
+.wheelFront { left:68%; top:77%; width:5%; height:14%; }
+.wheelRear { left:90%; top:70%; width:3%; height:10%; }
+.chaseDust { position:absolute; inset:0; }
+.chaseDust b { position:absolute; left:75%; bottom:8%; width:12px; height:12px; background:#c59b63; box-shadow:6px 0 #e4bb7f,-4px 5px #97714a,2px -4px #d0aa72; opacity:0; }
+@media(min-width:1024px) {
+ .hero { display:grid; grid-template-columns:minmax(0,58fr) minmax(0,42fr); align-items:center; padding:45px 3% 35px; }
+ .heroCopy .title { font-size:clamp(60px,9.3vw,150px); }
+ .chase { width:100%; height:clamp(300px,34vw,490px); margin:0; align-self:end; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 94%,transparent); }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .chaseMountains { animation:ghilliMountains 25s linear infinite; }
+ .chaseTrees { animation:ghilliTrees 5s linear infinite; }
+ .chaseRoad { animation:ghilliRoad .9s linear infinite; }
+ .chaseCar { animation:ghilliBounce .36s steps(4) infinite alternate; }
+ .wheelFront,.wheelRear { animation:ghilliWheel .24s linear infinite; }
+ .chaseDust b { animation:ghilliDust 1.2s steps(12) infinite; }
+ .chaseDust b:nth-child(3n+1) { animation-delay:-.2s; bottom:10%; }
+ .chaseDust b:nth-child(3n+2) { animation-delay:-.55s; bottom:5%; }
+ .chaseDust b:nth-child(3n) { animation-delay:-.9s; bottom:14%; }
+ .chaseDust b:nth-child(n+7) { margin-left:17px; width:8px; height:8px; }
+}
+@keyframes ghilliMountains { to { background-position:200% bottom; } }
+@keyframes ghilliTrees { to { background-position:300% bottom; } }
+@keyframes ghilliRoad { to { background-position:150px 80%,0 0; } }
+@keyframes ghilliBounce { from { transform:translateY(0) rotate(-.5deg); } to { transform:translateY(-3px) rotate(.5deg); } }
+@keyframes ghilliWheel { to { transform:rotate(360deg); } }
+@keyframes ghilliDust { 0% {opacity:.7;transform:translate(0,0) scale(.7)} 60% {opacity:.45} 100% {opacity:0;transform:translate(95px,-30px) scale(2.4)} }
+
+/* GHILLI — Immersive cinematic environment */
+
+@media (min-width: 1024px) {
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: block;
+    padding: 45px 3% 65px;
+  }
+
+  .heroCopy {
+    position: relative;
+    width: 58%;
+    z-index: 5;
+  }
+
+  .chase {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    isolation: auto;
+    mask-image: none;
+    pointer-events: none;
+  }
+
+  .chaseMountains {
+    inset: 16% 0 10% 38%;
+    background-size: 1000px 100%;
+    opacity: .8;
+    mask-image: linear-gradient(
+      90deg, transparent, #000 30%
+    );
+  }
+
+  .chaseTrees {
+    inset: 42% -2% 7% 28%;
+    background-size: 760px 100%;
+    mask-image: linear-gradient(
+      90deg, transparent, #000 35%
+    );
+  }
+
+  .chaseRoad {
+    inset: auto -5% 0;
+    height: 13%;
+    background:
+      repeating-linear-gradient(
+        168deg,
+        transparent 0 100px,
+        #b89563 101px 155px,
+        transparent 156px 220px
+      ) 0 65% / 100% 9px repeat-x,
+      linear-gradient(
+        #826249 0 5%,
+        #514138 5% 100%
+      );
+    mask-image: linear-gradient(
+      to bottom, transparent, #000 25%, #000 85%, transparent
+    );
+  }
+
+  .chaseCar {
+    width: 30%;
+    max-width: 480px;
+    left: auto;
+    right: 7%;
+    bottom: 4%;
+    z-index: 3;
+  }
+
+  .chaseShadow {
+    left: auto;
+    right: 9%;
+    bottom: 4%;
+    width: 27%;
+    height: 5%;
+    background: #080d0cb0;
+    filter: blur(5px);
+  }
+
+  .wheelFront,
+  .wheelRear {
+    display: none;
+  }
+
+  .chaseDust {
+    z-index: 2;
+  }
+
+  .chaseDust b {
+    left: 85%;
+    width: 16px;
+    height: 16px;
+    background: #c69b65;
+    box-shadow:
+      8px -4px #d6ae79,
+      -6px 5px #967049,
+      4px -10px #dcb486;
+  }
+}
+
+@media (min-width: 1024px) and
+(prefers-reduced-motion: no-preference) {
+
+  .chaseMountains {
+    animation: landscapeDistance 60s linear infinite;
+  }
+
+  .chaseTrees {
+    animation: landscapeForeground 9s linear infinite;
+  }
+
+  .chaseRoad {
+    animation: landscapeRoad .8s linear infinite;
+  }
+
+  .chaseDust b {
+    animation: landscapeDust 1.6s steps(16) infinite;
+  }
+}
+
+@keyframes landscapeDistance {
+  to { background-position: 1000px bottom; }
+}
+
+@keyframes landscapeForeground {
+  to { background-position: 760px bottom; }
+}
+
+@keyframes landscapeRoad {
+  to { background-position: 220px 65%, 0 0; }
+}
+
+@keyframes landscapeDust {
+  0% {
+    opacity: .65;
+    transform: translate(0,0) scale(.5);
+  }
+  40% {
+    opacity: .4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(130px,-65px) scale(3);
+  }
+}
+
+/* GHILLI — Cinematic refinement */
+
+.navigation .brandLogo {
+  display: block;
+  width: clamp(145px, 13vw, 200px);
+}
+
+.brandLogo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter:
+    grayscale(1)
+    sepia(.25)
+    hue-rotate(155deg)
+    saturate(1.6)
+    drop-shadow(1px 2px 0 #315064)
+    drop-shadow(2px 3px 2px #0009);
+}
+
+.navigation .collectionReturn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 3px double #c49c55;
+  background: #782a18;
+  color: #ffda86;
+  font-weight: 800;
+  letter-spacing: .09em;
+  box-shadow: 3px 4px 0 #070b0b;
+  transition: transform .2s, background .2s;
+}
+
+.collectionReturn:hover {
+  background: #a53b1e;
+  transform: translateY(-2px);
+}
+
+.collectionReturn span {
+  font-size: 20px;
+}
+
+.tamil {
+  background-image: repeating-linear-gradient(
+    157deg,
+    #267c9b 0%,
+    #70b6cf 13%,
+    #c4e0e8 25%,
+    #458ca7 36%,
+    #d4e8e7 48%,
+    #569db2 61%,
+    #225f7b 78%,
+    #9fcedc 92%
+  );
+  -webkit-text-stroke: .7px #294553;
+  font-style: italic;
+  letter-spacing: -.085em;
+  transform: rotate(-5deg) skew(-5deg);
+  filter:
+    drop-shadow(1px 1px 0 #d3e4e8)
+    drop-shadow(2px 3px 0 #294958)
+    drop-shadow(5px 7px 3px #0009);
+}
+
+.posterImage {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .chaseRoad {
+    height: 22%;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 15%,
+      #000 95%,
+      transparent
+    );
+  }
+
+  .chaseShadow {
+    right: 7.5%;
+    bottom: 4%;
+    width: 29%;
+    height: 11%;
+    clip-path: polygon(
+      0 70%, 90% 0,
+      100% 35%, 85% 65%, 10% 100%
+    );
+    background: #090d0d80;
+  }
+
+  .chaseCar {
+    bottom: 3.5%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chaseCar {
+    animation: groundedSuspension .45s steps(4) infinite alternate;
+  }
+}
+
+@keyframes groundedSuspension {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.5px); }
+}
+
+/* GHILLI — Seamless cinematic page */
+
+.navigation {
+  border: 0;
+  position: relative;
+  z-index: 6;
+  padding-block: 20px;
+}
+
+.navigation .brandLogo {
+  position: relative;
+}
+
+.brandLogo img {
+  filter: none;
+  opacity: 0;
+}
+
+.brandLogo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    165deg,
+    #bfe8f4 0%,
+    #4d99bd 26%,
+    #f8d36a 54%,
+    #e5a132 76%,
+    #c84729 100%
+  );
+  mask: url('/images/brand/madrastrails-home-logo.png')
+    center / contain no-repeat;
+  filter: drop-shadow(1px 2px 0 #060e12);
+}
+
+.navigation .collectionReturn {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  color: #ffce63;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-shadow: 2px 2px #983c23;
+}
+
+.collectionReturn:hover {
+  background: none;
+  color: #fff0b7;
+}
+
+.destinationSection {
+  max-width: 1280px;
+  padding-bottom: 70px;
+}
+
+.posters {
+  gap: 28px;
+}
+
+.destinationStory {
+  min-width: 0;
+}
+
+.poster {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #152725;
+}
+
+.destinationArt {
+  aspect-ratio: 320 / 150;
+  overflow: hidden;
+  border-bottom: 1px solid #b992554d;
+}
+
+.poster::before {
+  display: none;
+}
+
+.posterContent {
+  position: relative;
+  inset: auto;
+  padding: 18px 22px 22px;
+}
+
+.posterContent h3 {
+  font-size: clamp(30px, 3vw, 44px);
+}
+
+.posterTamil {
+  width: fit-content;
+  background: linear-gradient(
+    150deg,
+    #b9dfea,
+    #438aa5 36%,
+    #d8eef1 50%,
+    #397089 72%,
+    #a3d0de
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 26px;
+  filter: drop-shadow(1px 2px 0 #203a46);
+}
+
+.destinationReason {
+  margin: 18px 4px 0;
+  color: #d4c5a8;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.footer {
+  display: none;
+}
+
+/* GHILLI — Destination typography refinement */
+
+.posterTamil {
+  background: none;
+  color: #efbd65;
+  -webkit-text-fill-color: #efbd65;
+  font-family: 'Tamil MN', 'Noto Serif Tamil', serif;
+  font-size: 30px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0;
+  text-shadow: 2px 2px 0 #713b24;
+  filter: none;
+  transform: rotate(-3deg);
+  margin: 0 0 12px;
+}
+
+.posterContent {
+  padding: 20px 24px 25px;
+}
+
+.poster {
+  cursor: pointer;
+}
+
+.poster:is(:hover,:focus-visible) {
+  border-color: #f4ca75;
+  box-shadow: 0 8px 24px #d5a34c20;
+}
+
+/* GHILLI — Select your world */
+
+.arcade {
+  position: relative;
+  padding: 55px 6% 65px;
+  background:
+    radial-gradient(ellipse at 50% 35%, #223b36, transparent 75%),
+    #101b1b;
+}
+
+.arcadeHeading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.arcadeHeading small {
+  color: #d3a45a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .32em;
+}
+
+.arcadeHeading h2 {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(34px, 4vw, 62px);
+  line-height: 1.1;
+  font-weight: 900;
+  color: #ffcf68;
+  margin: 12px 0;
+  transform: skew(-6deg);
+  text-shadow: 3px 3px #87331c, 5px 5px #050909;
+}
+
+.arcadeHeading h2 strong {
+  color: #ed683a;
+}
+
+.arcadeHeading p {
+  color: #c1b399;
+  font-size: 15px;
+  letter-spacing: .04em;
+}
+
+.arcadeWorlds {
+  display: flex;
+  width: 100%;
+  max-width: 1380px;
+  min-height: 340px;
+  margin: auto;
+  isolation: isolate;
+}
+
+.arcadeWorld {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 340px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: flex .55s ease, filter .35s ease;
+  color: #ffe9b3;
+  cursor: pointer;
+}
+
+.worldLandscape {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.worldLandscape svg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  transform: scale(1.4);
+  transition: transform .65s ease;
+}
+
+.worldAtmosphere {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 5%,
+    #101b1b20 35%,
+    #101b1be8 82%,
+    #101b1b 100%
+  );
+}
+
+.worldTitle {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 25px;
+  text-align: center;
+  transition: transform .4s ease;
+}
+
+.worldTitle > span {
+  color: #ffce6b;
+  font-family: 'Tamil MN', serif;
+  font-size: 25px;
+  font-weight: 800;
+  text-shadow: 2px 2px #874026;
+}
+
+.worldTitle h3 {
+  font: 900 clamp(30px,3.8vw,55px)/1.1
+    Impact, 'Arial Black', sans-serif;
+  text-transform: uppercase;
+  color: #ffdf87;
+  text-shadow: 3px 3px #87331c, 5px 5px #081011;
+  margin: 8px 0;
+}
+
+.worldTitle p {
+  font-size: 15px;
+  color: #f6e1b5;
+}
+
+.worldReason {
+  position: absolute;
+  inset: auto 12% 16px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #f1e0bc;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .3s ease, transform .4s ease;
+}
+
+.arcadeWorld:is(:hover,:focus-visible) {
+  flex: 1.4;
+}
+
+.arcadeWorld:is(:hover,:focus-visible)
+.worldLandscape svg {
+  transform: scale(1.52);
+}
+
+.arcadeWorld:is(:hover,:focus-visible)
+.worldTitle {
+  transform: translateY(-74px);
+}
+
+.arcadeWorld:is(:hover,:focus-visible)
+.worldReason {
+  opacity: 1;
+  transform: none;
+}
+
+.arcadeWorld:focus-visible {
+  outline: 2px solid #f4ce78;
+  outline-offset: -4px;
+}
+
+.arcadePrompt {
+  text-align: center;
+  color: #d7af64;
+  font-size: 11px;
+  letter-spacing: .25em;
+  font-weight: 800;
+  margin-top: 30px;
+}
+
+.arcadePrompt span {
+  color: #e96d36;
+  margin-inline: 12px;
+}
+
+@media (max-width: 767px) {
+  .arcadeWorlds { flex-direction: column; }
+  .arcadeWorld { min-height: 300px; }
+  .worldTitle { transform: translateY(-65px); }
+  .worldReason { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcadeWorld,
+  .worldLandscape svg,
+  .worldTitle,
+  .worldReason {
+    transition: none;
+  }
+}
+
+/* GHILLI — detailed arcade worlds v2 */
+.arcade {
+  padding: clamp(38px,5vw,72px) 5% 60px;
+  background: radial-gradient(ellipse at 50% 32%, #253e35, transparent 72%), #101b1b;
+}
+.arcadeHeading { margin-bottom: clamp(24px,3vw,42px); }
+.arcadeHeading p { color: #e1c79b; }
+.arcadeWorlds {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(12px,1.4vw,22px);
+  max-width: 1440px;
+  min-height: 0;
+  align-items: start;
+}
+.arcadeWorld {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  transition: transform .3s ease;
+}
+.arcadeWorld:is(:hover,:focus-visible) { transform: translateY(-5px); }
+.worldLandscape {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  aspect-ratio: 560 / 310;
+  overflow: hidden;
+  background: #203e40;
+  border-top: 2px solid #dba752;
+  clip-path: polygon(2% 0,100% 0,98% 100%,0 100%);
+}
+.worldBackground, .worldVehicle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.worldVehicle { z-index: 1; }
+.worldVehicle[data-kind="maldives"] {
+  inset: auto auto 9% 15%;
+  width: 9%;
+  height: auto;
+}
+.worldAtmosphere {
+  z-index: 2;
+  background: linear-gradient(180deg, transparent 60%, #101b1b38 100%);
+}
+.worldWater {
+  position: absolute;
+  z-index: 2;
+  bottom: 6%;
+  left: 12%;
+  right: 12%;
+  height: 23%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.worldWater i {
+  position: absolute;
+  display: block;
+  width: 7%;
+  height: 2px;
+  background: #fff5c1;
+  opacity: .25;
+  box-shadow: 12px 4px #9de2d670;
+}
+.worldWater i:nth-child(1){left:8%;top:15%}
+.worldWater i:nth-child(2){left:35%;top:42%}
+.worldWater i:nth-child(3){left:63%;top:24%}
+.worldWater i:nth-child(4){left:78%;top:75%}
+.worldWater i:nth-child(5){left:20%;top:85%}
+.worldTitle {
+  position: relative;
+  inset: auto;
+  z-index: 3;
+  margin-top: -23px;
+  padding: 0 8px 10px;
+  text-align: center;
+  transition: none;
+}
+.worldTitle > span {
+  display: inline-block;
+  background: #f5c671;
+  color: #702d1e;
+  padding: 3px 16px;
+  font-size: clamp(17px,1.7vw,25px);
+  text-shadow: none;
+  transform: rotate(-3deg);
+  box-shadow: 3px 3px #512f23;
+}
+.worldTitle h3 {
+  font-size: clamp(25px,3.6vw,52px);
+  transform: skew(-6deg);
+  margin: 13px 0 7px;
+}
+.worldTitle p { font-style: italic; color: #f0d8a8; }
+.worldReason {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  transform: none;
+  margin: 5px auto 0;
+  padding: 0 10px;
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c9bda7;
+  transition: color .3s;
+}
+.arcadeWorld:is(:hover,:focus-visible) .worldTitle,
+.arcadeWorld:is(:hover,:focus-visible) .worldReason { transform: none; }
+.arcadeWorld:is(:hover,:focus-visible) .worldReason { color: #fff0cc; }
+.arcadePrompt {
+  display: table;
+  margin: 40px auto 0;
+  padding: 12px 24px;
+  background: #782a18;
+  border: 2px solid #b88946;
+  outline: 1px dashed #dfb364;
+  outline-offset: 4px;
+  color: #ffdc91;
+}
+.arcadePrompt span { color: #ffd269; }
+.navigation .brandLogo .brandTM {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: -12px;
+  color: #f8d36a;
+  font: 700 10px/1 Arial,sans-serif;
+  pointer-events: none;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .worldVehicle[data-kind="maldives"] { animation: arcadeSpeedboat 10s linear infinite; }
+  .worldVehicle[data-kind="sri-lanka"] { animation: arcadeTrain 4s steps(6) infinite alternate; }
+  .worldVehicle[data-kind="thailand"] { animation: arcadeLongtail 5s ease-in-out infinite alternate; }
+  .worldWater i { animation: arcadeGlint 2.4s steps(5) infinite alternate; }
+  .worldWater i:nth-child(even) { animation-delay: -1.2s; }
+}
+@keyframes arcadeSpeedboat { from { transform:translateX(-160%) } to { transform:translateX(740%) } }
+@keyframes arcadeTrain { from { transform:translate(0,0) } to { transform:translate(-1.1%,.3%) } }
+@keyframes arcadeLongtail { from { transform:translate(0,0) } to { transform:translate(1.5%,-.7%) } }
+@keyframes arcadeGlint { from {opacity:.12;transform:translateX(-5px)} to {opacity:.75;transform:translateX(5px)} }
+@media(max-width:767px) {
+  .arcadeWorlds { grid-template-columns: 1fr; gap: 35px; }
+  .worldLandscape { clip-path: none; }
+  .worldTitle h3 { font-size: 38px; }
+  .arcadePrompt { font-size: 10px; padding: 10px 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .arcadeWorld, .worldReason { transition: none; }
+  .arcadeWorld:is(:hover,:focus-visible) { transform: none; }
+}
+
+/* GHILLI — Final cinematic colour and viewport refinement */
+
+.cinema {
+  background: #061b1d;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    min-height: 85svh;
+    display: flex;
+    align-items: center;
+  }
+
+  .arcade {
+    padding-top: 85px;
+    padding-bottom: 65px;
+    scroll-margin-top: 24px;
+  }
+}
+
+.arcade {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #0d2929 0%,
+    #061b1d 70%,
+    #041719 100%
+  );
+}
+
+.marquee,
+.arcadePrompt {
+  background: #681309;
+  border-color: #c89b4d;
+}
+
+.arcadeHeading p {
+  font-style: italic;
+}
+
+.worldTitle > span {
+  background: #c99a35;
+  color: #582719;
+  -webkit-text-fill-color: #582719;
+}
+
+
+/* GHILLI — Balanced second viewport */
+@media (min-width: 1024px) {
+  .arcade {
+    padding-top: 125px;
+    padding-bottom: 25px;
+  }
+}
+
+/* GHILLI — Second viewport fit */
+@media (min-width: 1024px) {
+  .arcade {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .arcadeHeading {
+    margin-bottom: 26px;
+  }
+
+  .arcadePrompt {
+    margin-top: 24px;
+  }
+}
+
+/* GHILLI — Final vertical alignment */
+@media (min-width: 1024px) {
+  .arcade {
+    padding-top: 73px;
+    padding-bottom: 23px;
+  }
+}
+
+/* GHILLI — Unified vintage red accents */
+
+.arcadePrompt {
+  padding: 10px 24px;
+  font-size: 10px;
+  letter-spacing: .18em;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.worldTitle > span {
+  background: #681309;
+  color: #f8d36a;
+  -webkit-text-fill-color: #f8d36a;
+  box-shadow: 3px 3px 0 #350b06;
+}
+
+
+/* GHILLI — Final editorial polish */
+
+.worldTitle > span {
+  scale: .9;
+  transform-origin: center;
+}
+
+@media (min-width: 1024px) {
+  .arcade {
+    padding-top: 63px;
+    padding-bottom: 33px;
+  }
+}
+
+.arcadeHeading p {
+  font-family: var(--font-catamaran), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0;
+  color: #f6e1b5;
+}
+
+/* GHILLI — Custom Tamil typography */
+
+@font-face {
+  font-family: 'GhilliTamil30';
+  src: url('/fonts/ghilli/Bamini_Tamil_30.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GhilliTamil04';
+  src: url('/fonts/ghilli/Bamini_Tamil_04.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GhilliTamil51';
+  src: url('/fonts/ghilli/Bamini_Tamil_51.ttf') format('truetype');
+  font-display: swap;
+}
+
+.tamil {
+  font-family: 'GhilliTamil30', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.worldTitle > span {
+  font-family: 'GhilliTamil04', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.arcadeHeading p {
+  font-family: 'GhilliTamil51', sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+@font-face {
+  font-family: 'GhilliTamil30';
+  src: url('/fonts/ghilli/Bamini_Tamil_30.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GhilliTamil04';
+  src: url('/fonts/ghilli/Bamini_Tamil_04.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GhilliTamil51';
+  src: url('/fonts/ghilli/Bamini_Tamil_51.ttf') format('truetype');
+  font-display: swap;
+}
+
+.tamil {
+  font-family: 'GhilliTamil30', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.worldTitle > span {
+  font-family: 'GhilliTamil04', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.arcadeHeading p {
+  font-family: 'GhilliTamil51', sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+/* GHILLI — Tamil typography refinement */
+
+.tamil {
+  font-size: clamp(72px, 6.5vw, 112px);
+  line-height: 1;
+}
+
+.arcadeHeading > small {
+  position: relative;
+  top: 15px;
+}
+
+.arcadeHeading p {
+  font-weight: 400;
+  -webkit-text-stroke: 0.35px #0a2223;
+}
+
+.worldTitle > span {
+  font-size: 36px;
+  line-height: 1;
+  scale: 1;
+  padding: 9px 18px;
+}
+
+
+/* GHILLI — Compact heading composition */
+
+.arcadeHeading {
+  transform: translateY(20px);
+}
+
+.arcadeHeading p {
+  position: relative;
+  top: -12px;
+}
+
+
+.worldTitle > span {
+  width: fit-content;
+  min-width: 0;
+  padding: 4px 10px;
+  line-height: 1;
+}

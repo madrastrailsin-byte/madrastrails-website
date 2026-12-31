@@ -1,0 +1,235 @@
+
+.scene {
+    width:100%;
+    min-width:0;
+}
+
+.stage {
+    position:relative;
+    aspect-ratio:1.4;
+    isolation:isolate;
+    background:radial-gradient(
+        ellipse at 50% 65%,#FFD74412,transparent 72%
+    );
+}
+
+.work,.holiday {
+    position:absolute;
+    bottom:0;
+    width:49%;
+    height:100%;
+    object-fit:contain;
+    object-position:center bottom;
+    transform-origin:center bottom;
+    filter:drop-shadow(3px 9px 7px #0006);
+}
+
+.work {
+    left:0;
+    animation:workSway 4s ease-in-out infinite;
+}
+
+.holiday {
+    right:0;
+    animation:holidayBounce 3s ease-in-out infinite;
+}
+
+.clock {
+    position:absolute;
+    bottom:1%;
+    left:36%;
+    width:28%;
+    z-index:2;
+    filter:drop-shadow(4px 7px 6px #0006);
+    animation:alarm 6s ease-in-out infinite;
+}
+
+.clock svg,.trail svg {
+    display:block;
+    width:100%;
+}
+
+.hourHand {
+    transform-origin:60px 78px;
+    animation:changeTime 6s ease-in-out infinite;
+}
+
+.trail {
+    position:absolute;
+    inset:0 8% auto;
+    opacity:.35;
+}
+
+.labels {
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    margin-top:12px;
+    font-size:clamp(9px,.8vw,13px);
+    font-weight:900;
+    letter-spacing:.08em;
+    color:#FFF3D9;
+}
+
+.labels strong {color:#FFD744}
+
+@keyframes workSway {
+    0%,100% {transform:rotate(-1deg)}
+    50% {transform:rotate(1deg)}
+}
+
+@keyframes holidayBounce {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-7px) rotate(1deg)}
+}
+
+@keyframes changeTime {
+    0%,40% {transform:rotate(-90deg)}
+    50%,90% {transform:rotate(120deg)}
+    100% {transform:rotate(-90deg)}
+}
+
+@keyframes alarm {
+    0%,40%,60%,100% {transform:rotate(0)}
+    44%,52% {transform:rotate(-3deg)}
+    48%,56% {transform:rotate(3deg)}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .work,.holiday,.clock,.hourHand {animation:none}
+    .hourHand {transform:rotate(-90deg)}
+}
+
+
+/* Original dimensional alarm clock */
+
+.work {
+    left: -5%;
+    width: 46%;
+}
+
+.holiday {
+    right: -5%;
+    width: 46%;
+}
+
+.clock {
+    left: 30%;
+    width: 40%;
+    bottom: 0;
+}
+
+.clockBody {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.realClockHand {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: 52% 52.37%;
+    animation: realTimeChange 6s ease-in-out infinite;
+}
+
+@keyframes realTimeChange {
+    0%,40% { transform: rotate(150deg); }
+    50%,90% { transform: rotate(0deg); }
+    100% { transform: rotate(150deg); }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .realClockHand {
+        animation: none;
+        transform: rotate(150deg);
+    }
+}
+
+
+/* OMR TO OMG — cinematic character composition */
+
+.stage {
+    background:
+        radial-gradient(
+            ellipse at 20% 45%,
+            #A4BBC21C, transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 82% 48%,
+            #1A827B30, transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 50% 72%,
+            #FFD74412, transparent 65%
+        );
+}
+
+.stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%0A%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20680%20420%22%3E%0A%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%23A6BEC8%22%20stroke-width%3D%221.6%22%0Astroke-linecap%3D%22round%22%20opacity%3D%22.24%22%3E%0A%0A%3Crect%20x%3D%2222%22%20y%3D%2286%22%20width%3D%22180%22%20height%3D%22220%22%20rx%3D%228%22/%3E%0A%3Cpath%20d%3D%22M82%2086V306M142%2086V306%0AM22%20158H202M22%20232H202%22/%3E%0A%0A%3Cpath%20d%3D%22M0%20306V225H28V195H58V306%0AM65%20306V174H112V306%0AM122%20306V210H158V306%22/%3E%0A%0A%3Cg%20transform%3D%22translate%2815%2042%29%20rotate%28-12%29%22%3E%0A%3Crect%20width%3D%2255%22%20height%3D%2235%22%20rx%3D%225%22/%3E%0A%3Cpath%20d%3D%22M3%204L27%2022L52%204%22/%3E%0A%3C/g%3E%0A%0A%3Cg%20transform%3D%22translate%28190%20110%29%20rotate%289%29%22%3E%0A%3Crect%20width%3D%2252%22%20height%3D%2237%22%20rx%3D%225%22/%3E%0A%3Cpath%20d%3D%22M10%2012H40M10%2020H32M10%2028H25%22/%3E%0A%3C/g%3E%0A%0A%3C/g%3E%0A%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%23E9BF62%22%0Astroke-width%3D%221.8%22%20opacity%3D%22.40%22%0Astroke-linecap%3D%22round%22%3E%0A%0A%3Ccircle%20cx%3D%22560%22%20cy%3D%2282%22%20r%3D%2233%22/%3E%0A%0A%3Cpath%20d%3D%22M560%2038V24M560%20140V126%0AM516%2082H502M604%2082H618%0AM529%2051L519%2041M591%20113L601%20123%0AM591%2051L601%2041M529%20113L519%20123%22/%3E%0A%0A%3Cpath%20d%3D%22M605%20310Q580%20220%20615%20148%22/%3E%0A%3Cpath%20d%3D%22M615%20148Q553%2090%20536%20151%0AQ580%20130%20615%20148%0AQ595%2082%20644%2091%0AQ624%20116%20615%20148%0AQ661%20104%20678%20150%0AQ646%20137%20615%20148%0AQ671%20159%20650%20201%0AQ641%20168%20615%20148%0AQ565%20156%20574%20199%0AQ588%20167%20615%20148%22/%3E%0A%0A%3Cpath%20d%3D%22M477%20320q18%20-12%2036%200t36%200t36%200%0AM505%20340q18%20-12%2036%200t36%200t36%200%0AM550%20360q18%20-12%2036%200t36%200%22/%3E%0A%0A%3Cpath%20d%3D%22M267%2055V77M256%2066H278%0AM422%20105V127M411%20116H433%22/%3E%0A%0A%3C/g%3E%0A%3C/svg%3E%0A")
+        center / 100% 100% no-repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@media (min-width: 1024px) {
+
+    .scene {
+        width: 112%;
+        margin-left: -12%;
+    }
+
+    .stage {
+        aspect-ratio: 1.45;
+    }
+
+    .work {
+        left: -3%;
+        width: 40%;
+    }
+
+    .holiday {
+        right: -2%;
+        width: 42%;
+    }
+
+    .clock {
+        left: 27%;
+        width: 46%;
+        bottom: -1%;
+    }
+
+    .labels {
+        display: grid;
+        grid-template-columns: 40% 42%;
+        justify-content: space-between;
+        text-align: center;
+        margin-top: 18px;
+    }
+
+    .trail {
+        opacity: .55;
+    }
+}
+
+
+@media (min-width: 1024px) {
+    .work {
+        translate: -30px 0;
+    }
+
+    .holiday {
+        translate: 30px 0;
+    }
+}
+
+
+@media (min-width: 1024px) {
+    .holiday {
+        translate: 45px 0;
+    }
+}

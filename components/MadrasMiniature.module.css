@@ -1,0 +1,99 @@
+.scene { display: none; }
+@media (min-width: 1024px) {
+  :global(.mt-hero-actions):has(> .scene) > :global(button.mt-home-discover-glass),
+  :global(.mt-hero-actions):has(> .scene) > span { display: none !important; }
+  :global(.mt-hero-actions):has(> .scene) {
+    height: 72px;
+    top: 8px;
+    align-items: flex-start;
+  }
+  .scene {
+    display: block;
+    position: relative;
+    flex: none;
+    width: clamp(255px, 24vw, 320px);
+    aspect-ratio: 320 / 100;
+    transform: translateY(-12px);
+    isolation: isolate;
+  }
+  .art { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .dimLamp { filter: brightness(.38) saturate(.5); }
+  .litLamp { animation: madrasTube 9.7s steps(1,end) infinite; }
+  .hotspot {
+    position: absolute;
+    left: 59.6%;
+    top: 52.6%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .hotspot::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid #f6c45c;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    box-shadow: 0 0 7px #ffd66a;
+    pointer-events: none;
+    animation: madrasHotspot 3s ease-out infinite;
+  }
+  .hotspot:hover::after, .hotspot:focus-visible::after { animation: none; opacity: 1; }
+  .hotspot:focus-visible { outline: 2px dashed #f6c45c; outline-offset: 1px; }
+}
+@keyframes madrasTube {
+  0%, 12%, 15%, 41%, 43%, 72%, 76%, 100% { opacity: 1; }
+  13%, 42%, 73% { opacity: .12; }
+  14%, 74% { opacity: .52; }
+}
+@keyframes madrasHotspot {
+  0%, 22% { opacity: .65; transform: translate(-50%, -50%) scale(.85); }
+  70%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.65); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .litLamp, .hotspot::after { animation: none; }
+}
+
+/* SUPERSTAR — PIXEL ARCADE IDLE ANIMATION */
+
+.rajiniStatic {
+  display: none;
+}
+
+.rajiniGlint {
+  opacity: 0;
+  animation: superstarGlint 7s steps(1,end) infinite;
+}
+
+@keyframes superstarGlint {
+  0%, 59%, 65%, 100% { opacity: 0; }
+  60% { opacity: 1; }
+  63% { opacity: .5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rajiniAnimated { display: none; }
+  .rajiniStatic { display: inline; }
+}
+
+
+@media (min-width: 1024px) {
+  .scene {
+    transform: translateY(3px);
+  }
+}
+
+
+@media (min-width: 1024px) {
+  .scene {
+    transform: translateY(18px);
+  }
+}

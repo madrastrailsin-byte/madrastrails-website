@@ -1,0 +1,397 @@
+.workspace { display:grid; gap:24px; margin-top:clamp(30px,5vw,72px); text-align:left; }
+.visa,.forex { position:relative; min-width:0; padding:clamp(20px,4vw,60px); border-radius:20px; scroll-margin-top:6rem; box-shadow:0 9px 0 #173f3718,0 22px 40px #173f371a; }
+.visa { color:#153f3c; background:radial-gradient(ellipse at 12% 0%,#fff08d,transparent 70%),#ffd744; }
+.forex { color:#fff2db; background:radial-gradient(ellipse at 85% 5%,#4e73dc,transparent 75%),#2349a9; }
+.folio { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:10px; font-weight:900; letter-spacing:.12em; border-bottom:1px solid currentColor; padding-bottom:12px; margin-bottom:24px; }
+.visa h2,.forex h2 { font-family:CandyMassDisplay,Impact,Haettenschweiler,'Arial Black',sans-serif; font-size:clamp(44px,7.2vw,114px); line-height:.9; letter-spacing:-.035em; margin:0 0 14px; overflow-wrap:anywhere; }
+.visa h2 em { color:#a92435; }
+.forex h2 em { color:#ffd744; }
+.visaTop { display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(20px,4vw,64px); align-items:center; }
+.controls,.converterFields { display:flex; flex-direction:column; gap:9px; min-width:0; }
+.controls label,.converterFields label { font-size:13px; font-weight:900; }
+.controls input,.controls select,.converterFields input,.converterFields select { width:100%; min-width:0; font:inherit; color:#153f3c; background:#fff8e9; border:1px solid #153f3c55; border-radius:8px; padding:12px; }
+.visaResult { background:#fff7e7; color:#153f3c; padding:clamp(15px,3vw,32px); border-radius:12px; margin-top:24px; }
+.resultTop { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.resultTop h3 { font-size:clamp(25px,4vw,45px); font-weight:900; margin:0; }
+.resultTop button,.swap { border:1px solid currentColor; border-radius:30px; padding:8px 14px; font-weight:800; cursor:pointer; background:transparent; color:inherit; }
+.visaResult p { margin:12px 0; line-height:1.6; }
+.note,.warning,.disclaimer { font-size:13px; line-height:1.5; }
+.warning { background:#ffe3a1; color:#533315; padding:12px; border-radius:8px; }
+.accordion { border-bottom:1px solid #153f3c35; padding:12px 0; }
+.accordion summary,.faq summary { cursor:pointer; font-weight:800; }
+.accordion summary span { font-size:11px; margin-left:10px; color:#a92435; }
+.accordion ul,.accordion ol { padding-left:22px; margin:12px 0; line-height:1.55; }
+.accordion ul { list-style:disc; }.accordion ol { list-style:decimal; }
+.accordion li { margin:5px 0; overflow-wrap:anywhere; }
+.accordion a,.disclaimer a,.visaResult > a { text-decoration:underline; }
+.faq { margin:12px 0; }
+.disclaimer { margin:20px 0 0; }
+.forexIntro { margin-bottom:20px; }
+.scoreboard { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.quote { display:flex; flex-direction:column; gap:5px; text-align:left; min-width:0; padding:clamp(12px,2vw,22px); border-radius:10px; background:#fff3db; color:#203e76; border:2px solid transparent; cursor:pointer; }
+.quote:nth-child(3n+2) { background:#f5a3bc; color:#762448; }.quote:nth-child(3n+3) { background:#c7e977; color:#214735; }
+.quote[aria-pressed=true] { border-color:currentColor; outline:2px solid #fff3db; outline-offset:2px; }
+.quote > span { font-weight:900; font-size:18px; }.quote b { font-family:CandyMassDisplay,Impact,'Arial Black',sans-serif; font-size:clamp(22px,3vw,46px); line-height:1; font-weight:900; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }.quote small { font-size:11px; line-height:1.35; }
+.converter { display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:clamp(16px,4vw,44px); background:#f5a3bc; color:#702343; padding:clamp(16px,3vw,36px); border-radius:12px; margin-top:22px; }
+.converterCopy small { font-size:10px; font-weight:900; letter-spacing:.1em; }.converterCopy h3 { font-family:CandyMassDisplay,Impact,'Arial Black',sans-serif; font-size:clamp(36px,6vw,80px); line-height:.92; margin:12px 0; letter-spacing:-.03em; }
+.swap { align-self:flex-start; font-size:12px; }
+.total { background:#702343; color:#fff3db; border-radius:8px; padding:14px; display:flex; flex-direction:column; gap:5px; }.total small { font-size:10px; font-weight:800; }.total strong { font-size:clamp(19px,3vw,35px); font-weight:900; overflow-wrap:anywhere; }
+.enquiry { color:#153f3c; background:#fff7e7; padding:clamp(12px,2vw,22px); margin-top:20px; border-radius:10px; }
+.workspace :is(button,input,select,summary,a):focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .quote { transition:translate .25s ease; }.quote:hover { translate:0 -4px; } }
+@media (max-width:760px) { .visaTop,.converter { grid-template-columns:1fr; }.scoreboard { grid-template-columns:repeat(2,minmax(0,1fr)); }.folio { font-size:9px; }.workspace { gap:16px; } }
+
+
+/* CANDY SPORT — PRECISION POLISH */
+
+.workspace .forexIntro {
+    margin-bottom: 24px;
+}
+
+.workspace .disclaimer {
+    margin-top: 22px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.workspace .converterFields input,
+.workspace .converterFields select,
+.workspace .controls input,
+.workspace .controls select {
+    min-height: 48px;
+}
+
+.workspace .quote small {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.workspace .enquiry {
+    padding: 20px;
+}
+
+@media (max-width: 760px) {
+    .workspace .quote {
+        padding: 12px;
+    }
+
+    .workspace .quote small {
+        font-size: 11px;
+    }
+}
+
+
+/* CANDY SPORT V2 — COMPACT TRAVEL TOOLS */
+.workspace { gap: 18px; margin-top: 24px; }
+.workspace .visa,.workspace .forex { padding: clamp(20px,3vw,42px); box-shadow: 0 5px 0 #173f3718; }
+.workspace .folio { border: 0; padding: 0; margin-bottom: 16px; }
+.workspace .visa h2,.workspace .forex h2 { font-size: clamp(42px,5.4vw,86px); margin-bottom: 12px; line-height: .95; }
+.workspace .visaTop { gap: clamp(16px,3vw,40px); }
+.workspace .forex { background: #fffaf0; color: #173d38; }
+.workspace .forex h2 em { color: #a92435; }
+.workspace .forexIntro { margin-bottom: 16px; }
+.workspace .scoreboard { gap: 8px; }
+.workspace .quote { padding: 12px 16px; gap: 3px; border-radius: 8px; background: #e5edf9; color: #203e76; }
+.workspace .quote:nth-child(3n+2) { background: #f7dce4; color: #762448; }
+.workspace .quote:nth-child(3n+3) { background: #e6f2bb; color: #214735; }
+.workspace .quote[aria-pressed=true] { outline: 2px solid currentColor; outline-offset: 1px; }
+.workspace .quote b { font-family: var(--body,Arial,sans-serif); font-size: clamp(25px,2.7vw,41px); font-weight: 800; letter-spacing: -.025em; line-height: 1.12; }
+.workspace .quote small { font-size: 12px; line-height: 1.35; }
+.workspace .converter { margin-top: 16px; padding: clamp(16px,2.5vw,28px); grid-template-columns: .7fr 1.3fr; background: #f5a3bc; gap: 20px; }
+.workspace .converterCopy h3 { font-size: clamp(35px,4.5vw,68px); }
+.workspace .swap,.workspace .resultTop button { font-family: var(--body,Arial,sans-serif); font-weight: 800; font-size: 14px; }
+.workspace .enquiry { background: #fff3d9; color: #153f3c; padding: 16px; }
+.workspace .enquiry :is(a,button) { color: #153f3c !important; }
+.workspace .enquiry :is(input,select,textarea) { color: #153f3c; background: #fff8e9; }
+.workspace .disclaimer { margin-top: 14px; }
+@media (max-width:760px) { .workspace .converter { grid-template-columns: 1fr; } .workspace .quote { padding: 10px; } }
+
+/* CANDY V2 — SMALL FOREX ATTRIBUTION */
+.workspace .forex .disclaimer {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #48605a;
+}
+.workspace .forex .disclaimer a { color: inherit; }
+
+
+/* CANDY REFINEMENT 01 — FORM CONTROL DESIGN */
+.workspace :is(.controls,.converterFields) { gap: 11px; align-items: stretch; }
+.workspace :is(.controls,.converterFields) label {
+  font: 800 clamp(16px,1.35vw,21px)/1.15 var(--body, Arial, sans-serif);
+  text-transform: uppercase; letter-spacing: .025em; margin: 2px 0 0;
+}
+.workspace :is(.controls,.converterFields) :is(input,select) {
+  font: 700 clamp(16px,1.4vw,22px)/1.2 var(--body, Arial, sans-serif);
+  color: #153f3c; background-color: #fff3d9;
+  width: 100%; min-width: 0; min-height: 50px;
+  padding: 12px 16px; border: 2px solid #153f3c;
+  border-radius: 12px; box-shadow: 0 3px 0 #153f3c20;
+  margin: 0; text-align: left; box-sizing: border-box;
+}
+.workspace :is(.controls,.converterFields) input::placeholder { color: #536c64; opacity: 1; }
+.workspace .converterFields select {
+  appearance: none; padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12' viewBox='0 0 18 12'%3E%3Cpath d='M2 2l7 7 7-7' fill='none' stroke='%23702343' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+  background-size: 15px 10px; cursor: pointer;
+  border-color: #702343; color: #702343;
+}
+.workspace .converterFields input { border-color: #702343; color: #702343; font-variant-numeric: tabular-nums; }
+.workspace .countryPicker { position: relative; min-width: 0; }
+.workspace .countryField { position: relative; }
+.workspace .countryField input { padding-right: 48px; }
+.workspace .countryToggle {
+  position: absolute; inset: 2px 2px 2px auto; width: 44px; height: auto;
+  background: transparent; border: 0; border-radius: 0 10px 10px 0;
+  display: grid; place-items: center; cursor: pointer; color: #153f3c;
+}
+.workspace .countryToggle::before {
+  content: ''; width: 10px; height: 10px; border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+.workspace .countryToggle[aria-expanded=true]::before { transform: translateY(2px) rotate(225deg); }
+.workspace .countryOptions {
+  position: absolute; z-index: 10; top: calc(100% + 7px); inset-inline: 0;
+  max-height: 250px; overflow-y: auto; overscroll-behavior: contain;
+  border: 2px solid #153f3c; border-radius: 12px; background: #fff3d9;
+  padding: 5px; color: #153f3c; box-shadow: 0 8px 0 #153f3c25;
+}
+.workspace .countryOptions[hidden] { display: none; }
+.workspace :is(.countryOption,.noCountries) {
+  font: 700 17px/1.25 var(--body, Arial, sans-serif);
+  border-radius: 7px; padding: 10px 12px; text-align: left;
+}
+.workspace .countryOption { cursor: pointer; }
+.workspace .countryOption:is(:hover,[data-active=true],[aria-selected=true]) { color: #153f3c; background: #c7e977; }
+.workspace :is(.swap,.resultTop button) {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  align-self: flex-start; width: fit-content; max-width: 100%; min-height: 40px;
+  padding: 9px 15px; font: 800 14px/1.15 var(--body, Arial, sans-serif);
+  border: 1.5px solid currentColor; border-radius: 999px;
+}
+.workspace .total strong { font-family: var(--body, Arial, sans-serif); font-variant-numeric: tabular-nums; font-weight: 800; }
+
+
+/* CANDY REFINEMENT 01B — THEMED CURRENCY MENU */
+.workspace .currencyPicker { position: relative; min-width: 0; }
+.workspace .currencyTrigger {
+  width: 100%; min-height: 50px; padding: 11px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #fff3d9; color: #702343; border: 2px solid #702343;
+  border-radius: 12px; box-shadow: 0 3px 0 #70234325;
+  text-align: left; cursor: pointer; font: 700 clamp(16px,1.4vw,22px)/1.2 var(--body,Arial,sans-serif);
+}
+.workspace .currencyTrigger > span { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.workspace :is(.currencyTrigger,.currencyOption) b {
+  font: 400 clamp(17px,1.5vw,23px)/1 var(--sport,CandyMassDisplay,Impact,sans-serif);
+  letter-spacing: .045em; flex: 0 0 auto;
+}
+.workspace .currencyTrigger i {
+  width: 11px; height: 11px; flex: 0 0 auto; border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg); margin-right: 3px;
+}
+.workspace .currencyTrigger[aria-expanded=true] i { transform: translateY(2px) rotate(225deg); }
+.workspace .currencyTrigger:disabled { cursor: default; opacity: .65; }
+.workspace .currencyOptions {
+  position: absolute; z-index: 20; inset-inline: 0; top: calc(100% + 6px);
+  padding: 5px; background: #fff3d9; color: #702343; border: 2px solid #702343;
+  border-radius: 12px; box-shadow: 0 6px 0 #70234325;
+  max-height: 260px; overflow-y: auto; overscroll-behavior: contain;
+}
+.workspace .currencyOptions[hidden] { display: none; }
+.workspace .currencyOption {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border-radius: 7px; font: 700 17px/1.2 var(--body,Arial,sans-serif); cursor: pointer;
+}
+.workspace .currencyOption b { min-width: 3ch; }
+.workspace .currencyOption[aria-selected=true] { background: #f5a3bc; }
+.workspace .currencyOption:is(:hover,[data-active=true]) { background: #702343; color: #fff3d9; }
+
+
+/* CANDY REFINEMENT 01C — CURRENCY OPTICAL ALIGNMENT */
+.workspace .currencyTrigger > span,
+.workspace .currencyOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.workspace :is(.currencyTrigger > span,.currencyOption) > :is(b,span) {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  line-height: 1.15;
+  margin: 0;
+  padding: 0;
+}
+.workspace :is(.currencyTrigger > span,.currencyOption) > b {
+  transform: translateY(-.035em);
+  flex: 0 0 auto;
+}
+.workspace :is(.currencyTrigger > span,.currencyOption) > span {
+  transform: translateY(.055em);
+  min-width: 0;
+}
+
+/* CANDY DESK COMPACT START */
+
+.workspace[data-desk-compact] .visa,
+.workspace[data-desk-compact] .forex {
+  padding: clamp(16px, 2vw, 28px);
+  border-radius: 14px;
+  min-width: 0;
+}
+
+.workspace[data-desk-compact] .folio {
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.workspace[data-desk-compact] .visa h2,
+.workspace[data-desk-compact] .forex h2 {
+  font-size: clamp(35px, 4vw, 60px);
+  margin-bottom: 6px;
+}
+
+.workspace[data-desk-compact] .forexIntro {
+  margin-bottom: 10px;
+}
+
+.workspace[data-desk-compact] .disclaimer {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.workspace[data-desk-compact] .scoreboard {
+  gap: 7px;
+}
+
+.workspace[data-desk-compact] .quote {
+  padding: 10px 12px;
+  gap: 2px;
+  min-width: 0;
+}
+
+.workspace[data-desk-compact] .quote b {
+  font-size: clamp(22px, 2.2vw, 34px);
+}
+
+.workspace[data-desk-compact] .quote > span {
+  font-size: 15px;
+}
+
+.workspace[data-desk-compact] .quote small {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.workspace[data-desk-compact] .converter {
+  margin: 0;
+  padding: 16px;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-content: start;
+}
+
+.workspace[data-desk-compact] .converterCopy h3 {
+  font-size: clamp(26px, 2.5vw, 40px);
+  margin: 5px 0;
+}
+
+.workspace[data-desk-compact] .converterCopy h3 br {
+  display: none;
+}
+
+.workspace[data-desk-compact] .converterFields {
+  gap: 5px;
+}
+
+.workspace[data-desk-compact] .converterFields label,
+.workspace[data-desk-compact] .controls label {
+  font-size: 15px;
+  margin: 0;
+}
+
+.workspace[data-desk-compact] .converterFields input,
+.workspace[data-desk-compact] .converterFields select,
+.workspace[data-desk-compact] .controls input,
+.workspace[data-desk-compact] .controls select {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 16px;
+}
+
+.workspace[data-desk-compact] .swap {
+  font-size: 12px;
+  padding: 7px 12px;
+  min-height: 36px;
+}
+
+.workspace[data-desk-compact] .total {
+  padding: 10px 14px;
+  gap: 3px;
+}
+
+.workspace[data-desk-compact] .total strong {
+  font-size: 28px;
+}
+
+.workspace[data-desk-compact] .enquiry {
+  margin-top: 10px;
+  padding: 12px;
+}
+
+/* Desktop: rates and converter side by side. */
+@media (min-width: 1000px) {
+  .workspace[data-desk-compact] .forex {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 12px 18px;
+    align-items: start;
+  }
+
+  .workspace[data-desk-compact] .forex > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .workspace[data-desk-compact] .forex > .scoreboard {
+    grid-column: 1;
+    grid-row: 3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-self: stretch;
+  }
+
+  .workspace[data-desk-compact] .forex > .converter {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: stretch;
+  }
+
+  .workspace[data-desk-compact] .forexIntro {
+    grid-row: 2;
+  }
+
+  .workspace[data-desk-compact] .folio {
+    grid-row: 1;
+  }
+
+  .workspace[data-desk-compact] .visaTop {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .workspace[data-desk-compact] .scoreboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace[data-desk-compact] .converter {
+    margin-top: 12px;
+  }
+}
+
+/* CANDY DESK COMPACT END */

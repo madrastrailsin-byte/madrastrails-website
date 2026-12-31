@@ -1,0 +1,3153 @@
+/* MADRAS UNDERGROUND — EDITORIAL SYSTEM */
+
+.hq {
+    --paper: #f4edde;
+    --ink: #172d29;
+    --red: #b52636;
+    --blue: #2347c4;
+    --yellow: #ffd744;
+    --heavy: 'Arial Black', Arial, Helvetica, sans-serif;
+    --editorial: Georgia, 'Times New Roman', serif;
+    --body: var(--font-catamaran, Arial), Arial, sans-serif;
+
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    overflow: hidden;
+}
+
+.hq * {
+    box-sizing: border-box;
+}
+
+.hq h1,
+.hq h2,
+.hq h3,
+.hq p {
+    margin: 0;
+}
+
+.hq h1,
+.hq h2 {
+    font-family: var(--heavy);
+    font-weight: 900;
+    letter-spacing: -.065em;
+    line-height: .98;
+}
+
+.hq h1 em,
+.hq h2 em {
+    display: inline-block;
+    font-family: var(--editorial);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -.055em;
+    transform: none;
+}
+
+.hq p {
+    font-size: clamp(16px,1.25vw,20px);
+    line-height: 1.48;
+}
+
+.identity,
+.founders,
+.execution {
+    width: 100%;
+    max-width: 1750px;
+    margin-inline: auto;
+    padding-inline: 5%;
+}
+
+.identity {
+    padding-top: 65px;
+    padding-bottom: 18px;
+}
+
+.pageLabel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    font-size: 11px;
+    letter-spacing: .17em;
+    font-weight: 800;
+}
+
+.pageLabel span:last-child {
+    color: var(--red);
+}
+
+.heroKicker,
+.miniLabel,
+.chapter {
+    display: block;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .14em;
+}
+
+/* 01 — CAMPAIGN COVER */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.25fr .85fr;
+    align-items: stretch;
+    gap: 22px;
+    padding: 0;
+    min-height: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+}
+
+.heroCopy {
+    min-width: 0;
+    padding: 10px 0 16px;
+}
+
+.heroKicker {
+    color: var(--red);
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(48px,6.2vw,105px);
+    line-height: .95;
+}
+
+.hero h1 em {
+    color: var(--red);
+    font-size: 1.02em;
+    margin-top: 6px;
+}
+
+.hero h2 {
+    font-family: var(--body);
+    font-size: clamp(22px,2.1vw,34px);
+    font-weight: 850;
+    letter-spacing: -.025em;
+    margin: 20px 0 8px;
+}
+
+.heroCopy p {
+    max-width: 58ch;
+    font-size: clamp(16px,1.25vw,21px);
+}
+
+.heroArt {
+    position: relative;
+    min-height: 300px;
+    align-self: stretch;
+    overflow: hidden;
+    isolation: isolate;
+    background: #a83a31;
+    border-radius: 2px 55px 2px 2px;
+}
+
+.cityPhoto {
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(1.04) contrast(1.03);
+}
+
+.cityWash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,#101b1be8,transparent 48%
+    );
+}
+
+.cityIdentity {
+    position: absolute;
+    z-index: 2;
+    bottom: 19px;
+    left: 23px;
+    right: 20px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    column-gap: 12px;
+    color: var(--paper);
+}
+
+.cityOverline {
+    grid-column: 1 / -1;
+    color: var(--yellow);
+    font-size: 10px;
+    letter-spacing: .17em;
+    font-weight: 900;
+}
+
+.cityIdentity strong {
+    grid-row: span 2;
+    font: 900 clamp(65px,8vw,125px)/.95 var(--heavy);
+    letter-spacing: -.09em;
+}
+
+.cityName {
+    font: italic 400 clamp(24px,3vw,48px)/1 var(--editorial);
+    color: var(--yellow);
+}
+
+.citySignature {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+
+/* 02 — UNEVEN EDITORIAL COMPOSITION */
+
+.differenceGrid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr .9fr;
+    gap: 12px;
+    margin-top: 18px;
+    align-items: stretch;
+}
+
+.personal,
+.sorted,
+.clear {
+    position: relative;
+    min-width: 0;
+    padding: clamp(19px,2vw,30px);
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.personal {
+    background: var(--blue);
+    color: var(--paper);
+    border-radius: 2px 2px 30px 2px;
+}
+
+.sorted {
+    background: var(--yellow);
+    color: var(--ink);
+    border-radius: 2px 30px 2px 2px;
+}
+
+.clear {
+    background: var(--red);
+    color: var(--paper);
+}
+
+.differenceGrid h2 {
+    font-size: clamp(25px,2.75vw,45px);
+    margin: 15px 0 12px;
+}
+
+.personal h2 {
+    font-size: clamp(32px,3.4vw,55px);
+}
+
+.personal h2 em {
+    color: var(--yellow);
+}
+
+.personal strong {
+    display: block;
+    font-size: clamp(15px,1.1vw,18px);
+    margin: 0 0 8px;
+    line-height: 1.35;
+}
+
+.differenceGrid p {
+    font-size: clamp(14px,1.05vw,17px);
+}
+
+.serviceTags,
+.routeGraphic,
+.ribbon,
+.connector,
+.globe,
+.stamp,
+.brandSticker {
+    display: none;
+}
+
+/* 03 — EDITORIAL SECTION TITLES */
+
+.founders,
+.execution {
+    padding-top: 32px;
+    padding-bottom: 18px;
+}
+
+.sectionHead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 21px;
+}
+
+.chapter {
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.sectionHead h2 {
+    font-size: clamp(38px,5.1vw,82px);
+}
+
+.sectionHead h2 em {
+    font-size: .68em;
+    color: var(--red);
+    margin-top: 4px;
+}
+
+.sectionHead p {
+    font-size: clamp(15px,1.2vw,19px);
+    max-width: 32ch;
+}
+
+/* 04 — THE PEOPLE */
+
+.founderGrid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: stretch;
+    gap: 24px;
+}
+
+.profile {
+    --dark: #38214f;
+    --bright: #d9b5eb;
+    --profileInk: #38214f;
+    --accent: #e8cbff;
+
+    min-width: 0;
+    background: transparent;
+    color: var(--ink);
+    border-radius: 0;
+    overflow: visible;
+}
+
+.profile[data-person="geetha"] {
+    --dark: #73262a;
+    --bright: #ed8b71;
+    --profileInk: #73262a;
+    --accent: #ffd4c5;
+}
+
+.profile[data-person="sree"] {
+    --dark: #60400a;
+    --bright: #e5b338;
+    --profileInk: #60400a;
+    --accent: #fff0bc;
+}
+
+.profile[data-person="subi"] {
+    --dark: #174f3e;
+    --bright: #80c2a2;
+    --profileInk: #174f3e;
+    --accent: #daefbd;
+}
+
+.founderGrid .profile {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+/* 05 — PRINT CAMPAIGN PORTRAITS */
+
+.portrait {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    container-type: inline-size;
+    background: var(--bright);
+    height: clamp(270px,26vw,410px);
+    border-radius: 0 35px 0 0;
+}
+
+.profile[data-person="geetha"] .portrait {
+    border-radius: 35px 0 0 0;
+}
+
+.landscape,
+.portraitTexture,
+.portraitWash,
+.portraitShape,
+.portraitTag,
+.profileNumber {
+    display: none !important;
+}
+
+.portrait .bigName {
+    position: absolute;
+    z-index: 1;
+    inset: 10% 3% auto;
+    width: 94%;
+    height: auto;
+    color: var(--dark);
+    font-family: var(--heavy);
+    font-weight: 900;
+    font-size: clamp(54px,15.8cqw,145px);
+    letter-spacing: -.085em;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 1;
+}
+
+.portraitFigure {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 0 10%;
+}
+
+.portrait .figure {
+    object-fit: contain;
+    object-position: center bottom;
+    filter: contrast(1.02);
+    transition: transform .45s ease;
+}
+
+.profile[data-person="geetha"] .portraitFigure {
+    inset: 0 7% 0 0;
+}
+
+.editorialNumber {
+    position: absolute;
+    z-index: 3;
+    bottom: 14px;
+    left: 16px;
+    color: var(--accent);
+    background: var(--dark);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    padding: 6px 9px;
+}
+
+/* 06 — OPEN EDITORIAL BIOGRAPHIES */
+
+.profileCopy {
+    padding: 20px 4px 12px;
+    min-width: 0;
+}
+
+.founderGrid .profileCopy {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.profileCopy h3 {
+    font-family: var(--editorial);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--profileInk);
+    font-size: clamp(40px,4.3vw,70px);
+    letter-spacing: -.055em;
+    line-height: 1;
+}
+
+.profileCopy .designation {
+    font-size: clamp(16px,1.4vw,22px);
+    font-weight: 900;
+    line-height: 1.3;
+    margin-top: 8px;
+    color: var(--ink);
+}
+
+.profileCopy .personalIntro {
+    font-size: clamp(18px,1.5vw,24px);
+    font-weight: 800;
+    color: var(--profileInk);
+    line-height: 1.3;
+    margin-top: 15px;
+}
+
+.profileCopy .biography {
+    font-size: clamp(15px,1.1vw,18px);
+    line-height: 1.5;
+    margin: 10px 0 14px;
+}
+
+.responsibilityBlock {
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+}
+
+.founderGrid .responsibilityBlock {
+    margin-top: auto;
+}
+
+.responsibilityBlock .miniLabel {
+    color: var(--profileInk);
+    margin-bottom: 10px;
+}
+
+.responsibilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 17px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.responsibilities li {
+    font-size: clamp(13px,1.05vw,17px);
+    font-weight: 750;
+    line-height: 1.4;
+    padding: 0;
+}
+
+.responsibilities li::before {
+    content: none;
+}
+
+/* 07 — ALTERNATING FEATURE STORIES */
+
+.executionGrid {
+    display: grid;
+    gap: 22px;
+}
+
+.executionGrid .profile {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: clamp(22px,3vw,48px);
+    align-items: center;
+}
+
+.executionGrid .profile[data-person="subi"] {
+    grid-template-columns: 1.2fr .8fr;
+}
+
+.executionGrid .profile[data-person="subi"] .portrait {
+    grid-column: 2;
+    grid-row: 1;
+    border-radius: 0 0 35px 0;
+}
+
+.executionGrid .profile[data-person="subi"] .profileCopy {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.executionGrid .portrait {
+    min-height: 310px;
+    height: clamp(310px,26vw,420px);
+    border-radius: 35px 0 0 0;
+}
+
+.executionGrid .portrait .bigName {
+    font-size: clamp(75px,23cqw,175px);
+}
+
+.executionGrid .profileCopy {
+    padding: 15px 0;
+}
+
+.executionGrid .profileCopy h3 {
+    font-size: clamp(42px,5vw,78px);
+}
+
+/* 08 — FINAL CAMPAIGN STRIP */
+
+.closing {
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: clamp(24px,3vw,45px);
+    margin-top: 24px;
+    border-radius: 0 35px 0 0;
+}
+
+.closing .miniLabel {
+    color: var(--yellow);
+}
+
+.closing h2 {
+    font-size: clamp(32px,4.1vw,65px);
+    margin: 9px 0;
+}
+
+.closing h2 em {
+    color: var(--yellow);
+}
+
+.closing p {
+    font-size: clamp(15px,1.1vw,18px);
+}
+
+.closing .planButton {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 14px 24px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: var(--heavy);
+    font-size: 15px;
+    font-weight: 900;
+    border-radius: 0;
+    transition: background .2s ease;
+}
+
+.planButton:hover {
+    background: #fff3db;
+}
+
+@media (hover:hover) and
+(prefers-reduced-motion:no-preference) {
+    .portrait:hover .figure {
+        transform: scale(1.035);
+    }
+}
+
+/* RESPONSIVE EDITORIAL FLOW */
+
+@media (max-width:1050px) {
+    .hero {
+        grid-template-columns: 1.2fr .8fr;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px,6vw,65px);
+    }
+
+    .differenceGrid {
+        grid-template-columns: 1.2fr 1fr;
+    }
+
+    .personal {
+        grid-row: span 2;
+    }
+
+    .founderGrid {
+        gap: 17px;
+    }
+
+    .sectionHead h2 {
+        font-size: clamp(38px,5.2vw,65px);
+    }
+}
+
+@media (max-width:700px) {
+    .identity {
+        padding-top: 68px;
+    }
+
+    .pageLabel span:last-child {
+        display: none;
+    }
+
+    .hero,
+    .differenceGrid,
+    .founderGrid,
+    .executionGrid .profile[data-person] {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px,10vw,66px);
+    }
+
+    .heroArt {
+        min-height: 250px;
+    }
+
+    .personal {
+        grid-row: auto;
+    }
+
+    .differenceGrid h2 {
+        font-size: 32px;
+    }
+
+    .sectionHead {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sectionHead h2 {
+        font-size: clamp(39px,9vw,60px);
+    }
+
+    .portrait,
+    .executionGrid .portrait {
+        height: clamp(260px,78vw,365px);
+        min-height: 260px;
+    }
+
+    .executionGrid .profile[data-person] .portrait {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .executionGrid .profile[data-person] .profileCopy {
+        grid-column: 1;
+        grid-row: 2;
+        padding-top: 0;
+    }
+
+    .executionGrid .profile {
+        gap: 12px;
+    }
+
+    .closing {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .figure,
+    .planButton {
+        transition: none;
+    }
+}
+
+/* MADRAS HQ TYPOGRAPHY START */
+
+.hq {
+    --heavy: 'Arial Black', Arial, Helvetica, sans-serif;
+    --editorial: var(--font-catamaran, 'Trebuchet MS'),
+                 'Arial Rounded MT Bold', Arial, sans-serif;
+    --friendly: var(--font-catamaran, 'Trebuchet MS'),
+                'Arial Rounded MT Bold', Arial, sans-serif;
+}
+
+/* Remove all formal italic typography */
+
+.hq h1,
+.hq h2,
+.hq h3,
+.hq em,
+.hq .cityName {
+    font-style: normal !important;
+}
+
+.hq h1 em,
+.hq h2 em {
+    font-family: var(--heavy);
+    font-weight: 900;
+    letter-spacing: -.045em;
+    line-height: 1;
+    transform: none;
+    text-transform: uppercase;
+}
+
+/* Strong campaign headlines */
+
+.hq .hero h1 {
+    font-family: var(--heavy);
+    font-size: clamp(46px,5.8vw,98px);
+    font-weight: 900;
+    letter-spacing: -.065em;
+    line-height: .98;
+}
+
+.hq .hero h1 em {
+    font-size: .96em;
+    color: #b52636;
+    margin-top: 4px;
+}
+
+.hq .hero h2 {
+    font-family: var(--friendly);
+    font-weight: 900;
+    letter-spacing: -.035em;
+    font-size: clamp(23px,2.3vw,35px);
+}
+
+/* Contemporary Madras identity */
+
+.hq .cityName {
+    font-family: var(--heavy);
+    font-size: clamp(23px,2.6vw,44px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -.045em;
+}
+
+/* Funky, compact section headings */
+
+.hq .differenceGrid h2 {
+    font-family: var(--heavy);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -.055em;
+}
+
+.hq .personal h2 em {
+    font-size: .95em;
+    color: #ffd744;
+}
+
+.hq .sectionHead h2 {
+    font-family: var(--heavy);
+    font-weight: 900;
+    font-size: clamp(38px,4.8vw,76px);
+    letter-spacing: -.06em;
+}
+
+.hq .sectionHead h2 em {
+    font-family: var(--friendly);
+    font-weight: 900;
+    font-size: .75em;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    margin-top: 5px;
+}
+
+/* Friendly, expressive team names */
+
+.hq .profileCopy h3,
+.hq .executionGrid .profileCopy h3 {
+    font-family: var(--friendly);
+    font-style: normal;
+    font-weight: 900;
+    font-size: clamp(42px,4.5vw,72px);
+    line-height: 1;
+    letter-spacing: -.055em;
+    text-transform: none;
+}
+
+/* Retain bold names behind the portraits */
+
+.hq .portrait .bigName {
+    font-family: var(--heavy);
+    font-style: normal;
+    font-weight: 900;
+}
+
+/* Designations and Tanglish introductions */
+
+.hq .profileCopy .designation {
+    font-family: var(--friendly);
+    font-weight: 800;
+    font-size: clamp(17px,1.5vw,23px);
+    letter-spacing: -.015em;
+}
+
+.hq .profileCopy .personalIntro {
+    font-family: var(--friendly);
+    font-weight: 900;
+    font-size: clamp(19px,1.65vw,26px);
+    letter-spacing: -.025em;
+    line-height: 1.3;
+}
+
+.hq .profileCopy .biography {
+    font-weight: 500;
+}
+
+.hq .responsibilityBlock .miniLabel {
+    font-weight: 900;
+    letter-spacing: .12em;
+}
+
+/* Closing campaign */
+
+.hq .closing h2,
+.hq .closing h2 em {
+    font-family: var(--heavy);
+    font-style: normal;
+    font-weight: 900;
+    letter-spacing: -.055em;
+}
+
+.hq .closing h2 em {
+    color: #ffd744;
+}
+
+@media (max-width: 1050px) {
+    .hq .hero h1 {
+        font-size: clamp(38px,5.5vw,62px);
+    }
+}
+
+@media (max-width: 700px) {
+    .hq .hero h1 {
+        font-size: clamp(32px,8.7vw,59px);
+    }
+
+    .hq .sectionHead h2 {
+        font-size: clamp(34px,8vw,58px);
+    }
+
+    .hq .profileCopy h3 {
+        font-size: 44px;
+    }
+
+    .hq .closing h2 {
+        font-size: clamp(28px,7vw,45px);
+    }
+}
+
+/* MADRAS HQ TYPOGRAPHY END */
+
+
+
+/* THE MADRAS EDITION START */
+
+@font-face {
+    font-family: 'Madras Edition Anton';
+    src: url('/fonts/madras-edition/Anton-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Madras Edition Barlow';
+    src: url('/fonts/madras-edition/BarlowCondensed-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Madras Edition Catamaran';
+    src: url('/fonts/madras-edition/Catamaran-Variable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+.hq .identity {
+    padding: 65px 5% 16px;
+}
+
+.edition {
+    --edition-ink: #153f3c;
+    --edition-cream: #fff3db;
+    --edition-yellow: #ffd744;
+    --edition-red: #a92435;
+    --edition-display: 'Madras Edition Anton', Impact, sans-serif;
+    --edition-secondary: 'Madras Edition Barlow', Impact, sans-serif;
+    --edition-body: 'Madras Edition Catamaran', Arial, sans-serif;
+    display: grid;
+    gap: 10px;
+    color: var(--edition-ink);
+    font-family: var(--edition-body);
+}
+
+.edition * {
+    box-sizing: border-box;
+}
+
+.editionMast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--edition-ink);
+    color: var(--edition-cream);
+    padding: 10px 18px 8px;
+    font-size: clamp(11px,1vw,15px);
+    font-weight: 850;
+    letter-spacing: .13em;
+    line-height: 1.2;
+}
+
+.editionMast span:last-child {
+    color: var(--edition-yellow);
+    text-align: right;
+}
+
+.editionCover {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.editionHeadline {
+    background: var(--edition-yellow);
+    min-width: 0;
+    padding: clamp(20px,2.3vw,36px);
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.editionKicker,
+.editionLabel {
+    display: block;
+    font-size: clamp(10px,.85vw,13px);
+    font-weight: 850;
+    line-height: 1.3;
+    letter-spacing: .13em;
+}
+
+.hq .editionHeadline h1 {
+    display: grid;
+    gap: 9px;
+    font-family: var(--edition-display);
+    font-weight: 400;
+    font-style: normal;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -.02em;
+}
+
+.editionMadras,
+.editionWorld {
+    display: block;
+    font-family: var(--edition-display);
+    font-weight: 400;
+    white-space: nowrap;
+    line-height: 1.04;
+}
+
+.editionMadras {
+    font-size: clamp(38px,5.2vw,100px);
+    font-size: 12.5cqw;
+    padding: 3px 0 5px;
+}
+
+.editionWorld {
+    background: var(--edition-red);
+    color: var(--edition-cream);
+    font-size: clamp(38px,5.2vw,100px);
+    font-size: 12.2cqw;
+    text-align: center;
+    padding: 10px 9px 12px;
+}
+
+.hq .editionIntro h2 {
+    font-family: var(--edition-body);
+    font-size: clamp(22px,2vw,32px);
+    font-weight: 850;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+    margin: 3px 0 5px;
+}
+
+.hq .editionIntro p {
+    font-family: var(--edition-body);
+    font-size: clamp(15px,1.2vw,19px);
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.editionArtwork {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #d99048;
+    overflow: hidden;
+}
+
+.editionPicture {
+    position: relative;
+    flex: 1;
+    min-height: 230px;
+    isolation: isolate;
+    overflow: hidden;
+    background: #d99048;
+}
+
+.editionPicture .editionImage {
+    object-fit: cover;
+    object-position: center 48%;
+    filter: sepia(.7) saturate(1.35) contrast(1.22);
+    mix-blend-mode: multiply;
+}
+
+.editionPrint {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#63292d55 .65px, transparent .85px);
+    background-size: 4px 4px;
+    mix-blend-mode: multiply;
+    opacity: .35;
+    pointer-events: none;
+}
+
+.editionOrigin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: var(--edition-ink);
+    color: var(--edition-cream);
+}
+
+.editionOrigin > strong {
+    font-family: var(--edition-display);
+    font-size: clamp(47px,5.2vw,85px);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--edition-yellow);
+}
+
+.editionOrigin > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: right;
+}
+
+.editionOrigin span {
+    font-family: var(--edition-secondary);
+    font-size: clamp(17px,1.8vw,27px);
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.editionOrigin small {
+    color: var(--edition-yellow);
+    font-size: clamp(10px,.8vw,12px);
+    font-weight: 850;
+    letter-spacing: .09em;
+}
+
+.editionFeatures {
+    display: grid;
+    grid-template-columns: 1.55fr 1.3fr 1fr;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.editionTile {
+    container-type: inline-size;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: clamp(18px,2vw,30px);
+    border-radius: 0;
+}
+
+.editionPersonal {
+    background: #244ec7;
+    color: var(--edition-cream);
+}
+
+.editionSorted {
+    background: #f3a6bd;
+    color: #702343;
+}
+
+.editionClear {
+    background: #c7e977;
+    color: var(--edition-ink);
+}
+
+.hq .editionTile h2 {
+    font-family: var(--edition-display);
+    font-weight: 400;
+    font-style: normal;
+    font-size: clamp(30px,3.6vw,62px);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    margin: 2px 0 0;
+}
+
+.hq .editionPersonal h2 {
+    font-size: 11.8cqw;
+}
+
+.hq .editionSorted h2 {
+    font-size: 14cqw;
+}
+
+.hq .editionClear h2 {
+    font-size: 14.5cqw;
+}
+
+.editionTile h2 > span {
+    display: block;
+    white-space: nowrap;
+}
+
+.editionPersonal h2 > span {
+    color: var(--edition-yellow);
+}
+
+.hq .editionClear h2 > span {
+    font-size: .78em;
+}
+
+.editionTileCopy {
+    margin-top: auto;
+}
+
+.editionTileCopy strong {
+    display: block;
+    font-size: clamp(14px,1.05vw,18px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+.hq .editionTileCopy p {
+    font-family: var(--edition-body);
+    font-size: clamp(14px,1.05vw,18px);
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0;
+}
+
+@media (min-width:1051px) and (max-height:900px) {
+    .editionHeadline {
+        padding: 20px 26px;
+        gap: 9px;
+    }
+
+    .editionTile {
+        padding: 17px 22px;
+        gap: 8px;
+    }
+
+    .editionPicture {
+        min-height: 210px;
+    }
+}
+
+@media (max-width:1050px) {
+    .editionHeadline {
+        padding: 20px;
+    }
+
+    .editionTile {
+        padding: 17px;
+    }
+}
+
+@media (max-width:700px) {
+    .hq .identity {
+        padding: 72px 5% 18px;
+    }
+
+    .editionMast {
+        font-size: 10px;
+        padding: 10px 12px;
+        letter-spacing: .08em;
+    }
+
+    .editionMast span:last-child {
+        display: none;
+    }
+
+    .editionCover {
+        grid-template-columns: 1fr;
+    }
+
+    .editionHeadline {
+        padding: 20px 16px;
+    }
+
+    .editionMadras {
+        font-size: 12.4cqw;
+    }
+
+    .editionWorld {
+        font-size: 11.8cqw;
+    }
+
+    .editionPicture {
+        min-height: 220px;
+    }
+
+    .editionFeatures {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .editionPersonal {
+        grid-column: 1 / -1;
+    }
+
+    .editionTile {
+        padding: 17px 13px;
+    }
+
+    .hq .editionPersonal h2 {
+        font-size: clamp(35px,10vw,52px);
+    }
+
+    .hq .editionSorted h2,
+    .hq .editionClear h2 {
+        font-size: clamp(22px,13cqw,42px);
+    }
+
+    .editionLabel {
+        font-size: 9px;
+        letter-spacing: .05em;
+    }
+}
+
+/* THE MADRAS EDITION END */
+
+
+
+/* MADRAS EDITION POLISH 01 START */
+
+/* Bring out the original Madras artwork */
+
+.editionPicture .editionImage {
+    mix-blend-mode: normal;
+    filter:
+        sepia(.28)
+        saturate(1.12)
+        contrast(.94)
+        brightness(1.18);
+}
+
+.editionPrint {
+    opacity: .18;
+}
+
+/* Independent headline lettering */
+
+.editionHeadlineText {
+    display: block;
+    font: inherit;
+    color: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+}
+
+.editionMadras,
+.editionWorld {
+    overflow: hidden;
+}
+
+/* Better balance between editorial tiles */
+
+.hq .editionClear h2 {
+    font-size: 17cqw;
+    line-height: 1.08;
+}
+
+.hq .editionClear h2 > span {
+    font-size: 1em;
+    letter-spacing: -.035em;
+}
+
+.hq .editionTileCopy p {
+    line-height: 1.4;
+}
+
+.editionOrigin > div {
+    gap: 4px;
+}
+
+/* Compact desktop sports-magazine composition */
+
+@media (min-width:1051px) {
+
+    .hq .identity {
+        padding-top: 62px;
+        padding-bottom: 16px;
+    }
+
+    .edition {
+        gap: 9px;
+    }
+
+    .editionCover,
+    .editionFeatures {
+        gap: 9px;
+    }
+
+    .editionHeadline {
+        padding: 20px 25px;
+        gap: 10px;
+    }
+
+    .editionKicker {
+        letter-spacing: .11em;
+    }
+
+    .hq .editionHeadline h1 {
+        gap: 8px;
+    }
+
+    .editionMadras {
+        font-size: 10.8cqw;
+        padding-block: 4px;
+    }
+
+    .editionMadras .editionHeadlineText {
+        transform: scaleX(1.48);
+        transform-origin: left center;
+    }
+
+    .editionWorld {
+        font-size: 10.6cqw;
+        padding: 10px 9px 12px;
+    }
+
+    .editionWorld .editionHeadlineText {
+        transform: scaleX(1.55);
+        transform-origin: center;
+    }
+
+    .hq .editionIntro h2 {
+        font-size: clamp(21px,1.85vw,29px);
+        margin: 0 0 4px;
+    }
+
+    .hq .editionIntro p {
+        font-size: clamp(15px,1.12vw,18px);
+        line-height: 1.35;
+    }
+
+    .editionPicture {
+        min-height: 185px;
+    }
+
+    .editionOrigin {
+        padding: 9px 16px;
+    }
+
+    .editionOrigin > strong {
+        font-size: clamp(45px,4.2vw,68px);
+    }
+
+    .editionOrigin span {
+        font-size: clamp(18px,1.7vw,25px);
+    }
+
+    .editionTile {
+        padding: 17px 22px;
+        gap: 8px;
+    }
+
+    .hq .editionTile h2 {
+        line-height: 1.03;
+        margin-top: 3px;
+    }
+
+    .hq .editionPersonal h2 {
+        font-size: 10.8cqw;
+    }
+
+    .hq .editionSorted h2 {
+        font-size: 12.8cqw;
+    }
+
+    .hq .editionClear h2 {
+        font-size: 16.5cqw;
+    }
+
+    .editionTileCopy {
+        margin-top: auto;
+        padding-top: 4px;
+    }
+}
+
+/* More compact composition on shorter displays */
+
+@media (min-width:1051px) and (max-height:850px) {
+
+    .editionHeadline {
+        padding-block: 16px;
+        gap: 8px;
+    }
+
+    .editionTile {
+        padding-block: 14px;
+        gap: 7px;
+    }
+
+    .editionOrigin {
+        padding-block: 7px;
+    }
+
+    .editionOrigin > strong {
+        font-size: clamp(42px,3.9vw,61px);
+    }
+
+    .editionPicture {
+        min-height: 170px;
+    }
+}
+
+/* Preserve mobile readability */
+
+@media (max-width:700px) {
+
+    .editionHeadlineText {
+        transform: none;
+    }
+
+    .hq .editionClear h2 {
+        font-size: clamp(22px,13cqw,42px);
+    }
+
+    .hq .editionClear h2 > span {
+        font-size: .84em;
+    }
+
+    .editionTileCopy {
+        padding-top: 4px;
+    }
+}
+
+/* MADRAS EDITION POLISH 01 END */
+
+/* MADRAS EDITION POLISH 02 START */
+
+/* Vintage Madras editorial artwork */
+
+.hq .editionPicture {
+    background: #efc779;
+    isolation: isolate;
+}
+
+.hq .editionPicture .editionImage {
+    object-fit: cover;
+    object-position: center 45%;
+    mix-blend-mode: normal;
+    filter:
+        grayscale(.35)
+        sepia(.18)
+        saturate(.95)
+        contrast(.88)
+        brightness(1.18);
+}
+
+/* Restrained screen-print colour treatment */
+
+.hq .editionPrint {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            135deg,
+            #ffd77b75 0%,
+            #f5ae6540 40%,
+            #a9243545 100%
+        );
+    background-size: 100% 100%;
+    mix-blend-mode: soft-light;
+    opacity: .85;
+    pointer-events: none;
+}
+
+/* Integrated publication identity */
+
+.hq .editionOrigin {
+    background: #153f3c;
+    align-items: center;
+    padding: 10px 20px;
+    gap: 14px;
+}
+
+.hq .editionOrigin > strong {
+    font-family: 'Madras Edition Anton', Impact, sans-serif;
+    font-size: clamp(52px,4.8vw,78px);
+    letter-spacing: -.035em;
+    line-height: .95;
+    color: #ffd744;
+    font-weight: 400;
+}
+
+.hq .editionOrigin > div {
+    justify-content: center;
+    gap: 3px;
+}
+
+.hq .editionOrigin span {
+    font-family: 'Madras Edition Barlow', sans-serif;
+    font-size: clamp(19px,1.9vw,29px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .015em;
+}
+
+.hq .editionOrigin small {
+    font-family: 'Madras Edition Catamaran', sans-serif;
+    font-size: clamp(10px,.8vw,13px);
+    font-weight: 800;
+    letter-spacing: .15em;
+    line-height: 1.2;
+}
+
+/* Sharp print-publication edges */
+
+.hq .editionArtwork,
+.hq .editionPicture,
+.hq .editionOrigin {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Subtle photographic movement */
+
+@media (hover:hover) and
+(prefers-reduced-motion:no-preference) {
+
+    .hq .editionPicture .editionImage {
+        transition: transform .8s
+            cubic-bezier(.2,.7,.2,1);
+    }
+
+    .hq .editionPicture:hover .editionImage {
+        transform: scale(1.025);
+    }
+}
+
+@media (min-width:1051px) and (max-height:850px) {
+
+    .hq .editionOrigin {
+        padding: 8px 16px;
+    }
+
+    .hq .editionOrigin > strong {
+        font-size: clamp(45px,4.2vw,68px);
+    }
+}
+
+@media (max-width:700px) {
+
+    .hq .editionPicture {
+        min-height: 220px;
+    }
+
+    .hq .editionOrigin {
+        padding: 12px 15px;
+    }
+
+    .hq .editionOrigin > strong {
+        font-size: 58px;
+    }
+
+    .hq .editionOrigin span {
+        font-size: 23px;
+    }
+
+    .hq .editionOrigin small {
+        font-size: 10px;
+    }
+}
+
+/* MADRAS EDITION POLISH 02 END */
+
+/* MADRAS EDITION POLISH 03 START */
+
+/* Stronger asymmetric editorial proportions */
+
+.hq .editionFeatures {
+    grid-template-columns:
+        minmax(0,1.48fr)
+        minmax(0,1.27fr)
+        minmax(0,1.05fr);
+}
+
+.hq .editionTile {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    gap: 10px;
+    padding: clamp(18px,1.8vw,28px);
+}
+
+/* Publication-style labels */
+
+.hq .editionLabel {
+    font-family: 'Madras Edition Catamaran', Arial, sans-serif;
+    font-size: clamp(10px,.85vw,13px);
+    font-weight: 850;
+    letter-spacing: .095em;
+    line-height: 1.2;
+}
+
+/* Shared editorial headline structure */
+
+.hq .editionTile h2 {
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-style: normal;
+    line-height: 1.02;
+}
+
+.hq .editionTile h2 > span {
+    display: block;
+    margin-top: 3px;
+    line-height: 1.05;
+    font-style: normal;
+}
+
+/* 01 — Bold matchday campaign */
+
+.hq .editionPersonal h2 {
+    font-family: 'Madras Edition Anton', Impact, sans-serif;
+    font-size: clamp(30px,14.8cqw,76px);
+    font-weight: 400;
+    letter-spacing: -.025em;
+}
+
+.hq .editionPersonal h2 > span {
+    font-family: 'Madras Edition Anton', Impact, sans-serif;
+    font-size: 1.03em;
+    color: #ffd744;
+    letter-spacing: -.025em;
+}
+
+/* 02 — Contrasting editorial typography */
+
+.hq .editionSorted h2 {
+    font-family: 'Madras Edition Barlow', sans-serif;
+    font-size: clamp(34px,18.5cqw,80px);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    color: #702343;
+}
+
+.hq .editionSorted h2 > span {
+    font-family: 'Madras Edition Anton', Impact, sans-serif;
+    font-weight: 400;
+    font-size: .92em;
+    letter-spacing: -.025em;
+}
+
+/* 03 — Oversized statement typography */
+
+.hq .editionClear h2 {
+    font-family: 'Madras Edition Anton', Impact, sans-serif;
+    font-size: clamp(40px,24cqw,90px);
+    font-weight: 400;
+    line-height: .94;
+    letter-spacing: -.035em;
+}
+
+.hq .editionClear h2 > span {
+    font-family: 'Madras Edition Barlow', sans-serif;
+    font-weight: 700;
+    font-size: clamp(25px,19cqw,65px);
+    line-height: 1.05;
+    letter-spacing: -.035em;
+}
+
+/* Compact and readable descriptions */
+
+.hq .editionTileCopy {
+    margin-top: 0;
+    padding-top: 2px;
+}
+
+.hq .editionTileCopy strong {
+    font-family: 'Madras Edition Catamaran', Arial, sans-serif;
+    font-size: clamp(15px,1.12vw,18px);
+    font-weight: 850;
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+.hq .editionTileCopy p {
+    font-size: clamp(15px,1.1vw,18px);
+    line-height: 1.35;
+    font-weight: 550;
+    margin: 0;
+}
+
+/* Preserve compact desktop viewport */
+
+@media (min-width:1051px) and (max-height:850px) {
+
+    .hq .editionTile {
+        padding: 15px 22px;
+        gap: 8px;
+    }
+
+    .hq .editionPersonal h2 {
+        font-size: clamp(30px,13.5cqw,68px);
+    }
+
+    .hq .editionSorted h2 {
+        font-size: clamp(34px,17.5cqw,72px);
+    }
+
+    .hq .editionClear h2 {
+        font-size: clamp(40px,21cqw,78px);
+    }
+
+    .hq .editionClear h2 > span {
+        font-size: clamp(25px,18cqw,58px);
+    }
+}
+
+/* Responsive editorial layout */
+
+@media (max-width:700px) {
+
+    .hq .editionFeatures {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+    }
+
+    .hq .editionPersonal {
+        grid-column: 1 / -1;
+    }
+
+    .hq .editionTile {
+        padding: 16px 13px;
+        gap: 10px;
+    }
+
+    .hq .editionPersonal h2 {
+        font-size: clamp(32px,11cqw,55px);
+    }
+
+    .hq .editionSorted h2 {
+        font-size: clamp(25px,19cqw,48px);
+    }
+
+    .hq .editionClear h2 {
+        font-size: clamp(30px,24cqw,58px);
+    }
+
+    .hq .editionClear h2 > span {
+        font-size: clamp(18px,18cqw,39px);
+    }
+
+    .hq .editionLabel {
+        font-size: 9px;
+        letter-spacing: .04em;
+    }
+
+    .hq .editionTileCopy strong,
+    .hq .editionTileCopy p {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+}
+
+@media (max-width:360px) {
+
+    .hq .editionFeatures {
+        grid-template-columns: 1fr;
+    }
+
+    .hq .editionTile h2 > span {
+        white-space: normal;
+    }
+}
+
+/* MADRAS EDITION POLISH 03 END */
+
+
+
+/* MADRAS EDITION POLISH 04 START */
+
+/* Precision typography */
+
+.editionFitLine {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    line-height: inherit;
+    text-align: left;
+}
+
+.editionFitInk {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    line-height: 1.04;
+    color: inherit;
+    transform-origin: left center;
+}
+
+.editionWorld .editionFitLine {
+    text-align: center;
+}
+
+.editionWorld .editionFitInk {
+    transform-origin: center;
+}
+
+.hq .edition {
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+}
+
+/* Consistent publication spacing */
+
+.hq .edition,
+.hq .editionCover,
+.hq .editionFeatures {
+    gap: 10px;
+}
+
+.hq .editionMast {
+    padding-inline: 22px;
+    letter-spacing: .12em;
+    line-height: 1.25;
+}
+
+.hq .editionHeadline,
+.hq .editionArtwork,
+.hq .editionTile,
+.hq .editionMast {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Main headline composition */
+
+.hq .editionHeadline h1 {
+    gap: 9px;
+}
+
+.hq .editionMadras,
+.hq .editionWorld {
+    min-width: 0;
+}
+
+.hq .editionMadras {
+    font-size: 10.5cqw;
+    padding-block: 3px;
+}
+
+.hq .editionWorld {
+    font-size: 10.3cqw;
+    padding-block: 9px 11px;
+}
+
+.hq .editionKicker {
+    letter-spacing: .095em;
+    line-height: 1.25;
+}
+
+.hq .editionIntro h2 {
+    margin-bottom: 4px;
+}
+
+.hq .editionIntro p {
+    line-height: 1.35;
+}
+
+/* Cleaner artwork signature */
+
+.hq .editionOrigin {
+    padding-inline: 20px;
+}
+
+.hq .editionOrigin > strong {
+    font-variant-numeric: lining-nums;
+    letter-spacing: -.025em;
+}
+
+.hq .editionOrigin > div {
+    gap: 5px;
+}
+
+.hq .editionOrigin small {
+    letter-spacing: .11em;
+}
+
+/* Eliminate unnecessary gaps within the tiles */
+
+.hq .editionTile {
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    gap: 10px;
+}
+
+.hq .editionTile h2 {
+    align-self: start;
+    line-height: 1.02;
+}
+
+.hq .editionTile h2 > span {
+    min-width: 0;
+}
+
+.hq .editionTileCopy {
+    align-self: end;
+    margin: 0;
+    padding-top: 2px;
+}
+
+.hq .editionTileCopy strong {
+    font-weight: 800;
+}
+
+.hq .editionTileCopy p {
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Balanced headline heights */
+
+.hq .editionPersonal h2 {
+    font-size: clamp(30px,13.2cqw,69px);
+}
+
+.hq .editionSorted h2 {
+    font-size: clamp(34px,16.5cqw,73px);
+}
+
+.hq .editionClear h2 {
+    font-size: clamp(38px,20.5cqw,78px);
+}
+
+.hq .editionClear h2 > span {
+    font-size: clamp(24px,17.5cqw,60px);
+}
+
+/* Compact desktop edition */
+
+@media (min-width:1051px) and (max-height:850px) {
+
+    .hq .editionHeadline {
+        padding-block: 16px;
+        gap: 8px;
+    }
+
+    .hq .editionTile {
+        padding-block: 15px;
+        gap: 8px;
+    }
+
+    .hq .editionOrigin {
+        padding-block: 8px;
+    }
+}
+
+/* Responsive typography without clipping */
+
+@media (max-width:700px) {
+
+    .hq .editionMadras {
+        font-size: 12cqw;
+    }
+
+    .hq .editionWorld {
+        font-size: 11.4cqw;
+    }
+
+    .hq .editionMast {
+        padding-inline: 12px;
+    }
+
+    .hq .editionPersonal h2 {
+        font-size: clamp(32px,11cqw,55px);
+    }
+
+    .hq .editionSorted h2 {
+        font-size: clamp(25px,18cqw,45px);
+    }
+
+    .hq .editionClear h2 {
+        font-size: clamp(29px,22cqw,55px);
+    }
+
+    .hq .editionClear h2 > span {
+        font-size: clamp(18px,17cqw,38px);
+    }
+
+    .hq .editionTile {
+        gap: 9px;
+    }
+}
+
+@media (max-width:400px) {
+
+    .hq .editionFeatures {
+        grid-template-columns: 1fr;
+    }
+
+    .hq .editionTile h2 {
+        font-size: 42px;
+    }
+
+    .hq .editionClear h2 > span {
+        font-size: 36px;
+    }
+}
+
+/* MADRAS EDITION POLISH 04 END */
+
+/* MADRAS EDITION POLISH 05 START */
+
+/* Final editorial geometry */
+
+.hq .identity {
+    max-width: 1750px;
+    margin-inline: auto;
+    padding-inline: 5%;
+    padding-bottom: 16px;
+}
+
+.hq .edition {
+    width: 100%;
+    min-width: 0;
+}
+
+.hq .editionCover {
+    grid-template-columns:
+        minmax(0,1.65fr)
+        minmax(0,1fr);
+}
+
+.hq .editionFeatures {
+    grid-template-columns:
+        minmax(0,1.48fr)
+        minmax(0,1.27fr)
+        minmax(0,1.05fr);
+}
+
+.hq .editionHeadline,
+.hq .editionArtwork,
+.hq .editionTile,
+.hq .editionIntro,
+.hq .editionTileCopy {
+    min-width: 0;
+}
+
+/* Uniform editorial gutters */
+
+.hq .edition,
+.hq .editionCover,
+.hq .editionFeatures {
+    gap: clamp(8px,.7vw,12px);
+}
+
+.hq .editionMast {
+    padding-block: 9px;
+    min-height: 0;
+}
+
+/* Remove unnecessary internal whitespace */
+
+.hq .editionHeadline {
+    justify-content: center;
+}
+
+.hq .editionTile {
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    gap: 10px;
+}
+
+.hq .editionTile h2 {
+    margin: 0;
+    padding: 0;
+}
+
+.hq .editionTileCopy {
+    align-self: start;
+    margin-top: 0;
+    padding-top: 2px;
+}
+
+.hq .editionTileCopy strong {
+    margin-bottom: 3px;
+}
+
+.hq .editionTileCopy p {
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+/* Keep the typography visually precise */
+
+.hq .editionFitLine {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.hq .editionFitInk {
+    transform-origin: left center;
+}
+
+.hq .editionWorld .editionFitInk {
+    transform-origin: center;
+}
+
+.hq .editionTile h2 > span {
+    margin-top: 2px;
+}
+
+/* Desktop viewport balance */
+
+@media (min-width:1051px) {
+
+    .hq .identity {
+        padding-top: 62px;
+        padding-bottom: 14px;
+    }
+
+    .hq .editionHeadline {
+        padding: clamp(16px,2.4svh,28px)
+                 clamp(20px,2vw,34px);
+        gap: 9px;
+    }
+
+    .hq .editionMadras {
+        font-size: min(10.5cqw,11.5svh);
+    }
+
+    .hq .editionWorld {
+        font-size: min(10.3cqw,11.2svh);
+        padding-block: 8px 10px;
+    }
+
+    .hq .editionIntro h2 {
+        font-size: clamp(21px,1.8vw,30px);
+        line-height: 1.15;
+    }
+
+    .hq .editionIntro p {
+        font-size: clamp(15px,1.1vw,18px);
+    }
+
+    .hq .editionPicture {
+        min-height: clamp(160px,24svh,280px);
+    }
+
+    .hq .editionOrigin {
+        padding: 8px 18px;
+    }
+
+    .hq .editionOrigin > strong {
+        font-size: clamp(44px,6.8svh,78px);
+    }
+
+    .hq .editionTile {
+        padding: clamp(15px,2svh,24px)
+                 clamp(18px,1.7vw,28px);
+        gap: 9px;
+    }
+
+    .hq .editionPersonal h2 {
+        font-size: clamp(
+            30px,
+            min(13.2cqw,7.8svh),
+            69px
+        );
+    }
+
+    .hq .editionSorted h2 {
+        font-size: clamp(
+            32px,
+            min(16.5cqw,8.2svh),
+            73px
+        );
+    }
+
+    .hq .editionClear h2 {
+        font-size: clamp(
+            36px,
+            min(20.5cqw,9svh),
+            78px
+        );
+    }
+
+    .hq .editionClear h2 > span {
+        font-size: clamp(
+            24px,
+            min(17.5cqw,6.5svh),
+            60px
+        );
+    }
+
+    .hq .editionTileCopy strong,
+    .hq .editionTileCopy p {
+        font-size: clamp(14px,1.08vw,18px);
+    }
+}
+
+/* Smaller desktop displays */
+
+@media (min-width:1051px) and (max-height:780px) {
+
+    .hq .editionHeadline {
+        padding-block: 14px;
+        gap: 7px;
+    }
+
+    .hq .editionTile {
+        padding-block: 13px;
+        gap: 7px;
+    }
+
+    .hq .editionOrigin {
+        padding-block: 7px;
+    }
+
+    .hq .editionPicture {
+        min-height: 155px;
+    }
+
+    .hq .editionIntro h2 {
+        margin-block: 2px 4px;
+    }
+
+    .hq .editionKicker,
+    .hq .editionLabel {
+        font-size: 11px;
+    }
+}
+
+/* Landscape tablet */
+
+@media (min-width:821px) and (max-width:1050px) {
+
+    .hq .editionHeadline {
+        padding: 18px;
+    }
+
+    .hq .editionTile {
+        padding: 16px;
+        gap: 8px;
+    }
+
+    .hq .editionPersonal h2 {
+        font-size: 12.5cqw;
+    }
+
+    .hq .editionSorted h2 {
+        font-size: 16cqw;
+    }
+
+    .hq .editionClear h2 {
+        font-size: 20cqw;
+    }
+
+    .hq .editionClear h2 > span {
+        font-size: 16cqw;
+    }
+
+    .hq .editionLabel {
+        font-size: 10px;
+        letter-spacing: .07em;
+    }
+}
+
+/* Portrait tablet and mobile */
+
+@media (max-width:820px) {
+
+    .hq .identity {
+        padding-top: 70px;
+        padding-inline: 4%;
+    }
+
+    .hq .editionCover {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .hq .editionFeatures {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+    }
+
+    .hq .editionPersonal {
+        grid-column: 1 / -1;
+    }
+
+    .hq .editionHeadline {
+        padding: 20px;
+        gap: 10px;
+    }
+
+    .hq .editionMadras {
+        font-size: 12.2cqw;
+    }
+
+    .hq .editionWorld {
+        font-size: 11.8cqw;
+    }
+
+    .hq .editionPicture {
+        min-height: clamp(200px,48vw,340px);
+    }
+
+    .hq .editionTile {
+        padding: 18px 15px;
+        gap: 10px;
+    }
+
+    .hq .editionPersonal h2 {
+        font-size: clamp(36px,11cqw,65px);
+    }
+
+    .hq .editionSorted h2 {
+        font-size: clamp(28px,17cqw,55px);
+    }
+
+    .hq .editionClear h2 {
+        font-size: clamp(32px,21cqw,60px);
+    }
+
+    .hq .editionClear h2 > span {
+        font-size: clamp(20px,16cqw,46px);
+    }
+
+    .hq .editionTileCopy p,
+    .hq .editionTileCopy strong {
+        font-size: 15px;
+        line-height: 1.4;
+    }
+}
+
+/* Narrow phones */
+
+@media (max-width:480px) {
+
+    .hq .editionFeatures {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .hq .editionHeadline {
+        padding: 17px 15px;
+    }
+
+    .hq .editionKicker {
+        font-size: 10px;
+        letter-spacing: .05em;
+    }
+
+    .hq .editionIntro h2 {
+        font-size: 24px;
+    }
+
+    .hq .editionIntro p {
+        font-size: 15px;
+    }
+
+    .hq .editionTile {
+        padding: 18px;
+    }
+
+    .hq .editionPersonal h2,
+    .hq .editionSorted h2 {
+        font-size: clamp(34px,12cqw,49px);
+    }
+
+    .hq .editionClear h2 {
+        font-size: 45px;
+    }
+
+    .hq .editionClear h2 > span {
+        font-size: 36px;
+    }
+
+    .hq .editionLabel {
+        font-size: 10px;
+    }
+
+    .hq .editionOrigin {
+        padding: 10px 14px;
+    }
+
+    .hq .editionOrigin > strong {
+        font-size: 53px;
+    }
+}
+
+/* Accessible, restrained movement */
+
+@media (prefers-reduced-motion:reduce) {
+
+    .hq .editionPicture .editionImage {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* MADRAS EDITION POLISH 05 END */
+
+
+
+/* MADRAS EDITION LIVING MAGAZINE START */
+
+/* Responsive photographic movement */
+
+.hq .editionPicture {
+    --edition-x: 0px;
+    --edition-y: 0px;
+    --edition-zoom: 1;
+}
+
+.hq .editionPicture .editionImage,
+.hq .editionPicture:hover .editionImage {
+    transform:
+        translate3d(
+            var(--edition-x),
+            var(--edition-y),
+            0
+        )
+        scale(var(--edition-zoom));
+
+    transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Interactive magazine tile controls */
+
+.hq .editionTile {
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto 1fr;
+}
+
+.editionTileHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.hq .editionTileHeader .editionLabel {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.hq .editionToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    padding: 3px 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+    background: transparent;
+    font-family: 'Madras Edition Catamaran', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .065em;
+    line-height: 1.2;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.editionToggle > span {
+    font-size: 18px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.hq .editionToggle:focus-visible,
+.hq .editionDetailLink:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.hq .editionTile > h2 {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.hq .editionTile > .editionTileCopy {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+/* Alternate editorial layer */
+
+.hq .editionTileDetail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    grid-column: 1;
+    grid-row: 2 / 4;
+    min-width: 0;
+    padding-block: 4px;
+    z-index: 2;
+}
+
+.hq .editionTileDetail[hidden] {
+    display: none;
+}
+
+.hq .editionTile[data-open="true"] > h2,
+.hq .editionTile[data-open="true"] > .editionTileCopy {
+    visibility: hidden;
+}
+
+.hq .editionTileDetail h3 {
+    font-family: 'Madras Edition Barlow', sans-serif;
+    font-size: clamp(29px,11cqw,58px);
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -.025em;
+    font-style: normal;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.hq .editionTileDetail p {
+    font-family: 'Madras Edition Catamaran', Arial, sans-serif;
+    font-size: clamp(14px,1.1vw,18px);
+    line-height: 1.35;
+    margin: 0;
+}
+
+.hq .editionDetailLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    gap: 8px;
+    padding: 6px 11px;
+    color: inherit;
+    border: 1px solid currentColor;
+    background: transparent;
+    font-family: 'Madras Edition Catamaran', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: background-color .2s ease;
+}
+
+.hq .editionPersonal .editionDetailLink {
+    color: #ffd744;
+}
+
+@media (hover:hover) {
+
+    .hq .editionDetailLink:hover {
+        background: #ffffff25;
+    }
+
+    .hq .editionToggle:hover {
+        text-decoration-thickness: 2px;
+    }
+}
+
+/* Sports magazine entrance choreography */
+
+@media (prefers-reduced-motion:no-preference) {
+
+    .edition[data-entered="true"] .editionMast {
+        animation: editionArrival .38s ease-out both;
+    }
+
+    .edition[data-entered="true"] .editionMadras {
+        animation: editionArrival .6s
+            cubic-bezier(.2,.7,.2,1) .08s both;
+    }
+
+    .edition[data-entered="true"] .editionWorld {
+        animation: editionHeadlineReveal .68s
+            cubic-bezier(.2,.7,.2,1) .18s both;
+    }
+
+    .edition[data-entered="true"] .editionIntro {
+        animation: editionArrival .5s
+            ease-out .3s both;
+    }
+
+    .edition[data-entered="true"] .editionPicture {
+        animation: editionImageArrival .7s
+            ease-out .1s both;
+    }
+
+    .edition[data-entered="true"] .editionOrigin {
+        animation: editionArrival .5s
+            ease-out .35s both;
+    }
+
+    .edition[data-entered="true"] .editionPersonal {
+        animation: editionArrival .5s
+            ease-out .32s both;
+    }
+
+    .edition[data-entered="true"] .editionSorted {
+        animation: editionArrival .5s
+            ease-out .42s both;
+    }
+
+    .edition[data-entered="true"] .editionClear {
+        animation: editionArrival .5s
+            ease-out .52s both;
+    }
+
+    .hq .editionTile[data-open="true"] .editionTileDetail {
+        animation: editionDetailArrival .28s
+            ease-out both;
+    }
+
+    @keyframes editionArrival {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes editionHeadlineReveal {
+        from {
+            clip-path: inset(0 100% 0 0);
+        }
+        to {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+
+    @keyframes editionImageArrival {
+        from {
+            opacity: .35;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes editionDetailArrival {
+        from {
+            opacity: 0;
+            transform: translateY(7px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* Smaller screens retain every interaction */
+
+@media (max-width:700px) {
+
+    .editionTileHeader {
+        gap: 6px;
+    }
+
+    .hq .editionToggle {
+        font-size: 10px;
+        min-height: 32px;
+    }
+
+    .hq .editionTileDetail h3 {
+        font-size: clamp(27px,11cqw,46px);
+    }
+
+    .hq .editionTileDetail p {
+        font-size: 15px;
+    }
+}
+
+/* Accessibility: all content and controls
+   remain usable with animation disabled. */
+
+@media (prefers-reduced-motion:reduce) {
+
+    .hq .edition *,
+    .hq .editionPicture .editionImage {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .hq .editionPicture .editionImage {
+        transform: none !important;
+    }
+}
+
+/* MADRAS EDITION LIVING MAGAZINE END */
+
+
+
+/* MADRAS EDITION TRAVEL PLAYBOOK START */
+
+.hq .editionTileDetail {
+    gap: 9px;
+    justify-content: flex-start;
+}
+
+.hq .editionTileDetail h3 {
+    font-family: 'Madras Edition Anton', Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(26px,9cqw,48px);
+    line-height: 1.05;
+    letter-spacing: -.015em;
+}
+
+.hq .playbookChoices {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 5px;
+    width: 100%;
+}
+
+.hq .playbookChoice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 5px 6px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-family: 'Madras Edition Catamaran', Arial, sans-serif;
+    font-weight: 850;
+    font-size: clamp(11px,1vw,15px);
+    line-height: 1.2;
+    border-radius: 0;
+    cursor: pointer;
+    transition:
+        background-color .18s ease,
+        color .18s ease;
+}
+
+.hq .editionPersonal .playbookChoice[aria-pressed="true"] {
+    background: #ffd744;
+    border-color: #ffd744;
+    color: #153f3c;
+}
+
+.hq .editionSorted .playbookChoice[aria-pressed="true"] {
+    background: #702343;
+    border-color: #702343;
+    color: #fff3db;
+}
+
+.hq .editionClear .playbookChoice[aria-pressed="true"] {
+    background: #153f3c;
+    border-color: #153f3c;
+    color: #c7e977;
+}
+
+.hq .playbookChoice:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.hq .playbookResponse {
+    min-width: 0;
+    width: 100%;
+}
+
+.hq .playbookResponse p {
+    font-size: clamp(14px,1.05vw,17px);
+    line-height: 1.35;
+    margin: 0;
+}
+
+.hq .editionTileDetail .editionDetailLink {
+    min-height: 34px;
+    margin-top: auto;
+    font-size: 11px;
+    letter-spacing: .055em;
+    font-weight: 900;
+}
+
+@media (hover:hover) {
+
+    .hq .playbookChoice:hover {
+        box-shadow: inset 0 0 0 1px currentColor;
+    }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+
+    .hq .playbookResponse p {
+        animation: playbookResponseIn .22s ease-out;
+    }
+
+    @keyframes playbookResponseIn {
+        from {
+            opacity: .35;
+            transform: translateY(4px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (max-width:820px) {
+
+    .hq .playbookChoice {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    .hq .editionTileDetail h3 {
+        font-size: 30px;
+    }
+
+    .hq .playbookResponse p {
+        font-size: 15px;
+    }
+}
+
+/* MADRAS EDITION TRAVEL PLAYBOOK END */
+
+
+
+
+
+
+
+/* MADRAS EDITION PREMIUM MOTION START */
+
+/* Preserve the approved compact viewport */
+
+@media (min-width:1051px) {
+
+    .hq .identity {
+        padding-top: 46px;
+        padding-bottom: 12px;
+    }
+
+    .hq .editionMast {
+        padding-block: 8px;
+    }
+
+    .hq .editionTileHeader {
+        gap: 4px 10px;
+    }
+}
+
+@media (min-width:1051px) and (max-height:900px) {
+
+    .hq .editionHeadline {
+        padding-block: 14px;
+        gap: 7px;
+    }
+
+    .hq .editionTile {
+        padding-block: 12px;
+        gap: 7px;
+    }
+
+    .hq .editionToggle {
+        padding-block: 1px;
+    }
+
+    .hq .editionOrigin {
+        padding-block: 7px;
+    }
+}
+
+/* Completely stable railway photograph */
+
+.hq .editionPicture .editionImage,
+.hq .editionPicture:hover .editionImage {
+    animation: none !important;
+    transform: none !important;
+    scale: none !important;
+    transition: none !important;
+}
+
+/* Remove any remaining decorative elements */
+
+.hq .editionSteam,
+.hq .editionMotionToggle,
+.hq .editionTileArt {
+    display: none !important;
+}
+
+/* Accessible headline lettering */
+
+.editionSrOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.editionKineticLetter {
+    display: inline-block;
+    white-space: pre;
+}
+
+.hq .editionHeadline h1 {
+    translate: none;
+    transform: none;
+}
+
+/* Sharp editorial panel compositions */
+
+.hq .editionHeadline,
+.hq .editionArtwork,
+.hq .editionTile {
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Purposeful, finite entrance animation */
+
+@media (prefers-reduced-motion:no-preference) {
+
+    .edition[data-entered="true"] .editionMast {
+        animation: premiumMastIn .35s ease-out both;
+    }
+
+    .edition[data-entered="true"] .editionMadras,
+    .edition[data-entered="true"] .editionWorld {
+        animation: none;
+    }
+
+    .edition[data-entered="true"] .editionKineticLetter {
+        animation-name: premiumLetterIn;
+        animation-duration: .45s;
+        animation-timing-function:
+            cubic-bezier(.16,1,.3,1);
+        animation-fill-mode: both;
+    }
+
+    .edition[data-entered="true"] .editionWorld {
+        animation: premiumEditorialReveal .65s
+            cubic-bezier(.16,1,.3,1) .2s both;
+    }
+
+    .edition[data-entered="true"] .editionPicture {
+        animation: premiumPhotoReveal .85s
+            cubic-bezier(.16,1,.3,1) .08s both;
+    }
+
+    .edition[data-entered="true"] .editionPersonal {
+        animation: premiumPanelIn .55s
+            cubic-bezier(.16,1,.3,1) .2s both;
+    }
+
+    .edition[data-entered="true"] .editionSorted {
+        animation: premiumPanelIn .55s
+            cubic-bezier(.16,1,.3,1) .3s both;
+    }
+
+    .edition[data-entered="true"] .editionClear {
+        animation: premiumPanelIn .55s
+            cubic-bezier(.16,1,.3,1) .4s both;
+    }
+
+    @keyframes premiumMastIn {
+        from { opacity: .5; }
+        to { opacity: 1; }
+    }
+
+    @keyframes premiumLetterIn {
+        from {
+            opacity: 0;
+            transform: translateY(14%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes premiumEditorialReveal {
+        from {
+            clip-path: inset(0 100% 0 0);
+        }
+
+        to {
+            clip-path: inset(0);
+        }
+    }
+
+    @keyframes premiumPhotoReveal {
+        from {
+            clip-path: inset(0 0 100% 0);
+        }
+
+        to {
+            clip-path: inset(0);
+        }
+    }
+
+    @keyframes premiumPanelIn {
+        from {
+            opacity: .45;
+            clip-path: inset(0 0 18% 0);
+        }
+
+        to {
+            opacity: 1;
+            clip-path: inset(0);
+        }
+    }
+}
+
+/* Interactive typography, not floating illustrations */
+
+@media (hover:hover) and
+(prefers-reduced-motion:no-preference) {
+
+    .hq .editionTile > h2 {
+        transition: transform .3s
+            cubic-bezier(.16,1,.3,1);
+        transform-origin: left center;
+    }
+
+    .hq .editionTile[data-open="false"]:hover > h2 {
+        transform: translateX(4px);
+    }
+
+    .hq .editionToggle {
+        transition: opacity .2s ease;
+    }
+
+    .hq .editionToggle:hover {
+        opacity: .75;
+    }
+
+    .hq .editionDetailLink {
+        transition:
+            background-color .2s ease,
+            transform .2s ease;
+    }
+
+    .hq .editionDetailLink:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* No perpetual animation or additional controls */
+
+@media (prefers-reduced-motion:reduce) {
+
+    .hq .edition *,
+    .hq .edition *::before,
+    .hq .edition *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (max-width:700px) {
+
+    .hq .identity {
+        padding-top: 50px;
+    }
+}
+
+/* MADRAS EDITION PREMIUM MOTION END */

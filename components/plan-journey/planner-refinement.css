@@ -1,0 +1,172 @@
+/* /plan only. Keep every existing screen's geometry and typography. */
+.mt-plan-refinement.mt-plan-refinement {
+  color: #faf9f5;
+}
+
+.mt-plan-refinement.mt-plan-refinement [class*="backdrop-blur"]:not(button):not(.mt-plan-controls) {
+  background-color: rgb(19 36 39 / 69%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(115%) !important;
+  backdrop-filter: blur(32px) saturate(115%) !important;
+  border-color: rgb(245 243 236 / 36%) !important;
+}
+
+.mt-plan-refinement.mt-plan-refinement [class*="text-white/"] {
+  color: rgb(250 249 245 / 90%) !important;
+}
+
+.mt-plan-refinement.mt-plan-refinement [class*="text-[#F5F3EC]"] {
+  color: #f5f3ec !important;
+}
+
+.mt-plan-refinement.mt-plan-refinement [class*="placeholder:text-white/"]::placeholder {
+  color: rgb(250 249 245 / 78%) !important;
+}
+
+.mt-plan-refinement.mt-plan-refinement [class*="text-[#03191D]"],
+.mt-plan-refinement.mt-plan-refinement [class*="bg-[#F5F3EC]"]:not([class*="bg-[#F5F3EC]/"]) {
+  color: #14282c !important;
+}
+
+/* Controls float independently over the existing photograph. */
+.mt-plan-refinement .mt-plan-controls,
+.mt-plan-refinement .mt-plan-controls > div {
+  display: contents;
+}
+
+.mt-plan-refinement .mt-plan-step {
+  position: fixed;
+  z-index: 30;
+  bottom: max(1.6rem, env(safe-area-inset-bottom));
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: rgb(255 255 255 / 72%) !important;
+  font-size: 10px;
+  line-height: 1.25;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.mt-plan-refinement.mt-plan-refinement .mt-plan-controls button,
+.mt-plan-refinement.mt-plan-refinement .mt-plan-submit {
+  min-width: 0 !important;
+  height: auto;
+  min-height: 2.25rem;
+  padding: .5rem 1rem;
+  border: 1px solid rgb(255 255 255 / 55%) !important;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 20%) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.mt-plan-refinement .mt-plan-controls button {
+  position: fixed !important;
+  z-index: 30;
+  right: calc(1.5rem + 30px);
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 20px);
+}
+
+@media (min-width: 2200px) and (min-aspect-ratio: 21 / 10), (min-width: 3200px) {
+  .mt-plan-refinement .mt-plan-controls button {
+    /* Match the inner edge of the centered 1180px destination layout. */
+    right: calc(50% - 550px);
+  }
+}
+
+.mt-plan-refinement.mt-plan-refinement .mt-plan-controls button:hover:enabled,
+.mt-plan-refinement.mt-plan-refinement .mt-plan-submit:hover:enabled {
+  border-color: white !important;
+  background: rgb(255 255 255 / 14%) !important;
+}
+
+.mt-plan-refinement.mt-plan-refinement .mt-plan-controls button:disabled {
+  opacity: .46;
+  cursor: not-allowed;
+}
+
+.mt-plan-refinement .mt-plan-submit {
+  width: calc(100% + 24px);
+  max-width: calc(100% + 24px);
+  margin-inline: -12px;
+  padding-inline: .5rem !important;
+  font-size: clamp(11px, 1.1vw, 16px);
+  letter-spacing: .02em;
+  white-space: nowrap !important;
+}
+
+.mt-plan-refinement .mt-plan-submit > span {
+  flex-wrap: nowrap;
+}
+
+@media (min-width: 1024px) and (max-height: 639px) {
+  .mt-plan-refinement .mt-plan-contact-grid {
+    padding-top: 0.75rem;
+  }
+}
+
+@media (width >= 1024px) and (height < 700px) {
+  .mt-plan-refinement .mt-plan-destination-content {
+    padding-top: clamp(1.8rem, 5svh, 3rem);
+  }
+
+  .mt-plan-refinement .mt-plan-destination-card {
+    height: clamp(6rem, 19svh, 8.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .mt-plan-refinement .mt-plan-controls button {
+    right: calc(1rem + 30px);
+    padding-inline: .8rem;
+  }
+
+  .mt-plan-refinement .mt-plan-step {
+    font-size: 8px;
+    letter-spacing: .15em;
+  }
+}
+
+/* On compact and touch layouts, leave the actions below the current step. */
+@media (width < 1024px), (width < 1440px) and (pointer: coarse) {
+  .mt-plan-refinement {
+    --plan-actions-space: 5.5rem;
+  }
+
+  .mt-plan-refinement .mt-iphone-journey-screens > div > section:has(> section),
+  .mt-plan-refinement .mt-iphone-journey-screens > div > section > section {
+    min-height: calc(100svh - var(--plan-actions-space));
+  }
+
+  .mt-plan-refinement .mt-iphone-journey-screens > div > section > section {
+    padding-bottom: clamp(1rem, 3vw, 2rem);
+  }
+
+  .mt-plan-refinement .mt-plan-controls {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    width: min(100%, 1180px);
+    margin-inline: auto;
+    padding: .75rem clamp(1.25rem, 4vw, 2.5rem) max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .mt-plan-refinement .mt-plan-step,
+  .mt-plan-refinement .mt-plan-controls button {
+    position: static !important;
+    transform: none;
+  }
+
+  .mt-plan-refinement.mt-plan-refinement .mt-plan-controls button {
+    min-height: 44px;
+    margin-inline-start: auto;
+  }
+}

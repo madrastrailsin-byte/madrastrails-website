@@ -1,0 +1,8 @@
+{
+  "installCommand": "npx --yes pnpm@11.22.0 install --frozen-lockfile",
+  "git": {
+    "deploymentEnabled": {
+      "security-hardening": false
+    }
+  }
+}

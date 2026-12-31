@@ -1,0 +1,275 @@
+.root{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding-bottom:6px;font-family:var(--font-catamaran,Arial),sans-serif;color:#292929}.overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}.summary,.bankPanel,.register,.form{border:1px solid #d8d5cc;border-radius:14px;background:rgba(255,255,255,.5);padding:14px;min-width:0}.summary{display:grid;gap:8px}.balance{background:#104b59;color:#fff;border-radius:12px;padding:16px 20px;display:grid;gap:2px}.balance strong{font-size:32px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}.balance small{color:#d7e5e5;font-size:12px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metrics>div{padding:9px 12px;border:1px solid #dedbd2;border-radius:9px;display:grid;gap:3px}.metrics span,.summary>small{color:#676f6b;font-size:12px}.metrics strong{font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}.bankPanel{display:grid;gap:10px}.bankCard{padding:15px;background:white;border:1px solid #d7dfdf;border-radius:10px;color:#104b59}.bankCard header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #dce3e3;padding-bottom:8px}.bankCard header img{width:170px;max-width:70%;height:auto}.bankCard h3{font-size:12px;letter-spacing:.11em;text-transform:uppercase;margin:9px 0;font-weight:600}.bankBody{display:grid;grid-template-columns:1fr 112px;gap:12px;align-items:center}.bankBody dl{margin:0;display:grid;gap:5px}.bankBody dt{font-size:11px;color:#667777}.bankBody dd{margin:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}.qr{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px dashed #b7c8c7;border-radius:8px;color:#647c7c;overflow:hidden}.qr img{width:100%;height:100%;object-fit:contain}.actions,.tabs{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.root button,.upload{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 12px;border:1px solid #d5d3ca;border-radius:999px;font-size:12px;color:#263b3b;background:#fff9;white-space:nowrap}.root button:hover,.upload:hover{background:#e7eeeb}.root button:disabled{opacity:.5;cursor:default}.upload{position:relative;overflow:hidden}.upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.tabs button[aria-pressed=true]{background:#104b59;color:#fff;border-color:#104b59}.root input,.root select{padding:6px 10px;border-radius:8px;font:inherit;font-size:13px;min-width:0}.toolbar input{width:145px}.register{padding:10px 12px}.tableWrap{overflow:auto;max-height:42vh}.tableWrap table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;min-width:760px}.tableWrap th{position:sticky;top:0;background:#eae9e2;font-size:12px;font-weight:600;z-index:1}.tableWrap :is(th,td){padding:8px;border-bottom:1px solid #e0ddd5;vertical-align:middle}.tableWrap :is(th,td):nth-child(n+4):nth-child(-n+6){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tableWrap td small{display:block;color:#717773;font-size:11px}.tableWrap td button{margin-left:4px;padding:3px 7px}.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.form h3,.form p,.form .actions{grid-column:1/-1}.form h3{font-size:17px;font-weight:600}.form p{font-size:12px;color:#686d69}.form label{display:grid;gap:4px;font-size:13px}.alert,.notice{padding:8px 12px;border-radius:8px;font-size:13px;background:#fff4e8;color:#714b24}.notice{background:#edf2ee;color:#305e4e}@media(max-width:1000px){.overview{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}.tableWrap{max-height:none}}
+
+
+/* Premium metallic payment card */
+
+.bankCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid #b39a60;
+  border-radius: 17px;
+  background: linear-gradient(125deg,
+    #082c36 0%, #164d59 48%, #092e39 100%);
+  color: #f5edda;
+  box-shadow: 0 8px 20px #092e3926;
+}
+
+.bankCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    ellipse at 110% -20%,
+    transparent 0px,
+    transparent 12px,
+    #d9bd7920 13px,
+    transparent 14px,
+    transparent 23px
+  );
+}
+
+.bankCard header {
+  border: 0;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.bankCard header img {
+  width: 155px;
+  max-width: 55%;
+  background: #fffdf5;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+
+.cardEdition {
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  letter-spacing: 1.7px;
+  color: #d8bc7b;
+}
+
+.bankBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: 16px;
+  align-items: center;
+}
+
+.cardBankName {
+  font-size: 15px;
+  color: #dec99b;
+  letter-spacing: .5px;
+}
+
+.cardNumber {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: clamp(17px, 1.6vw, 25px);
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #f4e7c6;
+  margin: 12px 0 17px;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #0008;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardCredentials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 20px;
+}
+
+.cardCredentials > div {
+  display: grid;
+  gap: 4px;
+}
+
+.cardCredentials small,
+.cardQrBlock small {
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  color: #d6bf8b;
+}
+
+.cardCredentials strong {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .7px;
+}
+
+.cardQrBlock {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+
+.bankCard .qr {
+  width: 100%;
+  background: white;
+  padding: 6px;
+  border: 0;
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+
+
+/* Authentic premium card proportions */
+
+.bankCard {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 85.6 / 53.98;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #092e38, #16444e);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bankCard::before {
+  opacity: .22;
+}
+
+.bankCard header {
+  margin: 0;
+}
+
+.bankCard header img {
+  width: 145px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  filter: brightness(0) saturate(100%) invert(87%)
+    sepia(19%) saturate(659%) hue-rotate(347deg);
+}
+
+.bankCard .bankBody {
+  grid-template-columns: minmax(0, 1fr) 90px;
+  gap: 12px;
+}
+
+.cardNumber {
+  font-size: 21px;
+  letter-spacing: .8px;
+  margin: 10px 0 16px;
+}
+
+.cardCredentials {
+  gap: 10px 16px;
+}
+
+.cardCredentials strong {
+  font-size: 11px;
+}
+
+.cardBankName {
+  font-size: 13px;
+}
+
+.bankPanel > .actions {
+  justify-content: center;
+}
+
+
+/* Premium card alignment and branded plaque */
+
+.overview > .bankPanel {
+  align-self: stretch;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+}
+
+.bankCard header img {
+  filter: none;
+  width: 160px;
+  max-width: 60%;
+  background: linear-gradient(135deg, #fffdf7, #eee9dc);
+  padding: 7px 10px;
+  border: 1px solid #d1bb89;
+  border-radius: 7px;
+  box-shadow: 0 2px 5px #0003;
+  box-sizing: border-box;
+}
+
+
+/* Compact bank card panel */
+
+.overview > .bankPanel {
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  max-width: 450px;
+  height: fit-content;
+  padding: 14px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+
+/* Premium travel-card engraving */
+
+.bankCard::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 48%;
+  height: 46%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .16;
+  background-image:
+    radial-gradient(ellipse at center,
+      transparent 46%, #d6bf8b 47%,
+      transparent 48%),
+    repeating-linear-gradient(
+      120deg, transparent 0 13px,
+      #d6bf8b 14px, transparent 15px 28px
+    );
+  mask-image: radial-gradient(ellipse, black, transparent 75%);
+}
+
+
+/* Authentic MadrasTrails brand watermark */
+
+.bankCard::before {
+  inset: auto;
+  width: 78%;
+  height: 120%;
+  left: -32%;
+  top: -10%;
+  background: url('/images/experiences/madrastrails-m-icon.png')
+    center / contain no-repeat;
+  filter: brightness(0) invert(1);
+  opacity: .065;
+}
+
+.bankCard::after {
+  top: 24px;
+  right: 24px;
+  width: 112px;
+  height: 60px;
+  background: url('/images/homepage/hero-travel-like-local.svg')
+    center / contain no-repeat;
+  mask-image: none;
+  filter: brightness(0) saturate(100%) invert(77%)
+    sepia(93%) saturate(1200%) hue-rotate(359deg);
+  opacity: 1;
+  z-index: 0;
+}
+
+
+.bankCard::after {
+  content: none;
+}

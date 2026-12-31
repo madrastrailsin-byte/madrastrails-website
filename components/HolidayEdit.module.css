@@ -1,0 +1,663 @@
+.whisper {
+  display: flex;
+  position: absolute;
+  left: 225px;
+  top: -9px;
+  width: clamp(255px, 25vw, 358px);
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  color: #fff9e8;
+  font:
+    400 clamp(20px, 1.7vw, 30px) / 1.16 var(--font-signature),
+    cursive;
+  rotate: -5deg;
+  text-shadow: 0 1px 5px #0009;
+}
+.whisper svg {
+  width: 30%;
+  flex: none;
+  filter: drop-shadow(0 1px 2px #0007);
+}
+.whisper path {
+  stroke-dasharray: 1;
+  animation: write 1.2s 2s ease-in-out backwards;
+}
+@keyframes write {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (max-width: 767px) {
+  .whisper {
+    left: 0;
+    top: 48px;
+    width: min(86vw, 320px);
+    font-size: 19px;
+    rotate: -3deg;
+  }
+  .whisper svg {
+    width: 21%;
+    rotate: 55deg;
+    translate: 12px -7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whisper path {
+    animation: none;
+  }
+}
+
+/* MADRASTRAILS — 80s TAMIL CINEMA EXPERIMENT */
+
+@font-face {
+  font-family: 'MT Retro CTA';
+  src: url('/images/our-story/editorial/BarlowCondensed-Bold.ttf')
+    format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+.retroWhisper {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+
+  .legacyWhisper {
+    display: none;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta) {
+    background: linear-gradient(175deg, #c72d1a, #950e08 65%, #740904) !important;
+    color: #fff0c7 !important;
+    border: 4px double #ffe4a7 !important;
+    font-family: 'MT Retro CTA', sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    letter-spacing: .1em !important;
+    padding: 8px 23px !important;
+    text-shadow: 1px 2px 0 #650900 !important;
+    backdrop-filter: none !important;
+    box-shadow: 3px 5px 0 #170501,
+      inset 0 1px 3px #ffbc7355 !important;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    background: linear-gradient(175deg, #e03720, #a91609) !important;
+    color: #fff4d9 !important;
+    border-color: #ffe4a7 !important;
+    box-shadow: 4px 6px 0 #170501,
+      0 0 18px #b9231826 !important;
+  }
+
+  .retroWhisper {
+    display: block;
+    position: absolute;
+    left: clamp(245px, 20vw, 275px);
+    top: -28px;
+    width: clamp(245px, 22vw, 340px);
+    pointer-events: none;
+    isolation: isolate;
+  }
+
+  .retroTitle {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 823 / 259;
+    background: url('/images/retro/ullae-po-retro.png')
+      center / contain no-repeat;
+    animation: retroGateWeave 1.8s steps(1) infinite;
+    filter: drop-shadow(2px 3px 2px #0006);
+  }
+
+  .retroTitle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 47px,
+      #fff2c055 48px,
+      transparent 49px,
+      transparent 113px
+    );
+    mask-image: url('/images/retro/ullae-po-retro.png');
+    mask-size: 100% 100%;
+    opacity: .16;
+    animation: retroScratches 1.3s steps(1) infinite;
+  }
+
+  .retroArrow {
+    position: absolute;
+    width: 64px;
+    left: -42px;
+    bottom: 4px;
+    color: #efb52e;
+    filter: drop-shadow(2px 3px 0 #74150d);
+  }
+}
+
+@keyframes retroGateWeave {
+  0%, 100% { transform: translate(0, 0); opacity: 1; }
+  8% { transform: translate(1px, -1px); }
+  17% { transform: translate(-1px, 0); }
+  29% { transform: translate(0, 1px); opacity: .94; }
+  33% { transform: translate(1px, 1px); opacity: 1; }
+  48% { transform: translate(-1px, -1px); }
+  63% { transform: translate(0, 0); }
+  72% { transform: translate(1px, 0); opacity: .96; }
+  79% { transform: translate(0, -1px); opacity: 1; }
+  91% { transform: translate(-1px, 1px); }
+}
+
+@keyframes retroScratches {
+  0%, 100% { background-position: 0 0; opacity: .1; }
+  20% { background-position: 17px 0; opacity: .24; }
+  40% { background-position: -11px 0; opacity: .05; }
+  60% { background-position: 31px 0; opacity: .18; }
+  80% { background-position: 7px 0; opacity: .08; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retroTitle,
+  .retroTitle::after {
+    animation: none;
+  }
+}
+
+/* 80s CINEMA — REFINEMENT 02 */
+
+@media (min-width: 1024px) {
+
+  .retroWhisper {
+    left: 290px;
+    top: -10px;
+    width: clamp(165px, 14vw, 220px);
+  }
+
+  .retroArrow {
+    width: 40px;
+    left: -47px;
+    bottom: 32%;
+    transform: rotate(8deg);
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta) {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E"),
+      linear-gradient(175deg, #b72a13, #981508 65%, #791207) !important;
+
+    background-blend-mode: soft-light, normal !important;
+    border-color: #f4d797 !important;
+    text-shadow: 2px 2px 0 #641007 !important;
+    box-shadow: 3px 5px 0 #210a03,
+      inset 0 0 8px #48100088 !important;
+  }
+
+  .retroTitle::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    mask: url('/images/retro/ullae-po-retro.png') center / contain no-repeat;
+    mix-blend-mode: multiply;
+    opacity: .5;
+    animation: retroFilmGrain .28s steps(1) infinite;
+  }
+
+  .retroTitle::after {
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 31px,
+      #fff4d5aa 32px,
+      transparent 33px,
+      transparent 79px,
+      #30100499 80px,
+      transparent 81px
+    );
+    mask: url('/images/retro/ullae-po-retro.png') center / contain no-repeat;
+    animation: retroFilmLines .9s steps(1) infinite;
+  }
+}
+
+@keyframes retroFilmGrain {
+  0% { background-position: 0 0; opacity: .35; }
+  25% { background-position: 18px -12px; opacity: .55; }
+  50% { background-position: -22px 15px; opacity: .4; }
+  75% { background-position: 9px 27px; opacity: .6; }
+}
+
+@keyframes retroFilmLines {
+  0%, 100% { background-position: 0 0; opacity: .45; }
+  20% { background-position: 12px 0; opacity: .15; }
+  40% { background-position: -24px 0; opacity: .6; }
+  60% { background-position: 8px 0; opacity: .25; }
+  80% { background-position: 32px 0; opacity: .5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retroTitle::before,
+  .retroTitle::after {
+    animation: none;
+  }
+}
+
+
+/* 80s CINEMA — REFINEMENT 03 */
+
+@media (min-width: 1024px) {
+
+  .retroArrow {
+    width: 44px;
+    left: -49px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%) rotate(-8deg);
+    color: #edb52b;
+    filter: drop-shadow(2px 2px 0 #83190c);
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta) {
+    background: #a92312 !important;
+    border: 4px double #eed095 !important;
+    color: #f5dfac !important;
+    text-shadow: 1px 2px 0 #641008 !important;
+    box-shadow: 3px 4px 0 #4c1009,
+      5px 6px 0 #170701 !important;
+  }
+
+  .retroButton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 11;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    opacity: .42;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    background: #bc3018 !important;
+    border-color: #f5dba5 !important;
+    box-shadow: 4px 5px 0 #4c1009,
+      6px 7px 0 #170701 !important;
+  }
+}
+
+
+/* 80s CINEMA — REFINEMENT 04 */
+
+@media (min-width: 1024px) {
+
+  :global(.mt-hero-actions):has(> .retroWhisper) {
+    top: 14px;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .retroWhisper {
+    position: relative;
+    left: auto;
+    top: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    width: auto;
+    flex: none;
+  }
+
+  .retroTitle {
+    width: clamp(165px, 14vw, 220px);
+    flex: none;
+  }
+
+  .retroArrow {
+    position: static;
+    order: -1;
+    width: 40px;
+    flex: none;
+    transform: rotate(-8deg);
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta) {
+    flex-shrink: 0;
+    background: #a51d0e !important;
+    color: #ffdc85 !important;
+    border: 4px double #f0bd50 !important;
+    border-radius: 22px 25px 23px 26px !important;
+    font-weight: 700 !important;
+    text-shadow: 2px 2px 0 #661008 !important;
+
+    box-shadow:
+      3px 4px 0 #761209,
+      5px 6px 0 #480b05,
+      7px 8px 0 #160805,
+      inset 0 0 12px #53090066 !important;
+  }
+
+  .retroButton::after {
+    opacity: .68;
+    mix-blend-mode: multiply;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    background: #bb2913 !important;
+    color: #ffe6a4 !important;
+    border-color: #ffd16b !important;
+  }
+}
+
+
+/* 80s CINEMA — SPACING REFINEMENT */
+
+@media (min-width: 1024px) {
+  .retroWhisper {
+    gap: 8px;
+  }
+}
+
+
+/* 80s CINEMA — APPROVED RETRO EMBLEM */
+
+@media (min-width: 1024px) {
+
+  :global(.mt-hero-actions):has(> .retroWhisper) {
+    height: 72px;
+    gap: 16px;
+  }
+
+  .retroWhisper {
+    gap: 8px;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta),
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    width: clamp(188px, 15vw, 224px) !important;
+    aspect-ratio: 1501 / 700;
+    height: auto !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    clip-path: none !important;
+    background: url('/images/retro/discover-journeys-retro.png')
+      center / contain no-repeat !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+    filter: drop-shadow(2px 4px 3px #0006);
+    transition: transform .25s ease, filter .25s ease;
+  }
+
+  .retroButton::before,
+  .retroButton::after {
+    display: none !important;
+  }
+
+  .retroButton > span {
+    opacity: 0 !important;
+  }
+
+  .retroButton:hover {
+    transform: scale(1.035);
+    filter: drop-shadow(2px 5px 6px #0008);
+  }
+
+  .retroButton:focus-visible {
+    outline: 2px dashed #f4c452;
+    outline-offset: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retroButton {
+    transition: none !important;
+  }
+
+  .retroButton:hover {
+    transform: none !important;
+  }
+}
+
+
+/* 80s CINEMA — BALANCED HERO PROPORTIONS */
+
+@media (min-width: 1024px) {
+
+  :global(.mt-hero-actions):has(> .retroWhisper) {
+    height: 72px;
+    top: 8px;
+    gap: 12px;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta),
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    width: clamp(135px, 11vw, 165px) !important;
+  }
+
+  .retroTitle {
+    width: clamp(125px, 10.5vw, 155px);
+  }
+
+  .retroWhisper {
+    gap: 7px;
+  }
+
+  .retroArrow {
+    width: 28px;
+  }
+}
+
+
+/* 80s CINEMA — BALANCED HERO PROPORTIONS */
+
+@media (min-width: 1024px) {
+
+  :global(.mt-hero-actions):has(> .retroWhisper) {
+    height: 72px;
+    top: 8px;
+    gap: 12px;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta),
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    width: clamp(135px, 11vw, 165px) !important;
+  }
+
+  .retroTitle {
+    width: clamp(125px, 10.5vw, 155px);
+  }
+
+  .retroWhisper {
+    gap: 7px;
+  }
+
+  .retroArrow {
+    width: 28px;
+  }
+}
+
+
+/* RETRO CTA — ANTIQUE GOLD FRAME */
+
+@media (min-width: 1024px) {
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta) {
+    outline: 1px solid #d6ac57;
+    outline-offset: 7px;
+    border-radius: 5px !important;
+    cursor: pointer;
+    transition: transform .25s ease,
+      outline-color .25s ease,
+      filter .25s ease;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    outline-color: #ffe0a0;
+    filter: drop-shadow(0 0 6px #e3b84c55);
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):focus-visible {
+    outline: 2px dashed #ffe0a0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retroButton {
+    transition: none !important;
+  }
+}
+
+
+/* RETRO CTA — ANTIQUE GOLD FRAME */
+
+@media (min-width: 1024px) {
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta) {
+    outline: 1px solid #d6ac57;
+    outline-offset: 7px;
+    border-radius: 5px !important;
+    cursor: pointer;
+    transition: transform .25s ease,
+      outline-color .25s ease,
+      filter .25s ease;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    outline-color: #ffe0a0;
+    filter: drop-shadow(0 0 6px #e3b84c55);
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):focus-visible {
+    outline: 2px dashed #ffe0a0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retroButton {
+    transition: none !important;
+  }
+}
+
+
+/* RETRO CTA — GOLD SILHOUETTE OUTLINE */
+
+@media (min-width: 1024px) {
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta),
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    outline: none !important;
+    border-radius: 0 !important;
+
+    filter:
+      drop-shadow(1px 0 0 #d9ad50)
+      drop-shadow(-1px 0 0 #d9ad50)
+      drop-shadow(0 1px 0 #d9ad50)
+      drop-shadow(0 -1px 0 #d9ad50)
+      drop-shadow(2px 3px 2px #0008);
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    filter:
+      drop-shadow(1px 0 0 #ffe09a)
+      drop-shadow(-1px 0 0 #ffe09a)
+      drop-shadow(0 1px 0 #ffe09a)
+      drop-shadow(0 -1px 0 #ffe09a)
+      drop-shadow(0 0 5px #d9ad5066);
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):focus-visible {
+    outline: 2px dashed #ffe09a !important;
+    outline-offset: 5px;
+  }
+}
+
+/* RETRO CTA — ANTIQUE GOLD SIGNBOARD */
+
+@media (min-width: 1024px) {
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta),
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    width: clamp(150px, 12vw, 180px) !important;
+    aspect-ratio: 417 / 115;
+    background: url('/images/retro/discover-journeys-gold-signboard.png')
+      center / contain no-repeat !important;
+    filter: drop-shadow(2px 4px 3px #0008);
+  }
+
+  .retroTitle {
+    width: clamp(110px, 9vw, 135px);
+  }
+
+  .retroArrow {
+    width: 24px;
+  }
+
+  .retroWhisper {
+    gap: 9px;
+  }
+
+  :global(.mt-hero-actions):has(> .retroWhisper) {
+    height: 72px;
+    gap: 12px;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    filter: drop-shadow(0 0 5px #d6ac5755);
+  }
+}
+
+
+/* ANTIQUE GOLD — CINEMA MARQUEE CTA */
+
+@media (min-width: 1024px) {
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta),
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    width: clamp(175px, 13vw, 200px) !important;
+    aspect-ratio: 922 / 269;
+    background: url('/images/retro/discover-journeys-marquee.png')
+      center / contain no-repeat !important;
+    filter: drop-shadow(0 3px 4px #0007);
+    outline: none !important;
+  }
+
+  .retroButton::after {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: url('/images/retro/discover-journeys-marquee-lights.svg')
+      center / contain no-repeat;
+    opacity: 1;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    border-radius: 0;
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):hover {
+    filter: drop-shadow(0 0 5px #d6ac5755);
+  }
+
+  .retroButton:global(.mt-home-discover-glass):global(.mt-nav-plan-cta):focus-visible {
+    outline: 2px dashed #ffe09a !important;
+    outline-offset: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retroButton::after {
+    display: none !important;
+  }
+}
+

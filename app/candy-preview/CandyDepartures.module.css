@@ -1,0 +1,222 @@
+
+.room {--cream:#fff3db;--ink:#153f3c;--body:var(--font-catamaran,Arial),Arial,sans-serif;--sport:CandyMassDisplay,Impact,Haettenschweiler,'Arial Black',sans-serif;min-height:100svh;padding-bottom:100px;font-family:var(--body);color:var(--ink);isolation:isolate;}
+.room *{box-sizing:border-box}.room :is(a,button,input,select,textarea):focus-visible{outline:3px solid currentColor;outline-offset:3px}.room :is(button,a){touch-action:manipulation}.room a{text-decoration:none;color:inherit}.room button{cursor:pointer}.returnHome{position:fixed;right:clamp(14px,2.5vw,36px);bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 19px;border:2px solid #fff3db;border-radius:999px;background:#153f3c;color:#fff3db!important;box-shadow:0 5px 18px #10282140;font:800 14px/1.15 var(--body);text-align:center}.returnHome:hover{background:#a92435}
+.desk{background:#222b38;color:#fff3db}.deskMast{padding:clamp(30px,4vw,65px) 5.5% 0;display:grid;gap:14px}.boardCode{font-weight:900;letter-spacing:.16em;font-size:13px;color:#a9d2f4}.deskMast h1{font:900 clamp(46px,7vw,110px)/.96 var(--sport);letter-spacing:-.025em;margin:0}.deskMast h1 em{color:#ffd744}.deskMast p{margin:0 0 10px;font-size:clamp(17px,1.5vw,22px)}.boardStrip{display:grid;grid-template-columns:repeat(3,1fr);background:#ffd744;color:#222b38;gap:1px;border-radius:8px 8px 0 0;overflow:hidden}.boardStrip span{display:grid;place-items:center;text-align:center;padding:14px 8px;font:900 clamp(13px,1.6vw,24px)/1.15 var(--sport);border-right:1px dashed #222b3870}.boardStrip span:last-child{border:0}.tools{margin:0 5.5%;padding:clamp(14px,2.4vw,32px);background:#f5eee0;color:#153f3c;border-radius:0 0 20px 20px;--ink:#153f3c;--cream:#fff3db;--blue:#254dc0;--mango:#ffd744;--apple:#c7e977;--coral:#ff7858}.tools>section+section{margin-top:20px}.help,.planHelp{margin:24px 5.5% 0;padding:clamp(24px,3vw,48px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;background:#c7e977;color:#153f3c;border-radius:18px}.help h2,.planHelp h2{font:900 clamp(30px,4vw,64px)/1 var(--sport);margin:0}.help p,.planHelp p{line-height:1.4;margin:10px 0 0}.help form,.planHelp form{min-width:0}
+.plan{background:#ff7858;color:#672c21;padding-top:clamp(24px,4vw,56px)}.planMast{text-align:center;padding:0 5.5% 26px;display:grid;justify-items:center;gap:12px}.planMast h1{font:900 clamp(52px,9vw,138px)/.9 var(--sport);margin:0;letter-spacing:-.025em}.planMast h1 em{color:#fff3db}.planMast>p{font-size:clamp(15px,1.5vw,22px);margin:0;line-height:1.4}.planMast>p:first-of-type{font-weight:900;letter-spacing:.13em;font-size:12px}.planStamp{width:88px;aspect-ratio:1;border-radius:50%;background:#ffd744;color:#153f3c;outline:2px dashed #153f3c;outline-offset:-7px;display:flex;flex-direction:column;justify-content:center;align-items:center;font:900 19px/.95 var(--sport);transform:rotate(-9deg);box-shadow:3px 4px 0 #672c2140}.planStamp b{font-size:35px}.tripForm{max-width:1100px;margin:0 auto;width:89%;background:#fff3db;color:#153f3c;border-radius:20px;box-shadow:7px 9px 0 #672c2140;overflow:hidden}.formRibbon{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px clamp(18px,3vw,40px);background:#254dc0;color:#fff3db;font-weight:900;font-size:12px;letter-spacing:.1em}.formSection{margin:clamp(24px,3vw,42px) clamp(18px,3vw,40px) 0;padding:0 0 24px;border:0;border-bottom:2px dashed #153f3c38;min-width:0}.formSection legend{padding:0;margin:0 0 20px;font:900 clamp(27px,3.4vw,46px)/1 var(--sport);color:#254dc0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fields label{display:grid;gap:6px;font-weight:900;font-size:16px;min-width:0}.fields :is(input,select,textarea){width:100%;min-width:0;border:2px solid #153f3c65;border-radius:9px;background:#fffaf0;color:#153f3c;font:700 17px/1.35 var(--body);min-height:48px;padding:10px 13px}.fields :is(input,select,textarea):focus-visible{outline:0;box-shadow:inset 0 0 0 2px #254dc0;border-color:#254dc0}.fields .phone{display:flex;align-items:stretch;border:2px solid #153f3c65;background:#fffaf0;border-radius:9px;overflow:hidden}.phone span{display:grid;place-items:center;padding:0 12px;font:900 20px/1 var(--sport);background:#ffd744}.fields .phone input{border:0;border-radius:0}.wide{grid-column:1/-1}.moods{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}.moods button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border:2px solid #672c21;border-radius:99px;background:#f5a3bc;color:#672c21;font:800 15px/1.2 var(--body)}.moods button[aria-pressed=true]{background:#672c21;color:#fff3db}.formEnd{display:grid;justify-items:center;gap:14px;padding:25px clamp(18px,3vw,40px) 32px;text-align:center}.formEnd p{margin:0;max-width:65ch;line-height:1.45}.formEnd button{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;background:#254dc0;color:#fff3db;border:0;border-radius:999px;padding:12px 24px;font:900 17px/1.2 var(--body);text-transform:uppercase}.formEnd button:hover{background:#153f3c}.status:empty{display:none}.status{font-weight:800}.planHelp{max-width:1100px;width:89%;margin:24px auto 0;background:#ffd744}
+@media(max-width:720px){.help,.planHelp,.fields{grid-template-columns:1fr}.formRibbon{font-size:10px;letter-spacing:.04em}.tools{margin:0 3%;padding:10px}.deskMast{padding-inline:3%}.planMast h1{font-size:clamp(48px,13vw,90px)}}
+
+
+/* CANDY 08 / EDITORIAL */
+ .room .returnHome{position:fixed;top:max(14px,env(safe-area-inset-top));right:clamp(14px,2.5vw,34px);bottom:auto;left:auto;z-index:50;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:8px 16px;border:2px solid #fff3db;border-radius:999px;background:#153f3c;color:#fff3db!important;font:800 13px/1.1 var(--font-catamaran,Arial),Arial,sans-serif;box-shadow:0 4px 14px #10282130}
+.room>section:first-of-type{padding-top:max(68px,4.8vw)}
+.room .footer{padding-bottom:24px}
+
+
+
+/* CANDY 08 / EDITORIAL */
+
+@media(prefers-reduced-motion:no-preference){.planMast[data-candy-motion-in=true] .planStamp{animation:candyDeparturesLift 2.2s ease-in-out 2 alternate}.deskMast[data-candy-motion-in=true] .boardStrip span{animation:candyDeparturesGlow 1.3s ease-out 1 both}.deskMast[data-candy-motion-in=true] .boardStrip span:nth-child(2){animation-delay:.15s}.deskMast[data-candy-motion-in=true] .boardStrip span:nth-child(3){animation-delay:.3s}@keyframes candyDeparturesLift{from{translate:0 0}to{translate:0 -8px}}@keyframes candyDeparturesGlow{from{background:#fff3db}to{background:transparent}}}
+
+
+
+/* CANDY 09 / ROUTE CLUB */
+
+.room.desk .returnHome{background:#ffd744;color:#222b38!important;border:2px dashed #222b38;border-radius:7px;letter-spacing:.06em;box-shadow:3px 4px 0 #10162360;text-transform:uppercase}
+.room.plan .returnHome{background:#fff3db;color:#ad2436!important;border:2px solid #ad2436;border-radius:5px 20px 5px 20px;text-transform:uppercase;box-shadow:3px 4px 0 #672c2140}
+.room.desk .deskMast{padding-top:clamp(67px,6vw,94px);gap:7px}.room.desk .deskMast h1{font-size:clamp(40px,5.8vw,84px)}.room.desk .tools{padding:clamp(12px,2vw,28px)}.room.desk .help{background:#f5a3bc;color:#63213e}
+
+/* CANDY DESK COMPACT START */
+
+.room.desk {
+  padding-bottom: 30px;
+}
+
+.room.desk .deskMast {
+  padding-top: 64px;
+  gap: 6px;
+}
+
+.room.desk .deskMast h1 {
+  font-size: clamp(34px, 4.5vw, 68px);
+}
+
+.room.desk .deskMast p {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.room.desk .boardStrip {
+  gap: 4px;
+  padding: 4px;
+  background: #ffd744;
+}
+
+.room.desk .boardStrip a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 42px;
+  padding: 8px;
+  border-radius: 5px;
+  color: #222b38;
+  font: 900 clamp(13px, 1.4vw, 21px)/1.1 var(--sport);
+}
+
+.room.desk .boardStrip a[aria-current="page"] {
+  background: #222b38;
+  color: #ffd744;
+}
+
+.room.desk .boardStrip a:hover {
+  background: #222b38;
+  color: #ffd744;
+}
+
+.room.desk .tools {
+  margin-top: 0;
+  padding: 12px;
+  gap: 12px;
+}
+
+.room.desk .help {
+  margin-top: 14px;
+  padding: 18px 24px;
+  gap: 16px;
+  grid-template-columns: .8fr 1.2fr;
+  scroll-margin-top: 85px;
+}
+
+.room.desk .help h2 {
+  font-size: clamp(28px, 3vw, 45px);
+}
+
+.room.desk .help p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.room.desk .help form:has(input[type="tel"])
+div:has(> input[type="tel"]) {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.room.desk .help input[type="tel"] {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+}
+
+.room.desk .help button[type="submit"] {
+  flex: 0 0 130px;
+  min-height: 48px;
+  background: #ffd744;
+  font: 900 20px/1 var(--sport);
+  border: 0;
+  color: #153f3c;
+}
+
+@media (max-width: 760px) {
+  .room.desk .help {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .room.desk .help button[type="submit"] {
+    flex-basis: 100px;
+    font-size: 17px;
+  }
+}
+
+/* CANDY DESK COMPACT END */
+
+
+/* CANDY DESK TWO TAB NAVIGATION */
+.room.desk .boardStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+/* CANDY NON-FLOATING HOME NAVIGATION START */
+
+.room {
+    position: relative;
+}
+
+.room > .returnHome {
+    position: absolute !important;
+    top: max(14px, env(safe-area-inset-top));
+    right: clamp(14px, 2.5vw, 34px);
+    bottom: auto;
+    left: auto;
+}
+
+/* CANDY NON-FLOATING HOME NAVIGATION END */
+
+/* CANDY — SHARED INTERACTION STYLE */
+.room:is(.desk,.plan) :is(a[href],button,input,select,textarea,summary):focus-visible {
+    outline: 3px solid #153f3c !important;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 7px #fff3db !important;
+}
+
+/* CANDY — STANDARD CLOSING */
+.candyClosing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 4%;
+    background: #fff3db;
+    color: #153f3c;
+    border-top: 6px solid #ffd744;
+    font-size: 13px;
+    font-weight: 800;
+}
+.candyClosing small {
+    font-size: 11px;
+}
+
+
+/* PLAN PAGE SPACING REFINEMENT */
+
+.room.plan {
+    display: flex !important;
+    flex-direction: column;
+    min-height: 100svh !important;
+    height: auto !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.room.plan > * {
+    flex-shrink: 0;
+}
+
+.room.plan .planStamp {
+    display: none !important;
+}
+
+.room.plan .planMast {
+    padding-top: clamp(48px,5vh,65px) !important;
+    padding-bottom: 24px !important;
+    margin-top: 0 !important;
+    gap: 10px !important;
+}
+
+.room.plan .planHelp {
+    margin-top: 28px !important;
+    margin-bottom: 34px !important;
+    padding-block: clamp(22px,2.5vw,38px) !important;
+}
+
+.room.plan > footer {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    margin-top: auto !important;
+    margin-bottom: 0 !important;
+    padding-block: 20px !important;
+    flex-shrink: 0;
+}

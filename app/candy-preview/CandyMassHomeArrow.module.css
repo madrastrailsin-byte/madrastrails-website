@@ -1,0 +1,128 @@
+/* Madras Mass — a shared arrow, fitted into the existing home-link slot.
+   Do not reset top/right or hide/show logic: the room and globe styles already
+   reserve their own clearances and responsive placement. */
+.arrow.arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px !important;
+    min-width: 62px !important;
+    max-width: 62px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    transform: none !important;
+    overflow: visible;
+    flex: 0 0 auto;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.arrow.arrow::before, .arrow.arrow::after { content: none !important; }
+.arrow .art {
+    display: block;
+    width: 55px;
+    height: 41px;
+    flex: none;
+    overflow: visible;
+    pointer-events: none;
+}
+.arrow.arrow:focus-visible {
+    outline: 2px solid #fff3db !important;
+    outline-offset: 3px;
+    filter: drop-shadow(0 0 1px #54232f);
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .arrow .art { transition: transform .18s ease; }
+    .arrow:hover .art { transform: translateX(-2px); }
+    .arrow:active .art { transform: translate(0,2px); }
+}
+@media (max-width:650px) {
+    .arrow.arrow {
+        width: 54px !important;
+        min-width: 54px !important;
+        max-width: 54px !important;
+    }
+    .arrow .art { width: 48px; height: 36px; }
+}
+
+/* STORY ARROW START */
+
+:global([data-candy-room="story"]) > .arrow.arrow.arrow {
+    top: env(safe-area-inset-top, 0px) !important;
+    right: 5.5% !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+}
+
+:global([data-candy-room="story"]) .arrow .art {
+    width: 30px;
+    height: 23px;
+}
+
+:global([data-candy-room="story"]) .art path:first-child {
+    fill: #70202c;
+    stroke: #70202c;
+}
+
+:global([data-candy-room="story"]) .art path:last-child {
+    fill: #ad2436;
+    stroke: #70202c;
+}
+
+/* STORY ARROW END */
+
+/* CONTACT SERVICES ARROW FIX START */
+:global([data-candy-room="contact"]) > .arrow.arrow.arrow {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: absolute !important;
+    top: max(12px, env(safe-area-inset-top, 0px)) !important;
+    right: max(4%, env(safe-area-inset-right, 0px)) !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 40 !important;
+}
+:global([data-candy-room="contact"]) > .arrow .art {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+:global([data-candy-room="services"]) > .arrow .art path:first-child {
+    fill: #70202c !important;
+    stroke: #70202c !important;
+}
+:global([data-candy-room="services"]) > .arrow .art path:last-child {
+    fill: #ad2436 !important;
+    stroke: #70202c !important;
+}
+
+/* Prevent two visible home links if an older conditional also renders one. */
+:global([data-candy-room="contact"]) > .arrow.arrow.arrow:not([class~="candy-contact-home-arrow"]) {
+    display: none !important;
+}
+/* CONTACT SERVICES ARROW FIX END */
+
+
+/* CONTACT — INDEPENDENT HOME ARROW */
+.arrow.arrow.contactStandalone {
+    position: fixed !important;
+    top: max(16px, env(safe-area-inset-top, 0px)) !important;
+    right: 4vw !important;
+    left: auto !important;
+    bottom: auto !important;
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1000 !important;
+    pointer-events: auto !important;
+}

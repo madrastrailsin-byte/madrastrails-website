@@ -1,0 +1,13 @@
+/* CANDY TOP JOYSTICK V2 / independent of legacy joystick styles */
+.dock[data-candy-top-joystick] {display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;gap:10px;position:relative!important;inset:auto!important;z-index:5;min-width:0;overflow:visible!important;transform:none!important;clip-path:none!important;pointer-events:auto!important;}
+.dock .control {display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;flex:none;width:clamp(108px,14svh,156px)!important;height:auto!important;min-height:0!important;max-width:none!important;aspect-ratio:156/145;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;border-radius:12px;background:none!important;box-shadow:none!important;transform:none!important;clip-path:none!important;cursor:grab;touch-action:none;user-select:none;pointer-events:auto!important;}
+.dock .control[data-dragging=true]{cursor:grabbing}
+.dock .control:focus-visible{outline:3px solid #f6cf6a;outline-offset:4px}
+.dock .art {display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-width:none!important;position:static!important;transform:none!important;pointer-events:none;overflow:visible!important;filter:drop-shadow(2px 4px 0 #54232f80)}
+.lever{transform-box:view-box;transform-origin:77px 105px}
+.instructions{display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0;color:#f8e9cb;font:700 13px/1.15 ArcadeCondensed,CandyControl,Arial,sans-serif}
+.instructions strong{font:900 clamp(14px,1.4vw,20px)/1.05 ArcadeCondensed,CandyControl,Arial,sans-serif;color:#f6cf6a;letter-spacing:.045em}
+.instructions span{font:700 12px/1.15 ArcadeCondensed,CandyControl,Arial,sans-serif;color:#f8e9cb}
+@media(prefers-reduced-motion:no-preference){.lever{transition:transform .22s cubic-bezier(.2,.8,.3,1.2)}.control[data-dragging=true] .lever{transition:none}}
+@media(max-width:1000px){.dock .control{width:116px!important}.dock{gap:8px}}
+@media(max-width:650px){.dock .control{width:100px!important}.instructions strong{font-size:16px}}

@@ -1,0 +1,297 @@
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(38px,6vw,96px) 5.5%;isolation:isolate}
+.journeyHero{background:radial-gradient(ellipse at 0 0,#ffeaa1,transparent 70%),#ffd744;color:#153f3c}
+.seasonHero{background:radial-gradient(ellipse at 0 0,#ffb895,transparent 70%),#ff7858;color:#672c21}
+.kicker{display:block;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(11px,1.1vw,15px);margin:0 0 14px}
+.hero h1,.sectionHeading h2{font:900 clamp(52px,9vw,150px)/.92 CandyMassDisplay,Impact,Haettenschweiler,'Arial Black',sans-serif;letter-spacing:-.025em;margin:0;overflow-wrap:break-word}
+.hero h1 em,.sectionHeading h2 em{color:#a92435}.seasonHero h1 em{color:#512763}.hero p:not(.kicker){font-size:clamp(18px,1.6vw,26px);line-height:1.45;max-width:39ch;margin:20px 0 0}
+.ticket{background:#fff3db;color:#153f3c;border-radius:24px;transform:rotate(-4deg);box-shadow:8px 12px 0 #a92435,12px 19px 0 #153f3c25;overflow:hidden;width:100%;max-width:560px;justify-self:center}.ticket>span{display:block;padding:18px 26px;background:#a92435;color:#fff3db;font-size:clamp(11px,1.1vw,15px);font-weight:900;letter-spacing:.1em}.ticket>strong{display:block;padding:clamp(26px,4vw,60px);font:900 clamp(65px,10vw,150px)/.85 CandyMassDisplay,Impact,sans-serif;text-align:center}.ticket>strong em{color:#254dc0}.ticketFoot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 26px;border-top:2px dashed #153f3c70;font-size:12px;font-weight:900;letter-spacing:.07em}.barcode{display:block;width:75px;height:35px;background:repeating-linear-gradient(90deg,#153f3c 0 3px,transparent 3px 5px,#153f3c 5px 6px,transparent 6px 10px)}
+.catalog{padding:clamp(32px,5vw,78px) 5.5%;background:#fff3db;color:#153f3c}.sectionHeading{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:30px}.sectionHeading h2{font-size:clamp(40px,6vw,96px)}.sectionHeading p{font-size:clamp(16px,1.35vw,22px);line-height:1.45;max-width:40ch;margin:0}.journeyList{display:grid;gap:26px}.route{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border-radius:24px;overflow:hidden;box-shadow:0 7px 0 #153f3c20}.routeLead{padding:clamp(22px,3.5vw,52px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.routeCode{font:italic 900 clamp(64px,11vw,174px)/.9 CandyMassDisplay,Impact,sans-serif;letter-spacing:-.02em;opacity:.9}.routeLead h3{font:900 clamp(30px,4.5vw,74px)/1 CandyMassDisplay,Impact,sans-serif;text-transform:uppercase;margin:18px 0 8px}.routeLead p{font-weight:900;letter-spacing:.07em;margin:0}.routeRule{height:1px;width:100%;background:currentColor;opacity:.4;margin:22px 0 14px}.routeLead small{font-size:11px;letter-spacing:.08em;font-weight:900}.timeline{margin:0;padding:clamp(20px,3vw,40px);list-style:none;background:#fffaf0;color:#153f3c;display:grid;gap:0}.timeline li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;border-bottom:1px solid #153f3c26}.timeline li:last-child{border-bottom:0}.day{background:#153f3c;color:#fff3db;border-radius:100px;display:inline-flex;justify-content:center;align-items:center;text-align:center;padding:6px 8px;line-height:1.25;font-weight:900;font-size:12px;white-space:nowrap}.timeline h4,.seasonIdeas h4{font-size:clamp(18px,1.5vw,23px);line-height:1.2;margin:0 0 4px;font-weight:900}.timeline p,.seasonIdeas p{font-size:clamp(15px,1.1vw,18px);line-height:1.5;margin:0}
+.calendarArt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;transform:rotate(3deg)}.calendarArt>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;aspect-ratio:1.5;border-radius:20px;box-shadow:0 6px 0 #672c2120}.calendarArt>div[data-active='false']{opacity:.65}.calendarArt strong,.quarter header>strong{font:italic 900 clamp(46px,7vw,110px)/.95 CandyMassDisplay,Impact,sans-serif}.calendarArt small{font-size:clamp(11px,1.1vw,16px);font-weight:900;letter-spacing:.09em;margin-top:8px}
+.route[data-tone='mango'],.calendarArt>div[data-tone='mango'],.quarter[data-tone='mango']{background:#ffd744;color:#153f3c}.route[data-tone='lime'],.calendarArt>div[data-tone='lime'],.quarter[data-tone='lime']{background:#c7e977;color:#214735}.route[data-tone='pink'],.calendarArt>div[data-tone='pink'],.quarter[data-tone='pink']{background:#f5a3bc;color:#702343}.route[data-tone='sky']{background:#a9d2f4;color:#214c82}.calendarArt>div[data-tone='cobalt'],.quarter[data-tone='cobalt']{background:#254dc0;color:#fff3db}
+.seasonList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.seasonList[data-single='true']{grid-template-columns:minmax(0,1fr)}.quarter{padding:clamp(20px,3vw,40px);border-radius:24px;box-shadow:0 7px 0 #153f3c20}.quarter header{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:22px;margin-bottom:25px}.quarter header .kicker{margin:0 0 5px}.quarter h3{font:900 clamp(27px,3.2vw,50px)/1 CandyMassDisplay,Impact,sans-serif;text-transform:uppercase;margin:0 0 8px}.quarter header p{margin:0;font-size:12px;font-weight:900;letter-spacing:.06em}.seasonIdeas{background:#fffaf0;color:#153f3c;border-radius:16px;display:grid;gap:0;padding:8px 20px}.seasonIdeas>div{padding:18px 0;border-bottom:1px solid #153f3c30}.seasonIdeas>div:last-child{border:0}.note{font-size:13px;line-height:1.5;margin:30px 0 0}
+@media(max-width:900px){.route{grid-template-columns:1fr}.routeLead{padding:24px}.routeCode{font-size:82px}.seasonList{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero h1{font-size:clamp(52px,13vw,100px)}.ticket,.calendarArt{transform:none}.timeline li{grid-template-columns:65px minmax(0,1fr);gap:10px}.quarter header{gap:14px}}
+
+
+/* CANDY WORLD — DISTINCT ROOMS */
+/* JOURNEYS / plum route book, horizontal boarding pass */
+.journeyHero { display:grid; grid-template-columns:1fr; justify-items:center; gap:26px; text-align:center; background:#512763; color:#fff3db; padding:clamp(35px,5vw,76px) 5.5%; }
+.journeyHero h1 { font-size:clamp(52px,9vw,140px); }
+.journeyHero h1 em { color:#ffd744; }
+.journeyHero p:not(.kicker) { margin:14px auto 0; max-width:60ch; }
+.journeyHero .ticket { display:grid; grid-template-columns:1fr 1.5fr 1fr; align-items:stretch; max-width:1000px; transform:none; border-radius:12px; box-shadow:5px 8px 0 #32143d; }
+.journeyHero .ticket>span { display:grid; place-items:center; padding:18px; }
+.journeyHero .ticket>strong { display:grid; grid-auto-flow:column; align-items:center; justify-content:center; gap:12px; font-size:clamp(30px,5vw,76px); padding:22px 12px; }
+.journeyHero .ticketFoot { border-top:0; border-left:2px dashed #153f3c70; justify-content:center; padding:16px; flex-wrap:wrap; }
+.journeyHero + .catalog { background:#f2e7f6; }
+.journeyList .route { grid-template-columns:1fr; border-radius:10px; box-shadow:none; }
+.journeyList .routeLead { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:8px 22px; padding:20px 26px; }
+.journeyList .routeLead .kicker { grid-column:1/-1; margin:0; }
+.journeyList .routeCode { grid-column:1; grid-row:2/4; font-size:clamp(52px,7vw,108px); }
+.journeyList .routeLead h3 { grid-column:2; margin:0; font-size:clamp(28px,4vw,60px); }
+.journeyList .routeLead p { grid-column:2; }
+.journeyList .routeRule { display:none; }
+.journeyList .routeLead small { grid-column:3; grid-row:2/4; }
+.journeyList .timeline { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; padding:22px 26px; }
+.journeyList .timeline li { border-bottom:1px solid #153f3c26; }
+
+/* SEASONS / pale aqua calendar, four horizontal quarter tiles */
+.seasonHero { display:grid; grid-template-columns:1fr; align-items:center; text-align:center; justify-items:center; gap:26px; background:#62d8ce; color:#153f3c; padding:clamp(32px,4vw,64px) 5.5%; }
+.seasonHero h1 { font-size:clamp(42px,6.7vw,104px); }
+.seasonHero h1 em { color:#a92435; }
+.seasonHero h1 br { display:none; }
+.seasonHero h1 em::before { content:' '; }
+.seasonHero p:not(.kicker) { margin:12px auto 0; max-width:62ch; }
+.calendarArt { grid-template-columns:repeat(4,minmax(0,1fr)); transform:none; width:min(100%,1100px); gap:10px; }
+.calendarArt>div { aspect-ratio:2; border-radius:12px; box-shadow:0 4px 0 #153f3c30; }
+.calendarArt strong { font-size:clamp(36px,6vw,88px); }
+.seasonHero + .catalog { background:#f0fcf6; }
+.seasonList { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.quarter { border-radius:8px; box-shadow:none; }
+.seasonIdeas { background:#fffaf0; border-radius:6px; }
+@media(max-width:750px) { .journeyHero .ticket {grid-template-columns:1fr;} .journeyHero .ticketFoot {border-left:0;border-top:2px dashed #153f3c70;} .journeyList .timeline,.seasonList {grid-template-columns:1fr;} .journeyList .routeLead {grid-template-columns:auto minmax(0,1fr);} .journeyList .routeLead small {grid-column:1/-1;grid-row:auto;} .calendarArt {grid-template-columns:repeat(2,minmax(0,1fr));} }
+
+
+/* CANDY 08 / EDITORIAL */
+
+.catalog{padding-block:clamp(28px,3.7vw,58px)}
+.routeLead [data-art]{aspect-ratio:1.55;margin:14px 0;max-height:240px}
+.journeyList{gap:20px}.route:nth-child(even){grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr)}.route:nth-child(even) .routeLead{grid-column:2;grid-row:1}.route:nth-child(even) .timeline{grid-column:1;grid-row:1}
+.seasonList{grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:18px}.quarter:nth-child(n){grid-column:span 3}.quarter:nth-child(1),.quarter:nth-child(4){grid-column:span 4}.quarter:nth-child(2),.quarter:nth-child(3){grid-column:span 2}.seasonList[data-single=true]{grid-template-columns:1fr}.seasonList[data-single=true] .quarter{grid-column:1}
+.seasonIdeas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.seasonIdeas>div:first-child{grid-column:1/-1}.seasonIdeas [data-art]{aspect-ratio:2.2;margin-bottom:10px}.seasonIdeas>div:first-child [data-art]{aspect-ratio:3}
+@media(max-width:900px){.route:nth-child(n){grid-template-columns:1fr}.route:nth-child(n) .routeLead,.route:nth-child(n) .timeline{grid-column:1;grid-row:auto}.seasonList{grid-template-columns:1fr}.quarter:nth-child(n){grid-column:1}}
+@media(prefers-reduced-motion:no-preference){.ticket{animation:candyTicketLift 2.2s ease-in-out 2 alternate}@keyframes candyTicketLift{from{translate:0 0}to{translate:0 -8px}}}
+
+
+
+/* CANDY 08 / EDITORIAL */
+
+@media(prefers-reduced-motion:no-preference){section:not([data-candy-motion-in=true]) .ticket{animation:none}}
+
+
+/* SEASONS COMPACT QUARTER NAVIGATION */
+
+.seasonHero.seasonHero {
+    padding-block: clamp(36px,4vw,60px) 28px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    gap: 20px !important;
+}
+
+.seasonHero.seasonHero h1 {
+    font-size: clamp(44px,5.5vw,90px) !important;
+}
+
+.seasonHero .quarterNavigation {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    width: min(100%,1000px);
+    margin: 10px auto 0 !important;
+    gap: 12px;
+    transform: none !important;
+}
+
+.quarterNavigation > a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    border-radius: 12px;
+    text-decoration: none;
+    opacity: 1 !important;
+    box-shadow: 0 4px 0 #153f3c25;
+    transition: transform .2s ease;
+}
+
+.quarterNavigation > a[data-tone="mango"] {
+    background: #ffd744;
+    color: #153f3c;
+}
+
+.quarterNavigation > a[data-tone="cobalt"] {
+    background: #254dc0;
+    color: #fff3db;
+}
+
+.quarterNavigation > a[data-tone="lime"] {
+    background: #c7e977;
+    color: #153f3c;
+}
+
+.quarterNavigation > a[data-tone="pink"] {
+    background: #f5a3bc;
+    color: #63213e;
+}
+
+.quarterNavigation > a strong {
+    font-size: clamp(34px,4vw,62px) !important;
+}
+
+.quarterNavigation > a[data-active="true"] {
+    outline: 3px solid #153f3c;
+    outline-offset: 4px;
+}
+
+.quarterNavigation > a:hover {
+    transform: translateY(-4px);
+}
+
+.catalog:has(.seasonList) {
+    padding-block: 28px 24px !important;
+}
+
+.catalog:has(.seasonList) .sectionHeading {
+    margin-bottom: 18px !important;
+}
+
+.catalog:has(.seasonList) .sectionHeading h2 {
+    font-size: clamp(32px,4vw,60px) !important;
+}
+
+.seasonList[data-single="true"] .quarter {
+    padding: clamp(14px,1.8vw,26px) !important;
+}
+
+.seasonList[data-single="true"] .quarter header {
+    gap: 14px !important;
+    margin-bottom: 18px !important;
+}
+
+.seasonList[data-single="true"] .quarter header > strong {
+    font-size: clamp(46px,5vw,76px) !important;
+}
+
+.seasonList[data-single="true"] .seasonIdeas {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 16px !important;
+    padding: 16px !important;
+    align-items: start;
+}
+
+.seasonList[data-single="true"] .seasonIdeas > div {
+    grid-column: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    min-width: 0;
+}
+
+.seasonList[data-single="true"] .seasonIdeas
+> div:nth-child(n) [data-art] {
+    aspect-ratio: 1.55 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin-bottom: 12px !important;
+}
+
+.catalog:has(.seasonList) .note {
+    margin-top: 20px !important;
+}
+
+@media(max-width:760px) {
+    .seasonList[data-single="true"] .seasonIdeas {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* SEASONS — SINGLE VIEWPORT EDITION */
+
+.seasonHero.seasonHero {
+    padding-block: 38px 18px !important;
+    gap: 12px !important;
+}
+
+.seasonHero.seasonHero h1 {
+    font-size: clamp(38px,4.5vw,72px) !important;
+}
+
+.seasonHero.seasonHero .kicker {
+    margin-bottom: 8px !important;
+}
+
+.seasonHero.seasonHero p:not(.kicker) {
+    font-size: clamp(15px,1.3vw,20px);
+    margin-top: 8px !important;
+}
+
+.seasonHero .quarterNavigation {
+    margin-top: 4px !important;
+    max-width: 900px;
+}
+
+.quarterNavigation > a {
+    padding: 8px !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+}
+
+.quarterNavigation > a strong {
+    font-size: clamp(28px,3.3vw,48px) !important;
+}
+
+.quarterNavigation > a small {
+    margin-top: 3px !important;
+}
+
+.catalog:has(.seasonList[data-single="true"]) {
+    padding-block: 16px 14px !important;
+    margin-bottom: 0 !important;
+}
+
+.catalog:has(.seasonList[data-single="true"]) .sectionHeading {
+    margin-bottom: 12px !important;
+}
+
+.catalog:has(.seasonList[data-single="true"]) .sectionHeading h2 {
+    font-size: clamp(30px,3.2vw,48px) !important;
+}
+
+.seasonList[data-single="true"] .quarter {
+    padding: 16px !important;
+}
+
+.seasonList[data-single="true"] .quarter header {
+    margin-bottom: 12px !important;
+    gap: 10px !important;
+}
+
+.seasonList[data-single="true"] .quarter header > strong {
+    font-size: clamp(32px,3.5vw,52px) !important;
+}
+
+.seasonList[data-single="true"] .quarter h3 {
+    font-size: clamp(24px,2.5vw,36px) !important;
+    margin-block: 2px !important;
+}
+
+.seasonList[data-single="true"] .seasonIdeas {
+    padding: 12px !important;
+    gap: 14px !important;
+}
+
+@media(min-width:1050px) {
+    .seasonList[data-single="true"] .seasonIdeas
+    > div:nth-child(n) [data-art] {
+        height: clamp(110px,22svh,215px) !important;
+        aspect-ratio: auto !important;
+        margin-bottom: 8px !important;
+    }
+
+    .seasonList[data-single="true"] .seasonIdeas p {
+        font-size: clamp(13px,1.05vw,17px);
+        line-height: 1.35;
+    }
+}
+
+.catalog:has(.seasonList[data-single="true"]) .note {
+    margin-top: 12px !important;
+    font-size: 12px !important;
+}
+
+:global([data-candy-room="seasons"])
+> .catalog:has(.seasonList[data-single="true"]) {
+    margin-bottom: 0 !important;
+}

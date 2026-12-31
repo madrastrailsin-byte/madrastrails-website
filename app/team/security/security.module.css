@@ -1,0 +1,287 @@
+.scene { display:grid; place-items:center; min-height:100svh; padding:clamp(16px,5vw,72px); background:linear-gradient(#062e3888,#062e38be),url('/images/team/login-welcome.png') left center/cover fixed; }
+.panel { box-sizing:border-box; width:min(100%,32rem); padding:clamp(22px,4vw,42px); border-radius:24px; border:1px solid #d7a929; background:#fff9eb; color:#00443f; font:400 1rem/1.5 var(--mt-font-body,sans-serif); box-shadow:0 20px 70px #062e3840; }
+dialog.panel { margin:auto; max-width:94vw; }
+.panel::backdrop { background:#062e38b8; }
+.brand { text-transform:uppercase; font-weight:700; font-size:.8rem; letter-spacing:.22em; }
+.panel h1,.panel h2 { font-family:var(--mt-font-display,serif); font-size:1.65rem; margin:.8rem 0; line-height:1.15; }
+.panel h2 { font-size:1.35rem; }
+.panel article { padding:.85rem 0; border-top:1px solid #d7a92970; overflow-wrap:anywhere; }
+.panel p,.panel details,.panel label { margin:.85rem 0; display:block; }
+.panel label { font-weight:500; }
+.panel input:not([type=checkbox]) { width:100%; border:1px solid #48736e; padding:.7rem; margin-top:.3rem; border-radius:10px; background:white; }
+.panel button,.panel a { display:inline-block; cursor:pointer; border-radius:28px; color:#fff9eb; background:#00443f; padding:.65rem 1rem; margin:.25rem .4rem .25rem 0; font-size:.92rem; }
+.panel a { background:transparent; color:#00443f; text-decoration:underline; }
+.panel button:disabled { opacity:.6; cursor:wait; }
+.panel :focus-visible { outline:3px solid #ac7000; outline-offset:3px; }
+.panel img { margin:auto; padding:10px; background:white; }
+.panel [role=alert] { color:#8b251f; }
+
+/* Embedded MFA: inherit the existing Team Access glass popover. */
+.embedded {
+  display: grid;
+  min-width: 0;
+  gap: 9px;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.embedded .brand { display: none; }
+.embedded h1 { margin: 0 0 3px; font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .04em; }
+.embedded p, .embedded details { margin: 0; }
+.embedded form { display: grid; gap: 9px; min-width: 0; }
+.embedded label { display: grid; gap: 5px; font-size: 12px; }
+.embedded label:has(input[type=checkbox]) { display: flex; align-items: center; gap: 7px; }
+.embedded label input[type=checkbox] { appearance: auto; accent-color: #9dbcb5; width: 13px; height: 13px; flex: 0 0 13px; padding: 0; margin: 0; border-radius: 3px; }
+.embedded input[name=code] { text-align: center; letter-spacing: .2em; font-variant-numeric: tabular-nums; }
+.embedded form > p, .embedded details > p { font-size: 11px; color: rgba(255,255,255,.78); }
+.embedded button { justify-self: center; width: max-content; max-width: 100%; padding: 5px 16px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; background: rgba(22,35,39,.42); color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.embedded button:hover { background: rgba(22,35,39,.55); border-color: rgba(255,255,255,.38); }
+.embedded button:disabled { opacity: .5; cursor: wait; }
+.embedded > button:last-child { padding: 2px 4px; border: 0; background: transparent; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.embedded summary { cursor: pointer; font-size: 12px; }
+.embedded details > p { margin-top: 6px; }
+.embedded img { max-width: 100%; height: auto; background: #fff; padding: 6px; border-radius: 6px; }
+.embedded [role=alert] { color: #ffd1c8; font-size: 12px; }
+.embedded :focus-visible { outline: 2px solid rgba(255,255,255,.85); outline-offset: 2px; }
+
+/* Centred embedded MFA layout */
+.embedded {
+  width: 100%;
+  text-align: center;
+  justify-items: center;
+  align-items: center;
+}
+
+.embedded form {
+  width: 100%;
+  justify-items: center;
+  text-align: center;
+}
+
+.embedded label {
+  width: 100%;
+  text-align: center;
+  justify-items: center;
+}
+
+.embedded label:has(input[type=checkbox]) {
+  justify-content: center;
+  align-items: center;
+}
+
+.embedded details,
+.embedded summary,
+.embedded p {
+  text-align: center;
+}
+
+
+/* Centred embedded MFA layout */
+.embedded {
+  width: 100%;
+  text-align: center;
+  justify-items: center;
+  align-items: center;
+}
+
+.embedded form {
+  width: 100%;
+  justify-items: center;
+  text-align: center;
+}
+
+.embedded label {
+  width: 100%;
+  text-align: center;
+  justify-items: center;
+}
+
+.embedded label:has(input[type=checkbox]) {
+  justify-content: center;
+  align-items: center;
+}
+
+.embedded details,
+.embedded summary,
+.embedded p {
+  text-align: center;
+}
+
+
+/* Embedded MFA: final centred glass alignment. */
+.embedded {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+}
+.embedded > h1, .embedded > p, .embedded > details,
+.embedded form, .embedded form > p, .embedded form > label,
+.embedded details > summary, .embedded details > p {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  justify-items: center;
+}
+.embedded form { display: grid; gap: 9px; }
+.embedded form > label { display: grid; gap: 5px; align-items: center; }
+.embedded form > label:has(input[type=checkbox]) {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.embedded form > label input:not([type=checkbox]) { width: 100%; text-align: center; }
+.embedded form > label input[type=checkbox] { width: 13px; height: 13px; flex: 0 0 13px; margin: 0; padding: 0; }
+.embedded form > p { max-width: 100%; }
+.embedded details { justify-self: center; }
+.embedded details > summary { display: list-item; list-style-position: inside; }
+.embedded img { display: block; box-sizing: border-box; width: min(100%, 180px); height: auto; margin: 0 auto; }
+.embedded button { justify-self: center; }
+.embedded [role=alert] { text-align: center; overflow-wrap: anywhere; }
+/* Standalone account security: premium glass. */
+/* Match the homepage Team Access popover without affecting embedded MFA. */
+.scene {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  min-height: 0;
+  padding: clamp(12px, 2.5vh, 24px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(rgba(0,0,0,.26), rgba(0,0,0,.38)), url('/images/team/login-welcome.png') left center / cover no-repeat;
+}
+html:has(.scene), body:has(.scene) { overflow: hidden; }
+.scene > .panel {
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.25) transparent;
+  padding: clamp(16px, 2.5vh, 24px);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 18px;
+  background: rgba(12,12,12,.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: #fff;
+  color-scheme: dark;
+  box-shadow: 0 14px 45px rgba(0,0,0,.18);
+  font: 400 .86rem/1.35 var(--font-catamaran, var(--mt-font-body, sans-serif));
+  text-align: center;
+}
+.scene > .panel .brand { font-size: .64rem; letter-spacing: .22em; color: #e7d2a1; margin: 0 0 .3rem; }
+.scene > .panel h1 { font: 600 1.2rem/1.2 var(--font-catamaran, var(--mt-font-body, sans-serif)); margin: 0 0 .55rem; }
+.scene > .panel h2 { font: 500 .96rem/1.25 var(--font-catamaran, var(--mt-font-body, sans-serif)); color: #e7d2a1; margin: .85rem 0 .35rem; }
+.scene > .panel p, .scene > .panel details, .scene > .panel label { margin: .4rem 0; }
+.scene > .panel > p:not(.brand) { font-size: .8rem; color: rgba(255,255,255,.84); }
+.scene > .panel article {
+  padding: .6rem .7rem;
+  margin: .3rem 0;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 11px;
+  background: rgba(255,255,255,.045);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.scene > .panel article strong { font-weight: 600; font-size: .85rem; }
+.scene > .panel article p { font-size: .75rem; margin: .3rem 0; color: rgba(255,255,255,.8); }
+.scene > .panel button, .scene > .panel a {
+  color: #fff;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 999px;
+  padding: .37rem .72rem;
+  margin: .18rem .14rem;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.35;
+  text-decoration: none;
+  max-width: 100%;
+  white-space: normal;
+  transition: background .2s, border-color .2s;
+}
+.scene > .panel button:hover:not(:disabled), .scene > .panel a:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.5); }
+.scene > .panel form { display: grid; gap: .35rem; }
+.scene > .panel input:not([type=checkbox]) { box-sizing: border-box; color: #fff; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: .45rem .8rem; caret-color: white; }
+.scene > .panel input::placeholder { color: rgba(255,255,255,.65); }
+.scene > .panel img { max-width: min(100%, 180px); height: auto; border-radius: 8px; padding: 6px; }
+.scene > .panel [role=alert] { color: #ffd0c6; }
+.scene > .panel :focus-visible { outline: 2px solid #f4d18a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .scene > .panel button, .scene > .panel a { transition: none; } }
+
+/* Standalone account security: final alignment. */
+/* Only the active account view; leave the enrollment and embedded MFA layouts alone. */
+.scene > .panel:has(> a[href="/team"]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 9px 10px;
+  width: min(100%, 28rem);
+  padding: clamp(16px, 2.8vh, 26px);
+  max-height: calc(100dvh - 2 * clamp(12px, 2.5vh, 24px));
+  background: rgba(9,9,9,.65);
+  text-align: left;
+}
+.scene > .panel:has(> a[href="/team"]) > * { grid-column: 1 / -1; min-width: 0; }
+.scene > .panel:has(> a[href="/team"]) > .brand,
+.scene > .panel:has(> a[href="/team"]) > h1 { text-align: center; margin: 0; }
+.scene > .panel:has(> a[href="/team"]) > h1 { font-size: 1.25rem; }
+.scene > .panel:has(> a[href="/team"]) > p:not(.brand) { margin: 0; line-height: 1.45; }
+.scene > .panel:has(> a[href="/team"]) > h1 + p { text-align: center; }
+.scene > .panel:has(> a[href="/team"]) > h2 {
+  margin: 5px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  font-weight: 600;
+  font-size: .88rem;
+  letter-spacing: .025em;
+  text-align: left;
+}
+.scene > .panel:has(> a[href="/team"]) > article {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: start;
+  gap: 4px 9px;
+  padding: 11px 12px;
+  margin: 0;
+}
+.scene > .panel:has(> a[href="/team"]) > article > strong { grid-column: 1; line-height: 1.4; }
+.scene > .panel:has(> a[href="/team"]) > article > p { grid-column: 1 / -1; grid-row: 2; margin: 0; line-height: 1.45; }
+.scene > .panel:has(> a[href="/team"]) > article > button { grid-column: 2; grid-row: 1; justify-self: end; font-size: .72rem; padding: .28rem .62rem; }
+.scene > .panel:has(> a[href="/team"]) button,
+.scene > .panel:has(> a[href="/team"]) a { margin: 0; text-align: center; }
+.scene > .panel:has(> a[href="/team"]) > button { min-height: 34px; }
+.scene > .panel:has(> a[href="/team"]) > button:has(+ a[href="/team"]) { margin-bottom: 4px; }
+.scene > .panel:has(> a[href="/team"]) > h2 + button:has(+ button + a[href="/team"]) { grid-column: 1; }
+.scene > .panel:has(> a[href="/team"]) > h2 + button + button:has(+ a[href="/team"]) { grid-column: 2; margin-bottom: 0; }
+.scene > .panel:has(> a[href="/team"]) > a[href="/team"] {
+  grid-column: 1; display: grid; place-items: center; min-height: 36px;
+  background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.34);
+}
+.scene > .panel:has(> a[href="/team"]) > button:last-child {
+  grid-column: 2; min-height: 36px;
+}
+.scene > .panel:has(> a[href="/team"]) > [role="region"] { overflow-wrap: anywhere; }
+.scene > .panel:has(> a[href="/team"]) > [role="alert"] { grid-row: auto; }
+@media (max-width: 380px) {
+  .scene > .panel:has(> a[href="/team"]) > article { grid-template-columns: minmax(0,1fr); }
+  .scene > .panel:has(> a[href="/team"]) > article > button { grid-column: 1; grid-row: 3; justify-self: start; }
+}

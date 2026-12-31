@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 1600 160" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="far" x2="0" y2="1">
+    <stop stop-color="#a1bebb"/>
+    <stop offset="1" stop-color="#d5e4e0"/>
+  </linearGradient>
+  <linearGradient id="mid" x2="0" y2="1">
+    <stop stop-color="#638e8b"/>
+    <stop offset="1" stop-color="#315b5c"/>
+  </linearGradient>
+  <linearGradient id="near" x2="0" y2="1">
+    <stop stop-color="#305f60"/>
+    <stop offset=".9" stop-color="#082629"/>
+  </linearGradient>
+  <filter id="mist">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+</defs>
+
+<path fill="url(#far)" d="
+M0 49 L38 40 65 24 96 29 130 45
+170 53 215 39 245 47 290 65
+340 59 385 38 410 45 465 70
+520 78 570 61 610 46 645 57
+700 82 760 90 820 73 880 59
+940 72 1000 49 1050 32 1100 40
+1150 58 1200 72 1250 55 1300 34
+1350 42 1400 61 1460 40 1510 22
+1560 31 1600 48 V160 H0Z"/>
+
+<path fill="#e6efeb" opacity=".5"
+filter="url(#mist)" d="
+M0 83 Q400 50 800 105 T1600 75
+V110 H0Z"/>
+
+<path fill="url(#mid)" d="
+M0 79 L55 65 105 70 160 88
+220 83 280 71 340 85 400 101
+470 92 530 77 590 88 650 108
+720 119 800 102 870 88 930 97
+990 79 1050 62 1110 74 1170 94
+1240 102 1310 83 1380 70
+1450 83 1520 60 1600 75 V160 H0Z"/>
+
+<path fill="url(#near)" d="
+M0 115 L80 97 150 105 230 121
+310 111 390 105 470 123 550 134
+630 126 720 139 810 125 900 113
+990 124 1080 107 1170 95
+1260 112 1350 122 1440 99
+1520 88 1600 101 V160 H0Z"/>
+</svg>

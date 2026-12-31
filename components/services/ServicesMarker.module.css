@@ -1,0 +1,126 @@
+
+/* Richer paper and photographs without a flat black wash */
+.marked {
+  filter: saturate(1.15) contrast(1.08);
+}
+
+/* The hand-marking follows the actual coded service title */
+.marked h3 {
+  isolation: isolate;
+}
+
+.marked h3:not(.absolute) {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.marked h3::before,
+.marked h3::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.marked h3::before {
+  inset: -0.15em -0.27em -0.12em -0.24em;
+  border-style: solid;
+  border-width: 2.5px 3px 2.7px 2px;
+  border-color: rgba(202, 47, 36, 0.86);
+  border-radius: 49% 54% 46% 52% / 54% 44% 57% 46%;
+  transform: rotate(-2.5deg);
+}
+
+.marked h3::after {
+  inset: -0.11em -0.30em -0.17em -0.19em;
+  border-style: solid;
+  border-width: 1.2px 1.8px 2px 1px;
+  border-color: rgba(164, 32, 26, 0.38);
+  border-top-color: transparent;
+  border-radius: 55% 45% 52% 47% / 45% 58% 43% 55%;
+  transform: rotate(1.7deg);
+}
+
+
+/* Tailor-Made Holidays: move hand-drawn circles left */
+.marked[data-service-index="8"] h3::before,
+.marked[data-service-index="8"] h3::after {
+  translate: -9px 0;
+}
+
+
+/* Clear the decoration overlapping Holidays */
+.marked[data-service-index="8"] h3 {
+  margin-left: 40px;
+}
+
+/* Follow the clipped paper silhouette, including while the button moves. */
+.cabinCard {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgb(31 15 8 / 32%))
+    drop-shadow(1px 3px 3px rgb(31 15 8 / 23%));
+}
+
+.weatheredPaper {
+  pointer-events: auto;
+  background-image:
+    radial-gradient(ellipse at 0 100%, rgb(135 62 28 / 24%), transparent 56%),
+    radial-gradient(ellipse at 100% 0, rgb(152 75 32 / 19%), transparent 54%),
+    linear-gradient(112deg, rgb(187 122 58 / 12%), rgb(224 171 94 / 7%) 55%, rgb(140 68 32 / 13%));
+}
+
+/* Place the grain beneath the lettering, photographs, and card fasteners. */
+.weatheredPaper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/images/services/parchment-paper.jpg") center / 190px auto;
+  opacity: 0.16;
+}
+
+.weatheredPaper[data-service-index="2"]::before {
+  opacity: 0.09;
+}
+
+.cabinBoardFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.68svh);
+  aspect-ratio: 1672 / 941;
+  transform: translate(-50%, -50%);
+}
+
+.cabinBoard {
+  position: absolute;
+  top: 30.7%;
+  left: 2.8%;
+  width: 47%;
+  height: 51%;
+  pointer-events: auto;
+  container-type: inline-size;
+}
+
+@media (width < 760px) or (aspect-ratio < 3/2) {
+  .cabinBoardFrame {
+    top: 12svh;
+    left: 50%;
+    width: min(calc(100vw - 24px), 69svh);
+    aspect-ratio: 1250 / 680;
+    transform: translateX(-50%);
+  }
+
+  .cabinBoard {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 3px solid #5e3821;
+    border-radius: 3px;
+    background: #61442e url("/images/services/walnut-desk.jpg") center / cover;
+    box-shadow: 0 0 0 1px #a07947, 0 6px 24px #130a06b3;
+  }
+}

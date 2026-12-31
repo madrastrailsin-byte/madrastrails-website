@@ -1,0 +1,3474 @@
+@font-face {
+  font-family: "KaThuli";
+  src: url("/fonts/ka-thuli.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Ringbearer";
+  src: url("/fonts/ringbearer.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'LED Counter 7';
+  src: url('/fonts/led-counter-7.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@import 'tailwindcss';
+
+@theme inline {
+  --font-serif: var(--font-cormorant-garamond), Georgia, serif;
+  --font-sans: var(--font-catamaran), system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  
+  --color-background: #071B24;
+  --color-foreground: #E8E8E8;
+  --color-card: #0B2A35;
+  --color-card-foreground: #E8E8E8;
+  --color-popover: #0B2A35;
+  --color-popover-foreground: #E8E8E8;
+  --color-primary: #123B47;
+  --color-primary-foreground: #F2E7CC;
+  --color-secondary: #C9A24A;
+  --color-secondary-foreground: #071B24;
+  --color-muted: #1a3a48;
+  --color-muted-foreground: #999999;
+  --color-accent: #C9A24A;
+  --color-accent-foreground: #071B24;
+  --color-destructive: #ff4444;
+  --color-border: #1a3a48;
+  --color-input: #0B2A35;
+  --color-ring: #C9A24A;
+  
+  --radius-sm: 0.375rem;
+  --radius-base: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+@layer base {
+  :root {
+    --mt-deep-teal: #041D22;
+    --mt-bg-dark: #03191D;
+    --mt-bg-deeper: #020F12;
+    --mt-bg-soft: #061A1F;
+    --mt-gold: #D4AF37;
+    --mt-antique-gold: #C9A24A;
+    --mt-cream: #F2E7CC;
+    --mt-logo-white: #FAFAF9;
+    --mt-light-x: 76%;
+    --mt-light-y: 10%;
+    --mt-light-warmth: 0.08;
+        /* Theme semantic tokens */
+    --mt-canvas: #03191D;
+    --mt-canvas-deep: #020F12;
+    --mt-surface: #061F25;
+    --mt-surface-elevated: #0A2930;
+
+    --mt-text-primary: #F6F0E3;
+    --mt-text-secondary: rgba(242, 231, 204, 0.72);
+    --mt-text-muted: rgba(242, 231, 204, 0.52);
+
+    --mt-accent: #D4AF37;
+    --mt-accent-soft: #C9A24A;
+    --mt-accent-contrast: #07141A;
+
+    --mt-border: rgba(212, 175, 55, 0.18);
+    --mt-border-strong: rgba(212, 175, 55, 0.38);
+
+    --mt-nav-bg: rgba(2, 15, 18, 0.76);
+    --mt-nav-bg-rest: rgba(2, 15, 18, 0.34);
+    --mt-nav-text: rgba(255, 255, 255, 0.78);
+    --mt-nav-text-active: #D4AF37;
+        --mt-shadow-soft: 0 12px 30px rgba(212, 175, 55, 0.18);
+    --mt-shadow-elevated: 0 18px 40px rgba(212, 175, 55, 0.28);
+        /* Signature typography */
+    --mt-font-display: var(--font-cormorant-garamond), Georgia, serif;
+    --mt-font-body: var(--font-catamaran), system-ui, sans-serif;
+    --mt-font-ui: var(--font-catamaran), system-ui, sans-serif;
+
+    --mt-display-weight: 500;
+    --mt-display-tracking: -0.025em;
+
+    --mt-body-weight: 400;
+    --mt-body-tracking: 0em;
+
+    --mt-ui-weight: 500;
+    --mt-ui-tracking: 0.06em;
+
+    --mt-eyebrow-tracking: 0.22em;
+  }
+  [data-theme="classic"] {
+    --mt-deep-teal: #FAFAF9;
+    --mt-bg-dark: #FAFAF9;
+    --mt-bg-deeper: #FAFAF9;
+    --mt-bg-soft: #FAFAF9;
+
+    --mt-gold: #C9A24A;
+    --mt-antique-gold: #B99245;
+    --mt-cream: #FAFAF9;
+    --mt-logo-white: #041D22;
+
+    --mt-canvas: #FAFAF9;
+    --mt-canvas-deep: #FAFAF9;
+    --mt-surface: #FAFAF9;
+    --mt-surface-elevated: #F4F2ED;
+
+    --mt-text-primary: #041D22;
+    --mt-text-secondary: rgba(4, 29, 34, 0.72);
+    --mt-text-muted: rgba(4, 29, 34, 0.52);
+
+    --mt-accent: #C9A24A;
+    --mt-accent-soft: #B99245;
+    --mt-accent-contrast: #041D22;
+
+    --mt-border: rgba(238, 232, 220, 0.12);
+    --mt-border-strong: rgba(183, 154, 100, 0.28);
+
+    --mt-nav-bg: rgba(250, 250, 249, 0.92);
+    --mt-nav-bg-rest: rgba(250, 250, 249, 0.82);
+    --mt-nav-text: rgba(4, 29, 34, 0.78);
+    --mt-nav-text-active: #C9A24A;
+        --mt-shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.16);
+    --mt-shadow-elevated: 0 18px 40px rgba(0, 0, 0, 0.22);
+            /* Classic typography — geometry locked to Signature */
+    --mt-font-display: var(--font-cormorant-garamond), Georgia, serif;
+    --mt-font-body: var(--font-catamaran), system-ui, sans-serif;
+    --mt-font-ui: var(--font-catamaran), system-ui, sans-serif;
+
+    --mt-display-weight: 700;
+    --mt-display-tracking: 0em;
+
+    --mt-body-weight: 300;
+    --mt-body-tracking: 0.01em;
+
+    --mt-ui-weight: 600;
+    --mt-ui-tracking: 0.08em;
+
+    --mt-eyebrow-tracking: 0.32em;
+  }
+  * {
+    @apply border-border;
+  }
+  
+  html,
+  body {
+    width: 100%;
+    max-width: none;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden !important;
+    overflow-y: visible;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    background:
+      radial-gradient(circle at var(--mt-light-x) var(--mt-light-y), rgba(13, 56, 63, 0.28), transparent 32%),
+      radial-gradient(circle at 22% 82%, rgba(8, 45, 52, 0.22), transparent 38%),
+      linear-gradient(135deg, var(--mt-bg-deeper) 0%, var(--mt-bg-dark) 48%, var(--mt-bg-soft) 100%);
+  }
+  html {
+  overflow-y: auto;
+}
+  body {
+    @apply text-foreground;
+    width: 100%;
+    max-width: none;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden !important;
+    overflow-y: visible;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    background-color: var(--mt-canvas);
+    background-image:
+      radial-gradient(circle at var(--mt-light-x) var(--mt-light-y), rgba(13, 56, 63, 0.22), transparent 32%),
+      radial-gradient(circle at calc(var(--mt-light-x) - 14%) calc(var(--mt-light-y) + 18%), rgba(201, 162, 74, var(--mt-light-warmth)), transparent 34%),
+      radial-gradient(circle at 24% 84%, rgba(8, 45, 52, 0.18), transparent 36%),
+      linear-gradient(135deg, var(--mt-canvas-deep) 0%, var(--mt-canvas) 48%, var(--mt-surface) 100%),
+      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" result="noise"/><feColorMatrix type="matrix" values="0 0 0 0 0.79 0 0 0 0 0.64 0 0 0 0 0.29 0 0 0 0.055 0"/></filter><rect width="120" height="120" fill="transparent" filter="url(%23noise)"/></svg>');
+    background-blend-mode: normal, normal, normal, normal, overlay;
+  }
+
+  #__next,
+  #__next > *,
+  body > div,
+  [data-nextjs-scroll-focus-boundary],
+  main {
+    width: 100%;
+    max-width: none;
+    min-height: 100%;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+    overflow-x: hidden !important;
+    overflow-y: visible;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  html::before,
+  html::after,
+  body::before,
+  body::after {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+@layer components {
+  .gradient-overlay {
+    background: linear-gradient(135deg, rgba(7, 27, 36, 0.4) 0%, rgba(11, 42, 53, 0.6) 50%, rgba(18, 59, 71, 0.8) 100%);
+  }
+  
+  .btn-gold {
+    @apply bg-[#D4AF37] text-[#03191D] px-8 py-3 rounded-lg font-semibold hover:bg-[#C9A24A] transition-all duration-300 shadow-lg hover:shadow-xl;
+    font-family: var(--font-catamaran), system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 249, 228, 0.34),
+      0 12px 30px rgba(212, 175, 55, 0.18);
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .section-spacing {
+    @apply py-20 md:py-32;
+  }
+  
+  .text-gold {
+    @apply text-[#C9A24A];
+  }
+  
+  .text-cream {
+    @apply text-[#F2E7CC];
+  }
+
+  .mt-display {
+  font-family: var(--mt-font-display);
+  font-weight: var(--mt-display-weight);
+  letter-spacing: var(--mt-display-tracking);
+}
+  
+  .mt-display-soft {
+  font-family: var(--mt-font-display);
+  font-weight: var(--mt-display-weight);
+  letter-spacing: var(--mt-display-tracking);
+}
+
+  .mt-body-copy {
+  font-family: var(--mt-font-body);
+  font-weight: var(--mt-body-weight);
+  letter-spacing: var(--mt-body-tracking);
+}
+
+  .mt-ui {
+  font-family: var(--mt-font-ui);
+  font-weight: var(--mt-ui-weight);
+  letter-spacing: var(--mt-ui-tracking);
+}
+
+  .mt-eyebrow {
+  font-family: var(--mt-font-ui);
+  font-weight: var(--mt-ui-weight);
+  letter-spacing: var(--mt-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+  .mt-signature {
+    font-family: var(--font-cormorant-garamond), Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.035em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+  }
+
+  .mt-destinations-bg {
+    background-color: var(--mt-bg-dark);
+    background-image:
+      radial-gradient(circle at 70% 18%, rgba(212, 175, 55, 0.045), transparent 28%),
+      radial-gradient(circle at 36% 78%, rgba(8, 45, 52, 0.2), transparent 34%),
+      linear-gradient(180deg, rgba(2, 15, 18, 0.56) 0%, rgba(3, 25, 29, 0) 24%, rgba(2, 15, 18, 0.38) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-opacity='0.038' stroke-width='0.7'%3E%3Cpath d='M35 182c34-41 72-60 116-55 38 5 68-5 99-35'/%3E%3Cpath d='M22 94c46 21 86 23 119 6 39-20 85-15 139 17'/%3E%3Cpath d='M73 266c23-35 49-51 79-47 42 5 72-8 92-40'/%3E%3Ccircle cx='92' cy='112' r='24'/%3E%3Ccircle cx='222' cy='206' r='34'/%3E%3Cpath d='M248 58c-18 17-37 27-58 29M121 38c21 12 46 16 76 12'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, auto, auto, 520px 520px;
+    background-position: center, center, center, 50% 14%;
+  }
+
+  .mt-destinations-texture-reveal {
+    background:
+      radial-gradient(circle at 18% 30%, rgba(201, 162, 74, 0.07), transparent 28%),
+      radial-gradient(circle at 78% 18%, rgba(4, 29, 34, 0.72), transparent 34%),
+      linear-gradient(115deg, rgba(2, 15, 18, 0.18), rgba(3, 25, 29, 0.02) 48%, rgba(201, 162, 74, 0.035));
+  }
+
+  .mt-hero-video {
+    opacity: 0;
+    transform: scale(1) translateZ(0);
+    transform-origin: 72% 46%;
+  }
+
+  .mt-hero-kenburns {
+    animation: mt-hero-kenburns 20s cubic-bezier(0.45, 0, 0.2, 1) infinite alternate;
+    transform-origin: 70% 45%;
+    will-change: transform;
+  }
+
+  .mt-hero-grade {
+    background:
+      radial-gradient(ellipse at 51% 48%, rgba(255, 255, 255, 0.032) 0%, transparent 40%, rgba(3, 9, 14, 0.08) 80%, rgba(2, 6, 10, 0.216) 100%),
+      radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(3, 9, 14, 0.06) 76%, rgba(2, 6, 10, 0.188) 100%);
+  }
+
+  .mt-hero-content-vignette {
+    background:
+      radial-gradient(ellipse at 25% 48%, rgba(2, 8, 12, 0.52) 0%, rgba(4, 17, 22, 0.34) 32%, rgba(4, 17, 22, 0.13) 62%, transparent 88%);
+  }
+
+  .mt-hero-feather {
+    background:
+      linear-gradient(103deg, rgba(2, 7, 10, 0.31) 0%, rgba(3, 12, 17, 0.16) 34%, rgba(4, 20, 24, 0.056) 64%, transparent 92%);
+  }
+
+  .mt-hero-gold-highlight {
+    background:
+      radial-gradient(circle at 66% 30%, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.095) 18%, rgba(212, 175, 55, 0.03) 39%, transparent 60%),
+      radial-gradient(ellipse at 70% 18%, rgba(250, 244, 232, 0.045), transparent 32%);
+  }
+
+  .mt-hero-top-vignette {
+    background:
+      linear-gradient(180deg, rgba(2, 6, 10, 0.34), rgba(3, 8, 12, 0.13) 30%, transparent 62%);
+  }
+
+  .mt-hero-bottom-vignette {
+    background:
+      linear-gradient(0deg, rgba(2, 6, 10, 0.34), rgba(3, 8, 12, 0.132) 34%, transparent 70%);
+  }
+
+  .mt-hero-scroll-settle {
+    opacity: 0;
+    background:
+      linear-gradient(180deg, rgba(2, 6, 10, 0.04), rgba(2, 6, 10, 0.16)),
+      radial-gradient(ellipse at 50% 96%, rgba(3, 25, 29, 0.2), transparent 56%);
+  }
+
+  .mt-hero-video-shell,
+  .mt-hero-depth-overlay,
+  .mt-hero-exit-group {
+    will-change: transform;
+  }
+
+  .mt-gold-sheen {
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mt-gold-sheen::before {
+    content: '';
+    position: absolute;
+    inset: -65% -100%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(110deg, transparent 36%, rgba(255, 247, 220, 0.24) 50%, transparent 64%);
+    transform: translateX(-42%);
+    transition:
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mt-gold-sheen:hover {
+    transform: translateY(-2px) translateZ(0);
+  }
+
+  .mt-gold-sheen:is(button, .btn-gold):hover,
+  button .mt-gold-sheen:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 249, 228, 0.26),
+      0 16px 34px rgba(201, 162, 74, 0.22),
+      0 0 24px rgba(201, 162, 74, 0.1),
+      0 10px 22px rgba(0, 0, 0, 0.2);
+  }
+
+  .mt-gold-sheen:active {
+    transform: translateY(0.5px) translateZ(0);
+  }
+
+  .mt-gold-sheen:hover::before {
+    opacity: 1;
+    transform: translateX(42%);
+  }
+
+  .mt-gold-sheen:hover svg {
+    transform: rotate(2deg);
+  }
+
+  .mt-premium-nav {
+    overflow: visible;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.018) 42%, rgba(3, 25, 29, 0.14)),
+      radial-gradient(ellipse at 18% 0%, rgba(200, 169, 106, 0.09), transparent 44%);
+    -webkit-backdrop-filter: blur(20px) saturate(128%);
+    backdrop-filter: blur(20px) saturate(128%);
+    transition:
+      background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      backdrop-filter 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      -webkit-backdrop-filter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.085),
+      inset 0 -1px 0 rgba(200, 169, 106, 0.07),
+      0 18px 52px rgba(0, 0, 0, 0.18);
+  }
+
+  .mt-premium-nav::before,
+  .mt-premium-nav::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    pointer-events: none;
+  }
+
+  .mt-premium-nav::before {
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 249, 228, 0.16), transparent);
+  }
+
+  .mt-premium-nav::after {
+    bottom: 0;
+    height: 18px;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.1));
+  }
+
+  .mt-premium-nav.mt-nav-scrolled {
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.058), rgba(255, 255, 255, 0.012) 38%, rgba(2, 15, 18, 0.24)),
+      radial-gradient(ellipse at 18% 0%, rgba(200, 169, 106, 0.085), transparent 42%);
+    -webkit-backdrop-filter: blur(24px) saturate(134%);
+    backdrop-filter: blur(24px) saturate(134%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      inset 0 -1px 0 rgba(200, 169, 106, 0.095),
+      0 22px 62px rgba(0, 0, 0, 0.24);
+  }
+
+  .mt-story-service-panel,
+  .mt-story-destination-bg,
+  .mt-story-destination-copy,
+  .mt-story-destination-stage,
+  .mt-story-stat-illustration,
+  .mt-story-stat-promise,
+  .mt-story-experience-copy,
+  .mt-story-experience-card,
+  .mt-scroll-footer {
+    will-change: transform, opacity;
+  }
+
+  .mt-story-image {
+    transform-origin: 50% 58%;
+    filter: saturate(0.94) contrast(1.04) sepia(0.04);
+  }
+
+  .mt-story-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      linear-gradient(115deg, transparent 12%, rgba(255, 249, 228, 0.09) 48%, transparent 72%),
+      radial-gradient(circle at 68% 24%, rgba(201, 162, 74, 0.08), transparent 38%);
+    transition:
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(8px) translateZ(0);
+  }
+
+  .group:hover .mt-story-image::after {
+    opacity: 0.75;
+    transform: translateY(0) translateZ(0);
+  }
+
+  .mt-premium-glass {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012)),
+      rgba(6, 31, 40, 0.34);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 249, 228, 0.08),
+      inset 0 -1px 0 rgba(201, 162, 74, 0.055),
+      0 22px 70px rgba(0, 0, 0, 0.22);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .mt-journey-motif::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='420' viewBox='0 0 620 420'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.8'%3E%3Cpath d='M16 318C108 184 184 158 262 234c72 70 154 64 244-18 38-35 67-54 98-56'/%3E%3Cpath d='M52 104c70 38 130 43 180 15 74-41 148-27 224 42'/%3E%3Cpath d='M166 376c58-66 116-82 174-48 44 26 92 20 145-18'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 82% 18%;
+    background-size: min(760px, 78vw) auto;
+    mix-blend-mode: screen;
+  }
+
+  .mt-destinations-contour::after {
+    content: '';
+    position: absolute;
+    inset: -8% -6%;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='860' height='520' viewBox='0 0 860 520'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.75' stroke-linecap='round'%3E%3Cpath d='M26 398C118 288 202 250 278 284c96 44 164 22 242-68 76-88 154-118 302-84'/%3E%3Cpath d='M72 166c98 42 178 40 240-6 82-60 178-54 288 18 58 38 118 48 190 30'/%3E%3Cpath d='M168 472c58-78 128-103 210-76 72 24 128 10 188-42 44-38 92-56 144-54'/%3E%3Cpath d='M604 76c-38 48-82 72-132 72-44 0-88 18-132 54'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 50% 42%;
+    background-size: min(980px, 112vw) auto;
+    mix-blend-mode: screen;
+    transform: translate3d(0, 0, 0);
+    animation: mt-destination-contour-drift 28s cubic-bezier(0.45, 0, 0.2, 1) infinite alternate;
+  }
+
+  .mt-experience-grade {
+    filter: saturate(0.94) contrast(1.04) sepia(0.035);
+  }
+
+  @keyframes mt-hero-kenburns {
+    from {
+      transform: scale(1) translateZ(0);
+    }
+
+    to {
+      transform: scale(1.026) translate3d(-0.25%, -0.18%, 0);
+    }
+  }
+
+  @keyframes mt-destination-contour-drift {
+    from {
+      transform: translate3d(-0.6%, -0.4%, 0);
+    }
+
+    to {
+      transform: translate3d(0.6%, 0.4%, 0);
+    }
+  }
+
+  .mt-scene03-stage {
+    min-height: clamp(30rem, 40vw, 42rem);
+  }
+
+  .mt-scene03-grid {
+    min-height: inherit;
+  }
+
+  .mt-scene03-copy-column {
+    min-height: inherit;
+  }
+
+  .mt-scene03-visual {
+    min-height: inherit;
+  }
+
+  .mt-scene03-image-shell {
+    transform: translateZ(0);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.08) 2%,
+      rgba(0, 0, 0, 0.55) 8%,
+      #000 18%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.08) 2%,
+      rgba(0, 0, 0, 0.55) 8%,
+      #000 18%,
+      #000 100%
+    );
+  }
+
+  .mt-scene03-hotel-image {
+    transform: scale(1) translateZ(0);
+    transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: saturate(0.96) contrast(1.03);
+  }
+
+  .mt-scene03-image-shell:hover .mt-scene03-hotel-image {
+    transform: scale(1.018) translateZ(0);
+  }
+
+  .mt-scene03-image-feather {
+    background:
+      radial-gradient(
+        circle at 28% 50%,
+        rgba(201, 162, 74, 0.05),
+        transparent 32%
+      );
+  }
+
+  .mt-scene03-image-vignette {
+    background:
+      radial-gradient(
+        ellipse at 72% 42%,
+        transparent 48%,
+        rgba(2, 15, 18, 0.08) 82%,
+        rgba(2, 15, 18, 0.08) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(2, 15, 18, 0.05),
+        transparent 30%,
+        rgba(2, 15, 18, 0.06)
+      );
+  }
+
+  .mt-scene03-panel {
+    animation: mt-scene03-panel-float 7.2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  }
+
+  .mt-scene03-support-card {
+    opacity: 0.92;
+    transition:
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mt-scene03-support-card:hover {
+    opacity: 1;
+  }
+
+  @keyframes mt-scene03-panel-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+      transform: translate3d(0, -5px, 0);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .mt-scene03-stage {
+      aspect-ratio: auto;
+      min-height: auto;
+    }
+
+    .mt-scene03-support {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .mt-scene03-support-card {
+      flex: 1 1 calc(33.333% - 0.35rem);
+      min-width: 6.5rem;
+    }
+  }
+}
+
+main.bg-\[\#0D1117\],
+section.bg-\[\#0D1117\],
+div.bg-\[\#0D1117\] {
+  background-color: var(--mt-bg-dark);
+}
+
+html,
+body,
+main.bg-\[\#0D1117\] {
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .mt-hero-video {
+    transform: translateZ(0) !important;
+  }
+
+  .mt-hero-kenburns {
+    animation: none !important;
+    transform: translateZ(0) !important;
+  }
+
+  .mt-hero-video-shell,
+  .mt-hero-depth-overlay,
+  .mt-hero-exit-group {
+    transform: translateZ(0) !important;
+  }
+
+  .mt-gold-sheen:hover {
+    transform: translateZ(0);
+  }
+
+  .mt-gold-sheen::before {
+    display: none;
+  }
+
+  .mt-destinations-contour::after {
+    animation: none !important;
+    transform: translateZ(0) !important;
+  }
+
+  .mt-scene03-panel {
+    animation: none !important;
+    transform: translateZ(0) !important;
+  }
+
+  .mt-scene03-image-shell:hover .mt-scene03-hotel-image {
+    transform: translateZ(0) !important;
+  }
+}
+
+/* Royal dispatch acknowledgement — premium golden line sweep */
+.mt-logo-receipt {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.mt-logo-receipt::before {
+  content: '';
+  position: absolute;
+  top: -45%;
+  bottom: -45%;
+  left: -42%;
+  width: 34%;
+  z-index: 5;
+  pointer-events: none;
+
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 238, 175, 0.08) 28%,
+    rgba(255, 226, 125, 0.42) 43%,
+    rgba(255, 255, 235, 0.98) 50%,
+    rgba(223, 176, 62, 0.52) 57%,
+    rgba(255, 238, 175, 0.1) 72%,
+    transparent 100%
+  );
+
+  filter: blur(2px);
+  mix-blend-mode: screen;
+  transform: skewX(-18deg);
+  animation: royalLightSweep 2600ms ease-in-out forwards;
+}
+
+@keyframes royalLightSweep {
+  0% {
+    left: -42%;
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.35;
+  }
+
+  48% {
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 0.35;
+  }
+
+  100% {
+    left: 112%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-logo-receipt::before {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+.intro-tile-cluster {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  pointer-events: none;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  opacity: 0.62;
+}
+
+.intro-tile-cluster-a {
+  left: -3%;
+  top: 8%;
+  width: 24rem;
+  transform: rotateX(58deg) rotateZ(-12deg);
+}
+
+.intro-tile-cluster-b {
+  right: -2%;
+  top: 18%;
+  width: 20rem;
+  transform: rotateX(60deg) rotateZ(10deg);
+}
+
+.intro-tile-cluster-c {
+  left: 50%;
+  bottom: -8%;
+  width: 28rem;
+  transform: translateX(-50%) rotateX(60deg) rotateZ(-5deg);
+}
+
+.intro-tile-cluster span {
+  aspect-ratio: 1.35;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(18, 26, 28, 0.72) 44%,
+      rgba(2, 6, 7, 0.96)
+    );
+  box-shadow:
+    0 18px 30px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -8px 12px rgba(0, 0, 0, 0.38);
+  animation: intro-tile-cluster-breathe 5.8s ease-in-out infinite;
+}
+
+.intro-tile-cluster span:nth-child(2n) {
+  animation-delay: -1.4s;
+}
+
+.intro-tile-cluster span:nth-child(3n) {
+  animation-delay: -2.8s;
+}
+
+.intro-tile-cluster span:nth-child(5n) {
+  border-color: rgba(212, 175, 55, 0.14);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(212, 175, 55, 0.13),
+      rgba(22, 27, 27, 0.74) 44%,
+      rgba(2, 6, 7, 0.98)
+    );
+}
+
+@keyframes intro-tile-cluster-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    filter: brightness(0.72);
+  }
+
+  50% {
+    transform: translate3d(0, -6px, 34px);
+    filter: brightness(1.08);
+  }
+}
+
+@media (max-width: 767px) {
+  .intro-tile-cluster-a {
+    left: -22%;
+    top: 10%;
+    width: 18rem;
+  }
+
+  .intro-tile-cluster-b {
+    right: -24%;
+    top: 22%;
+    width: 16rem;
+  }
+
+  .intro-tile-cluster-c {
+    bottom: -2%;
+    width: 21rem;
+  }
+
+  .intro-tile-cluster {
+    opacity: 0.42;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-tile-cluster span {
+    animation: none;
+  }
+}
+.intro-hex-field {
+  position: absolute;
+  inset: -10%;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(5rem, 1fr));
+  grid-auto-rows: clamp(5.8rem, 8vw, 8.8rem);
+  gap: 0.45rem;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.72;
+  transform: rotate(-3deg) scale(1.08);
+  transform-origin: center;
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    #000 10%,
+    rgba(0, 0, 0, 0.94) 58%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse at center,
+    #000 10%,
+    rgba(0, 0, 0, 0.94) 58%,
+    transparent 100%
+  );
+}
+
+.intro-hex-field span {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(
+    25% 5%,
+    75% 5%,
+    100% 50%,
+    75% 95%,
+    25% 95%,
+    0 50%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(15, 25, 28, 0.78) 34%,
+      rgba(2, 7, 8, 0.98) 76%
+    );
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.09),
+    inset -10px -14px 20px rgba(0, 0, 0, 0.64),
+    0 18px 26px rgba(0, 0, 0, 0.72);
+  opacity: 0.52;
+  transform: scale(0.96) translateY(0);
+  animation: intro-hex-breathe 6.8s ease-in-out infinite;
+  will-change: transform, opacity, filter;
+}
+
+.intro-hex-field span:nth-child(even) {
+  transform: translateX(52%) scale(0.96);
+}
+
+.intro-hex-field span:nth-child(3n) {
+  animation-delay: -1.4s;
+}
+
+.intro-hex-field span:nth-child(4n) {
+  animation-delay: -2.7s;
+  animation-duration: 7.8s;
+}
+
+.intro-hex-field span:nth-child(5n) {
+  animation-delay: -4.1s;
+  border-color: rgba(212, 175, 55, 0.1);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(212, 175, 55, 0.11) 0%,
+      rgba(17, 27, 28, 0.8) 35%,
+      rgba(2, 7, 8, 0.98) 76%
+    );
+}
+
+.intro-hex-field span:nth-child(7n) {
+  animation-duration: 8.8s;
+}
+
+@keyframes intro-hex-breathe {
+  0%,
+  100% {
+    opacity: 0.32;
+    filter: brightness(0.62);
+    translate: 0 0;
+    scale: 0.96;
+  }
+
+  48% {
+    opacity: 0.76;
+    filter: brightness(1.18);
+    translate: 0 -8px;
+    scale: 1.025;
+  }
+
+  62% {
+    opacity: 0.58;
+    filter: brightness(0.88);
+    translate: 0 -3px;
+    scale: 1;
+  }
+}
+
+.intro-hex-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(1, 6, 7, 0.12),
+      rgba(1, 6, 7, 0.55) 48%,
+      rgba(1, 6, 7, 0.9) 100%
+    );
+}
+
+@media (max-width: 767px) {
+  .intro-hex-field {
+    inset: -14%;
+    grid-template-columns: repeat(8, minmax(4.8rem, 1fr));
+    grid-auto-rows: 6.2rem;
+    gap: 0.32rem;
+    opacity: 0.58;
+    transform: rotate(-3deg) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-hex-field span {
+    animation: none;
+    opacity: 0.45;
+    filter: brightness(0.8);
+  }
+}
+
+/* ==========================================================================
+   CLASSIC THEME — HOMEPAGE
+   Approved direction: warm heritage atlas / illustrated luxury travel folio.
+   Visual-only layer. Signature, geometry, type sizing and interaction logic
+   remain untouched.
+   ========================================================================== */
+
+/* Classic homepage palette */
+[data-theme="classic"] {
+  --mt-classic-parchment: #F3E3C8;
+  --mt-classic-parchment-light: #F8EDD9;
+  --mt-classic-parchment-deep: #EBD7B8;
+  --mt-classic-ink: #041D22;
+  --mt-classic-gold: #A8792F;
+  --mt-classic-line: rgba(142, 100, 40, 0.24);
+}
+
+/* Header: warmer lacquered parchment glass */
+[data-theme="classic"] .mt-premium-nav {
+  background-color: rgba(247, 235, 215, 0.95) !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.42), rgba(232,211,179,0.20)),
+    radial-gradient(ellipse at 16% 0%, rgba(168,121,47,0.09), transparent 48%) !important;
+  border-color: rgba(142,100,40,0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.86),
+    inset 0 -1px 0 rgba(142,100,40,0.14),
+    0 14px 38px rgba(72,52,27,0.10) !important;
+}
+
+[data-theme="classic"] .mt-premium-nav.mt-nav-scrolled {
+  background-color: rgba(247,235,215,0.98) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.92),
+    inset 0 -1px 0 rgba(142,100,40,0.18),
+    0 18px 46px rgba(72,52,27,0.13) !important;
+}
+
+/* Services: route-map band with stronger controls */
+[data-theme="classic"] .mt-scroll-services {
+  --mt-canvas: #F3E3C8;
+  background:
+    radial-gradient(circle at 18% 55%, rgba(168,121,47,0.08), transparent 28%),
+    radial-gradient(circle at 80% 22%, rgba(4,29,34,0.035), transparent 30%),
+    linear-gradient(180deg, #F8ECD7 0%, #F2E1C4 55%, #EED9B8 100%) !important;
+  border-bottom: 1px solid rgba(142,100,40,0.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.68);
+}
+
+[data-theme="classic"] .mt-scroll-services::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.62;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20960%20260'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.1'%20stroke-linecap='round'%3E%0A%3Cpath%20stroke-dasharray='5%2010'%20d='M30%20194C170%2047%20322%2048%20433%20137c118%2094%20247%2082%20369-21%2045-38%2083-57%20128-66'%2F%3E%0A%3Ccircle%20cx='30'%20cy='194'%20r='4'%2F%3E%3Ccircle%20cx='930'%20cy='50'%20r='4'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform='translate(474%20118)%20rotate(-18)'%20fill='none'%20stroke='#8E6428'%20stroke-width='1.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M-28%200h56M4%200l-17-17M4%200l-17%2017M20%200l10-8M20%200l10%208'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20260%20260'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Ccircle%20cx='130'%20cy='130'%20r='92'%2F%3E%3Ccircle%20cx='130'%20cy='130'%20r='72'%2F%3E%3Ccircle%20cx='130'%20cy='130'%20r='12'%2F%3E%0A%3Cpath%20d='M130%2018v28M130%20214v28M18%20130h28M214%20130h28M51%2051l20%2020M189%20189l20%2020M209%2051l-20%2020M71%20189l-20%2020'%2F%3E%0A%3Cpath%20d='M130%2049l14%2067%2067%2014-67%2014-14%2067-14-67-67-14%2067-14z'%2F%3E%0A%3Cpath%20d='M130%2049l-14%2067%2014%2014%2014-14zM211%20130l-67-14-14%2014%2014%2014z'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 52% 48%, 4% 55%;
+  background-size: min(1080px,96vw) auto, 150px 150px;
+}
+
+[data-theme="classic"] .mt-scroll-services button[aria-expanded] {
+  color: #D4AF37 !important;
+  border-color: rgba(212,175,55,0.45) !important;
+  background: #111719 !important;
+  box-shadow: 0 7px 18px rgba(0,0,0,0.16) !important;
+}
+
+[data-theme="classic"] .mt-scroll-services button[aria-expanded]:hover,
+[data-theme="classic"] .mt-scroll-services button[aria-expanded="true"] {
+  color: #07171A !important;
+  border-color: #D4AF37 !important;
+  background: #D4AF37 !important;
+}
+
+[data-theme="classic"] .mt-scroll-services button[aria-expanded] svg {
+  color: #D4AF37 !important;
+}
+
+[data-theme="classic"] .mt-scroll-services button[aria-expanded]:hover svg,
+[data-theme="classic"] .mt-scroll-services button[aria-expanded="true"] svg {
+  color: #07171A !important;
+}
+
+/* Destinations: large atlas, compass, route and expedition drawings */
+[data-theme="classic"] .mt-destinations-bg {
+  --mt-canvas: #F3E3C8;
+  background-color: #F3E3C8 !important;
+  background-image:
+    radial-gradient(circle at 72% 24%, rgba(4,29,34,0.055), transparent 30%),
+    radial-gradient(circle at 19% 30%, rgba(168,121,47,0.09), transparent 29%),
+    linear-gradient(180deg, #F7E9D2 0%, #F1DFC2 52%, #F5E6CD 100%),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201200%20620'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M90%20187l47-37%2058%2010%2041-28%2050%2018%2043-12%2029%2031-13%2041-38%2014-19%2039-52%205-24%2035-49-4-11-28-42-7-20-37z'%2F%3E%0A%3Cpath%20d='M317%20103l47-18%2046%2011%2021%2031-23%2025-39%202-22-19-30-7z'%2F%3E%0A%3Cpath%20d='M398%20251l39-30%2044%209%2030%2036%2048%206%2032%2030-12%2044%2034%2037-8%2045-39%2029-36-11-19-56-34-35-17-51-38-16z'%2F%3E%0A%3Cpath%20d='M571%20142l44-31%2054%206%2029-22%2061%2010%2026%2029%2054%201%2032%2029%2052-3%2031%2026-22%2035-51%2010-22%2029-43-6-31%2025-58-5-39-31-45%205-37-29-45-18z'%2F%3E%0A%3Cpath%20d='M816%20286l42-21%2038%2017%2013%2032%2038%2025-12%2035-38%208-19%2032-41-5-25-37-31-15%204-39z'%2F%3E%0A%3Cpath%20d='M1000%20414l33-19%2047%2010%2028%2031-13%2037-51%2012-41-19-8-29z'%2F%3E%0A%3Cpath%20d='M228%20392c44%2025%2080%2028%20111%207%2037-25%2082-20%20128%2017M685%20460c59-30%20117-33%20173-9%2048%2021%2091%2017%20132-11'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-size: auto, auto, auto, min(1280px,112vw) auto;
+  background-position: center, center, center, 50% 48%;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgba(142,100,40,0.22),
+    inset 0 -1px 0 rgba(4,29,34,0.07);
+}
+
+[data-theme="classic"] .mt-destinations-texture-reveal {
+  background:
+    radial-gradient(circle at 21% 40%, rgba(255,248,233,0.34), transparent 30%),
+    radial-gradient(circle at 78% 25%, rgba(4,29,34,0.045), transparent 36%);
+}
+
+[data-theme="classic"] .mt-journey-motif::before {
+  opacity: 0.30;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20960%20260'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.1'%20stroke-linecap='round'%3E%0A%3Cpath%20stroke-dasharray='5%2010'%20d='M30%20194C170%2047%20322%2048%20433%20137c118%2094%20247%2082%20369-21%2045-38%2083-57%20128-66'%2F%3E%0A%3Ccircle%20cx='30'%20cy='194'%20r='4'%2F%3E%3Ccircle%20cx='930'%20cy='50'%20r='4'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform='translate(474%20118)%20rotate(-18)'%20fill='none'%20stroke='#8E6428'%20stroke-width='1.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M-28%200h56M4%200l-17-17M4%200l-17%2017M20%200l10-8M20%200l10%208'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: 72% 20%;
+  background-size: min(1050px,96vw) auto;
+}
+
+[data-theme="classic"] .mt-destinations-contour::after {
+  opacity: 0.40;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20260%20260'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Ccircle%20cx='130'%20cy='130'%20r='92'%2F%3E%3Ccircle%20cx='130'%20cy='130'%20r='72'%2F%3E%3Ccircle%20cx='130'%20cy='130'%20r='12'%2F%3E%0A%3Cpath%20d='M130%2018v28M130%20214v28M18%20130h28M214%20130h28M51%2051l20%2020M189%20189l20%2020M209%2051l-20%2020M71%20189l-20%2020'%2F%3E%0A%3Cpath%20d='M130%2049l14%2067%2067%2014-67%2014-14%2067-14-67-67-14%2067-14z'%2F%3E%0A%3Cpath%20d='M130%2049l-14%2067%2014%2014%2014-14zM211%20130l-67-14-14%2014%2014%2014z'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20300%20260'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.25'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M74%20181h150l-23%2035H99z'%2F%3E%3Cpath%20d='M149%2055v126M149%2066l-55%2076h55zM154%2082l59%2060h-59z'%2F%3E%0A%3Cpath%20d='M65%20219c22%2012%2044%2012%2066%200%2022%2012%2044%2012%2066%200%2019%2010%2038%2011%2057%202'%2F%3E%0A%3Cpath%20d='M113%20181l8-26h56l11%2026'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 2% 78%, 96% 72%;
+  background-size: min(190px,16vw) auto, min(180px,15vw) auto;
+  animation: none;
+}
+
+[data-theme="classic"] .mt-story-destination-copy {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-theme="classic"] .mt-story-destination-copy::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -12% -10% -15% -12%;
+  background: radial-gradient(circle at 38% 44%, rgba(255,250,239,0.46), transparent 62%);
+}
+
+[data-theme="classic"] .mt-story-destination-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-theme="classic"] .mt-story-destination-stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -14% -9% -18% -7%;
+  border-radius: 42px;
+  background:
+    radial-gradient(ellipse at 52% 45%, rgba(4,29,34,0.095), transparent 62%),
+    radial-gradient(ellipse at 58% 70%, rgba(168,121,47,0.07), transparent 66%);
+  filter: blur(18px);
+}
+
+[data-theme="classic"] .mt-story-destination-copy .mt-eyebrow,
+[data-theme="classic"] .mt-story-destination-copy .mt-ui {
+  color: #82591E;
+}
+
+[data-theme="classic"] .mt-story-destination-copy a.mt-ui {
+  color: #765019;
+}
+
+/* Story / hotel: illustrated expedition folio on the copy half */
+[data-theme="classic"] .mt-scene03-section,
+[data-theme="classic"] .mt-scene03-copy-column {
+  --mt-canvas: #F2DFC0;
+  background-color: #F2DFC0 !important;
+}
+
+[data-theme="classic"] .mt-scene03-section {
+  border-top: 1px solid rgba(142,100,40,0.17);
+  border-bottom: 1px solid rgba(142,100,40,0.17);
+}
+
+[data-theme="classic"] .mt-scene03-copy-column {
+  box-shadow:
+    inset -1px 0 0 rgba(142,100,40,0.17),
+    inset 0 1px 0 rgba(255,255,255,0.68);
+}
+
+[data-theme="classic"] .mt-scene03-copy-column::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.58;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201100%20280'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.15'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M0%20236l111-118%2047%2049%2084-112%2094%20129%2072-81%2077%20106%20104-151%20111%20140%2088-93%2094%20124%2078-74%20140%2081'%2F%3E%0A%3Cpath%20d='M75%20236l104-79%2052%2044%2084-74%2084%2088%2086-62%2079%2066%20105-90%2098%2086%20101-69%20116%2090'%2F%3E%0A%3Cpath%20d='M184%2087l58-32%2051%2022M572%2090l57-32%2052%2028M846%20112l44-22%2039%2019'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20360%20260'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.15'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M94%2040c-30%200-50%2025-45%2057%204%2027%2022%2047%2045%2066%2023-19%2041-39%2045-66%205-32-15-57-45-57z'%2F%3E%0A%3Cpath%20d='M84%20163h20l-3%2019H87zM94%2040v123M58%2073h72'%2F%3E%0A%3Cpath%20d='M244%2081c-23%200-38%2019-35%2044%203%2021%2017%2037%2035%2051%2018-14%2032-30%2035-51%203-25-12-44-35-44z'%2F%3E%0A%3Cpath%20d='M236%20176h16l-3%2015h-11zM244%2081v95M216%20106h56'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 50% 92%, 86% 20%;
+  background-size: min(760px,76vw) auto, min(250px,24vw) auto;
+}
+
+[data-theme="classic"] .mt-scene03-copy {
+  position: relative;
+}
+
+[data-theme="classic"] .mt-scene03-copy .mt-eyebrow,
+[data-theme="classic"] .mt-scene03-copy a {
+  color: #7B531B !important;
+}
+
+/* Experiences: warm illustrated exploration sheet behind cinematic cards */
+[data-theme="classic"] .mt-scroll-experiences {
+  --mt-canvas: #F3E3C8;
+  background-color: #F3E3C8 !important;
+  background-image:
+    radial-gradient(circle at 86% 16%, rgba(168,121,47,0.07), transparent 25%),
+    linear-gradient(180deg, #F7E9D2 0%, #F0DDBD 100%) !important;
+  border-top: 1px solid rgba(142,100,40,0.15);
+  border-bottom: 1px solid rgba(142,100,40,0.15);
+}
+
+[data-theme="classic"] .mt-scroll-experiences::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.48;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201100%20280'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.15'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M0%20236l111-118%2047%2049%2084-112%2094%20129%2072-81%2077%20106%20104-151%20111%20140%2088-93%2094%20124%2078-74%20140%2081'%2F%3E%0A%3Cpath%20d='M75%20236l104-79%2052%2044%2084-74%2084%2088%2086-62%2079%2066%20105-90%2098%2086%20101-69%20116%2090'%2F%3E%0A%3Cpath%20d='M184%2087l58-32%2051%2022M572%2090l57-32%2052%2028M846%20112l44-22%2039%2019'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20220%20300'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M77%20255h72l-13-166H90z'%2F%3E%3Cpath%20d='M86%2089h55M91%2070h45l10%2019H81zM101%2051h25l8%2019H93z'%2F%3E%0A%3Cpath%20d='M110%2051V26M55%2064L17%2043M165%2064l38-21M68%2045L42%2017M152%2045l26-28'%2F%3E%0A%3Cpath%20d='M92%20255l-23%2021h89l-20-21'%2F%3E%0A%3Cpath%20d='M96%20126h38M99%20165h32M102%20204h26'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20960%20260'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.1'%20stroke-linecap='round'%3E%0A%3Cpath%20stroke-dasharray='5%2010'%20d='M30%20194C170%2047%20322%2048%20433%20137c118%2094%20247%2082%20369-21%2045-38%2083-57%20128-66'%2F%3E%0A%3Ccircle%20cx='30'%20cy='194'%20r='4'%2F%3E%3Ccircle%20cx='930'%20cy='50'%20r='4'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform='translate(474%20118)%20rotate(-18)'%20fill='none'%20stroke='#8E6428'%20stroke-width='1.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M-28%200h56M4%200l-17-17M4%200l-17%2017M20%200l10-8M20%200l10%208'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: 50% 6%, 98% 82%, 26% 52%;
+  background-size: min(1160px,106vw) auto, min(170px,14vw) auto, min(900px,82vw) auto;
+}
+
+[data-theme="classic"] .mt-scroll-experiences > div.pointer-events-none.absolute {
+  opacity: 0.24;
+}
+
+/* Footer: final illustrated map sheet with nautical landmark accents */
+[data-theme="classic"] .mt-scroll-footer {
+  --mt-canvas: #F1DFC1;
+  --mt-surface: #EBD6B5;
+  --mt-surface-elevated: #FBEDD7;
+  background:
+    radial-gradient(circle at 20% 44%, rgba(168,121,47,0.07), transparent 30%),
+    linear-gradient(180deg, #F5E5CC 0%, #ECD5B2 100%) !important;
+  border-color: rgba(142,100,40,0.20) !important;
+}
+
+[data-theme="classic"] .mt-scroll-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.48;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201200%20620'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M90%20187l47-37%2058%2010%2041-28%2050%2018%2043-12%2029%2031-13%2041-38%2014-19%2039-52%205-24%2035-49-4-11-28-42-7-20-37z'%2F%3E%0A%3Cpath%20d='M317%20103l47-18%2046%2011%2021%2031-23%2025-39%202-22-19-30-7z'%2F%3E%0A%3Cpath%20d='M398%20251l39-30%2044%209%2030%2036%2048%206%2032%2030-12%2044%2034%2037-8%2045-39%2029-36-11-19-56-34-35-17-51-38-16z'%2F%3E%0A%3Cpath%20d='M571%20142l44-31%2054%206%2029-22%2061%2010%2026%2029%2054%201%2032%2029%2052-3%2031%2026-22%2035-51%2010-22%2029-43-6-31%2025-58-5-39-31-45%205-37-29-45-18z'%2F%3E%0A%3Cpath%20d='M816%20286l42-21%2038%2017%2013%2032%2038%2025-12%2035-38%208-19%2032-41-5-25-37-31-15%204-39z'%2F%3E%0A%3Cpath%20d='M1000%20414l33-19%2047%2010%2028%2031-13%2037-51%2012-41-19-8-29z'%2F%3E%0A%3Cpath%20d='M228%20392c44%2025%2080%2028%20111%207%2037-25%2082-20%20128%2017M685%20460c59-30%20117-33%20173-9%2048%2021%2091%2017%20132-11'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20260%20260'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Ccircle%20cx='130'%20cy='130'%20r='92'%2F%3E%3Ccircle%20cx='130'%20cy='130'%20r='72'%2F%3E%3Ccircle%20cx='130'%20cy='130'%20r='12'%2F%3E%0A%3Cpath%20d='M130%2018v28M130%20214v28M18%20130h28M214%20130h28M51%2051l20%2020M189%20189l20%2020M209%2051l-20%2020M71%20189l-20%2020'%2F%3E%0A%3Cpath%20d='M130%2049l14%2067%2067%2014-67%2014-14%2067-14-67-67-14%2067-14z'%2F%3E%0A%3Cpath%20d='M130%2049l-14%2067%2014%2014%2014-14zM211%20130l-67-14-14%2014%2014%2014z'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20220%20300'%3E%0A%3Cg%20fill='none'%20stroke='#8E6428'%20stroke-width='1.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M77%20255h72l-13-166H90z'%2F%3E%3Cpath%20d='M86%2089h55M91%2070h45l10%2019H81zM101%2051h25l8%2019H93z'%2F%3E%0A%3Cpath%20d='M110%2051V26M55%2064L17%2043M165%2064l38-21M68%2045L42%2017M152%2045l26-28'%2F%3E%0A%3Cpath%20d='M92%20255l-23%2021h89l-20-21'%2F%3E%0A%3Cpath%20d='M96%20126h38M99%20165h32M102%20204h26'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: 50% 28%, 3% 72%, 98% 70%;
+  background-size: min(1050px,92vw) auto, min(150px,13vw) auto, min(130px,11vw) auto;
+}
+
+[data-theme="classic"] .mt-scroll-footer > section {
+  background: rgba(255,247,232,0.28) !important;
+  border-bottom: 1px solid rgba(142,100,40,0.16);
+}
+
+[data-theme="classic"] .mt-story-footer-newsletter,
+[data-theme="classic"] .mt-story-footer-social {
+  position: relative;
+}
+
+[data-theme="classic"] .mt-story-footer-newsletter > p {
+  color: #65471E !important;
+}
+
+[data-theme="classic"] .mt-story-footer-newsletter form > div:first-child {
+  border-color: rgba(142,100,40,0.34) !important;
+  background: rgba(255,246,228,0.88) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.96),
+    0 10px 26px rgba(83,58,25,0.12) !important;
+}
+
+[data-theme="classic"] .mt-story-footer-social a {
+  border-color: rgba(142,100,40,0.38) !important;
+  background: rgba(255,246,228,0.48) !important;
+  color: #8E6428 !important;
+}
+
+[data-theme="classic"] .mt-story-footer-social a:hover {
+  border-color: rgba(142,100,40,0.78) !important;
+  background: #D4AA5A !important;
+  color: #041D22 !important;
+}
+
+@media (min-width: 768px) {
+  [data-theme="classic"] .mt-story-footer-newsletter::before,
+  [data-theme="classic"] .mt-story-footer-social::before {
+    content: '';
+    position: absolute;
+    left: -1.5rem;
+    top: 8%;
+    bottom: 8%;
+    width: 1px;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(142,100,40,0.28), transparent);
+  }
+}
+
+@media (max-width: 767px) {
+  [data-theme="classic"] .mt-scroll-services::after {
+    opacity: 0.40;
+    background-position: 54% 48%, -24px 64%;
+    background-size: 760px auto, 120px 120px;
+  }
+
+  [data-theme="classic"] .mt-destinations-bg {
+    background-size: auto, auto, auto, 900px auto;
+  }
+
+  [data-theme="classic"] .mt-destinations-contour::after {
+    opacity: 0.28;
+    background-position: -24px 88%, calc(100% + 28px) 82%;
+    background-size: 132px auto, 120px auto;
+  }
+
+  [data-theme="classic"] .mt-scene03-copy-column::before {
+    opacity: 0.38;
+    background-size: 660px auto, 160px auto;
+  }
+
+  [data-theme="classic"] .mt-scroll-experiences::before,
+  [data-theme="classic"] .mt-scroll-footer::before {
+    opacity: 0.30;
+  }
+}
+
+/* ==========================================================================
+   CLASSIC ARTWORK — PREMIUM ENGRAVED PASS
+   Replaces simple line-icons with denser archival cartography / expedition art.
+   Approved Classic palette and placements remain frozen.
+   Visibility intentionally reduced to ~50% of the previous artwork pass.
+   ========================================================================== */
+
+[data-theme="classic"] .mt-scroll-services,
+[data-theme="classic"] .mt-destinations-bg,
+[data-theme="classic"] .mt-scene03-copy-column,
+[data-theme="classic"] .mt-scroll-experiences,
+[data-theme="classic"] .mt-scroll-footer {
+  isolation: isolate;
+}
+
+[data-theme="classic"] .mt-scroll-services::after,
+[data-theme="classic"] .mt-destinations-contour::after,
+[data-theme="classic"] .mt-scene03-copy-column::before,
+[data-theme="classic"] .mt-scroll-experiences::before,
+[data-theme="classic"] .mt-scroll-footer::before {
+  z-index: 1 !important;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: saturate(.88) contrast(.96);
+}
+
+[data-theme="classic"] .mt-story-service-panel,
+[data-theme="classic"] .mt-destinations-bg > .relative,
+[data-theme="classic"] .mt-scene03-copy,
+[data-theme="classic"] .mt-scroll-experiences > .relative,
+[data-theme="classic"] .mt-scroll-footer > section,
+[data-theme="classic"] .mt-scroll-footer > div.relative {
+  position: relative;
+  z-index: 2 !important;
+}
+
+/* SERVICES — archival route chart + compass rose */
+[data-theme="classic"] .mt-scroll-services::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.36;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201300%20360'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%3E%0A%3Cpath%20stroke-width='1.25'%20stroke-dasharray='3%209'%20d='M45%20294C193%2074%20391%2062%20535%20181c154%20127%20319%20111%20478-45%2074-73%20147-101%20239-88'%2F%3E%0A%3Cpath%20stroke-width='.55'%20opacity='.5'%20d='M45%20294C205%20100%20397%2091%20533%20195c150%20115%20316%20104%20475-34%2080-69%20157-95%20244-79'%2F%3E%0A%3Ccircle%20cx='45'%20cy='294'%20r='5'%20stroke-width='1.2'%2F%3E%3Ccircle%20cx='1252'%20cy='48'%20r='5'%20stroke-width='1.2'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform='translate(626%20158)%20rotate(-15)'%20fill='none'%20stroke='%238E6428'%20stroke-width='1.55'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M-42%200h84M7%200l-24-25M7%200l-24%2025M30%200l14-11M30%200l14%2011'%2F%3E%0A%3Cpath%20stroke-width='.7'%20d='M-25-4h28M-25%204h28'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20420%20420'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='166'%20stroke-width='1.4'%2F%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='143'%20stroke-width='.85'%2F%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='119'%20stroke-width='.65'%2F%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='18'%20stroke-width='1.1'%2F%3E%0A%3Cpath%20stroke-width='.7'%20d='M210%2044v18M210%20358v18M44%20210h18M358%20210h18M93%2093l13%2013M314%20314l13%2013M327%2093l-13%2013M106%20314l-13%2013'%2F%3E%0A%3Cpath%20stroke-width='1.35'%20d='M210%2067l19%20124%20124%2019-124%2019-19%20124-19-124-124-19%20124-19z'%2F%3E%0A%3Cpath%20stroke-width='.9'%20d='M210%2067l-19%20124%2019%2019%2019-19zM353%20210l-124-19-19%2019%2019%2019zM210%20353l19-124-19-19-19%2019zM67%20210l124%2019%2019-19-19-19z'%2F%3E%0A%3Cpath%20stroke-width='.55'%20d='M210%2093l12%2091M327%20210l-91%2012M210%20327l-12-91M93%20210l91-12'%2F%3E%0A%3Cpath%20stroke-width='.45'%20d='M210%2044v332M44%20210h332M92%2092l236%20236M328%2092L92%20328'%2F%3E%0A%3Cg%20stroke-width='.6'%3E%0A%3Cpath%20d='M210%2032v10M210%20378v10M32%20210h10M378%20210h10'%2F%3E%0A%3Cpath%20d='M129%2051l5%209M286%20360l5%209M51%20129l9%205M360%20286l9%205M291%2051l-5%209M134%20360l-5%209M369%20129l-9%205M60%20286l-9%205'%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3Cg%20fill='%238E6428'%20font-family='Georgia,serif'%20font-size='15'%20text-anchor='middle'%3E%0A%3Ctext%20x='210'%20y='28'%3EN%3C%2Ftext%3E%3Ctext%20x='396'%20y='215'%3EE%3C%2Ftext%3E%3Ctext%20x='210'%20y='407'%3ES%3C%2Ftext%3E%3Ctext%20x='24'%20y='215'%3EW%3C%2Ftext%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 54% 48%, -24px 60%;
+  background-size: min(1280px,110vw) auto, 240px 240px;
+}
+
+/* DESTINATIONS — atlas map field + expedition embellishments */
+[data-theme="classic"] .mt-destinations-bg {
+  background-image:
+    radial-gradient(circle at 72% 24%, rgba(4,29,34,0.055), transparent 30%),
+    radial-gradient(circle at 19% 30%, rgba(168,121,47,0.09), transparent 29%),
+    linear-gradient(180deg, #F7E9D2 0%, #F1DFC2 52%, #F5E6CD 100%),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201500%20800'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cg%20stroke-width='.48'%20opacity='.55'%3E%0A%3Cellipse%20cx='750'%20cy='400'%20rx='650'%20ry='275'%2F%3E%0A%3Cellipse%20cx='750'%20cy='400'%20rx='650'%20ry='190'%2F%3E%0A%3Cellipse%20cx='750'%20cy='400'%20rx='650'%20ry='105'%2F%3E%0A%3Cpath%20d='M100%20400h1300M750%20125v550M430%20150c-120%20160-120%20340%200%20500M1070%20150c120%20160%20120%20340%200%20500M240%20220c-70%20115-70%20245%200%20360M1260%20220c70%20115%2070%20245%200%20360'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20stroke-width='1.2'%3E%0A%3Cpath%20d='M142%20230l43-37%2055%205%2036-30%2055%209%2041-16%2031%2027%203%2038-30%2026-31%203-20%2033-41%208-19%2030-48%202-19-29-38-5-11-32z'%2F%3E%0A%3Cpath%20d='M307%20159l39-25%2051%201%2036%2025%208%2030-30%2026-42%205-27-18-26-4-9-20z'%2F%3E%0A%3Cpath%20d='M425%20306l31-31%2044-6%2035%2021%2025%2037%2043%208%2024%2031-10%2038%2031%2033-3%2042-30%2031-37-8-20-50-35-31-16-47-31-15z'%2F%3E%0A%3Cpath%20d='M631%20188l43-34%2055-5%2037-25%2059%207%2031%2028%2060%204%2034%2031%2059-3%2036%2027-19%2034-48%2016-22%2028-46-3-35%2025-59-3-41-31-50%207-38-27-45-19z'%2F%3E%0A%3Cpath%20d='M921%20334l43-25%2039%2012%2025%2028%2036%2016%2015%2032-18%2031-36%206-19%2031-41-2-26-34-33-16-1-36z'%2F%3E%0A%3Cpath%20d='M1131%20470l37-19%2051%208%2030%2030-8%2037-45%2019-48-12-25-27z'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20stroke-width='.55'%20opacity='.5'%3E%0A%3Cpath%20d='M184%20262c30-18%2062-21%2096-8M462%20346c42-19%2082-16%20121%2010M705%20220c42-17%2088-17%20137%201M965%20381c34-11%2069-9%20103%205M1162%20499c29-8%2056-7%2083%205'%2F%3E%0A%3Cpath%20d='M132%20294l36-10%2028%208M233%20213l27-7%2035%206M520%20385l22-8%2025%204M788%20245l31-6%2029%207M1000%20421l26-7%2025%205'%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-size: auto, auto, auto, min(1500px,128vw) auto;
+  background-position: center, center, center, 50% 49%;
+  background-repeat: no-repeat;
+}
+
+[data-theme="classic"] .mt-journey-motif::before {
+  z-index: 1 !important;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201300%20360'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%3E%0A%3Cpath%20stroke-width='1.25'%20stroke-dasharray='3%209'%20d='M45%20294C193%2074%20391%2062%20535%20181c154%20127%20319%20111%20478-45%2074-73%20147-101%20239-88'%2F%3E%0A%3Cpath%20stroke-width='.55'%20opacity='.5'%20d='M45%20294C205%20100%20397%2091%20533%20195c150%20115%20316%20104%20475-34%2080-69%20157-95%20244-79'%2F%3E%0A%3Ccircle%20cx='45'%20cy='294'%20r='5'%20stroke-width='1.2'%2F%3E%3Ccircle%20cx='1252'%20cy='48'%20r='5'%20stroke-width='1.2'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform='translate(626%20158)%20rotate(-15)'%20fill='none'%20stroke='%238E6428'%20stroke-width='1.55'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M-42%200h84M7%200l-24-25M7%200l-24%2025M30%200l14-11M30%200l14%2011'%2F%3E%0A%3Cpath%20stroke-width='.7'%20d='M-25-4h28M-25%204h28'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: 72% 17%;
+  background-size: min(1240px,108vw) auto;
+}
+
+[data-theme="classic"] .mt-destinations-contour::after {
+  content: '';
+  position: absolute;
+  inset: -8% -6%;
+  opacity: 0.29;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20420%20420'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='166'%20stroke-width='1.4'%2F%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='143'%20stroke-width='.85'%2F%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='119'%20stroke-width='.65'%2F%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='18'%20stroke-width='1.1'%2F%3E%0A%3Cpath%20stroke-width='.7'%20d='M210%2044v18M210%20358v18M44%20210h18M358%20210h18M93%2093l13%2013M314%20314l13%2013M327%2093l-13%2013M106%20314l-13%2013'%2F%3E%0A%3Cpath%20stroke-width='1.35'%20d='M210%2067l19%20124%20124%2019-124%2019-19%20124-19-124-124-19%20124-19z'%2F%3E%0A%3Cpath%20stroke-width='.9'%20d='M210%2067l-19%20124%2019%2019%2019-19zM353%20210l-124-19-19%2019%2019%2019zM210%20353l19-124-19-19-19%2019zM67%20210l124%2019%2019-19-19-19z'%2F%3E%0A%3Cpath%20stroke-width='.55'%20d='M210%2093l12%2091M327%20210l-91%2012M210%20327l-12-91M93%20210l91-12'%2F%3E%0A%3Cpath%20stroke-width='.45'%20d='M210%2044v332M44%20210h332M92%2092l236%20236M328%2092L92%20328'%2F%3E%0A%3Cg%20stroke-width='.6'%3E%0A%3Cpath%20d='M210%2032v10M210%20378v10M32%20210h10M378%20210h10'%2F%3E%0A%3Cpath%20d='M129%2051l5%209M286%20360l5%209M51%20129l9%205M360%20286l9%205M291%2051l-5%209M134%20360l-5%209M369%20129l-9%205M60%20286l-9%205'%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3Cg%20fill='%238E6428'%20font-family='Georgia,serif'%20font-size='15'%20text-anchor='middle'%3E%0A%3Ctext%20x='210'%20y='28'%3EN%3C%2Ftext%3E%3Ctext%20x='396'%20y='215'%3EE%3C%2Ftext%3E%3Ctext%20x='210'%20y='407'%3ES%3C%2Ftext%3E%3Ctext%20x='24'%20y='215'%3EW%3C%2Ftext%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20440%20360'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20stroke-width='1.45'%20d='M100%20252h227l-31%2048H136z'%2F%3E%0A%3Cpath%20stroke-width='1.15'%20d='M216%2052v200M216%2067l-82%20117h82zM224%2089l88%2095h-88z'%2F%3E%0A%3Cpath%20stroke-width='.7'%20d='M216%2068l-61%2094M216%2089l70%2073M165%20186l-16%2066M275%20184l18%2068'%2F%3E%0A%3Cpath%20stroke-width='.8'%20d='M145%20252l12-39h84l15%2039M178%20252v-29M210%20252v-29M242%20252v-29'%2F%3E%0A%3Cpath%20stroke-width='1.1'%20d='M87%20306c33%2016%2065%2016%2098%200%2033%2016%2065%2016%2098%200%2029%2014%2058%2015%2087%203'%2F%3E%0A%3Cpath%20stroke-width='.52'%20opacity='.5'%20d='M108%20315c23%2010%2046%2010%2069%200M194%20315c23%2010%2046%2010%2069%200M278%20315c20%209%2040%209%2060%200'%2F%3E%0A%3Cpath%20stroke-width='.45'%20opacity='.42'%20d='M153%20135h54M236%20128h58M151%20153h56M241%20146h50'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: -30px 84%, calc(100% + 18px) 74%;
+  background-size: min(270px,21vw) auto, min(250px,20vw) auto;
+  animation: none !important;
+}
+
+/* STORY — etched mountain horizon + detailed balloon panels */
+[data-theme="classic"] .mt-scene03-copy-column::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.34;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201400%20360'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20stroke-width='1.25'%20d='M0%20311l138-154%2063%2067%20102-143%20116%20162%2091-104%2098%20137%20132-194%20139%20179%20109-119%20119%20159%20101-96%20192%20106'%2F%3E%0A%3Cpath%20stroke-width='.85'%20d='M84%20311l126-99%2066%2058%20106-95%20106%20111%20109-80%20102%2086%20133-115%20124%20110%20128-89%20146%20113'%2F%3E%0A%3Cpath%20stroke-width='.55'%20opacity='.55'%20d='M145%20241l60-42%2039%2034M294%20184l55-51%2041%2058M510%20215l47-39%2037%2043M708%20176l63-64%2050%2070M958%20218l52-52%2043%2052M1172%20231l52-45%2042%2046'%2F%3E%0A%3Cpath%20stroke-width='.48'%20opacity='.45'%20d='M135%20276l25-18%2018%2014M329%20220l29-20%2023%2022M744%20214l35-25%2028%2027M1018%20246l31-21%2027%2020'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20500%20340'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20stroke-width='1.3'%20d='M128%2042c-43%200-72%2036-65%2083%206%2039%2031%2069%2065%2096%2034-27%2059-57%2065-96%207-47-22-83-65-83z'%2F%3E%0A%3Cpath%20stroke-width='.7'%20d='M128%2042v179M82%2090h92M75%20121h106M91%2063c15%2046%2023%2095%2037%20158M165%2063c-15%2046-23%2095-37%20158'%2F%3E%0A%3Cpath%20stroke-width='1'%20d='M114%20221h28l-5%2028h-18z'%2F%3E%0A%3Cpath%20stroke-width='1.15'%20d='M340%20104c-31%200-52%2026-47%2060%204%2028%2022%2050%2047%2069%2025-19%2043-41%2047-69%205-34-16-60-47-60z'%2F%3E%0A%3Cpath%20stroke-width='.62'%20d='M340%20104v129M306%20136h68M303%20158h74M318%20121c10%2033%2016%2068%2022%20112M362%20121c-10%2033-16%2068-22%20112'%2F%3E%0A%3Cpath%20stroke-width='.9'%20d='M329%20233h22l-4%2021h-14z'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 52% 98%, 94% 15%;
+  background-size: min(980px,92vw) auto, min(330px,29vw) auto;
+}
+
+/* EXPERIENCES — travel folio horizon + lighthouse + route */
+[data-theme="classic"] .mt-scroll-experiences::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.30;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201400%20360'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20stroke-width='1.25'%20d='M0%20311l138-154%2063%2067%20102-143%20116%20162%2091-104%2098%20137%20132-194%20139%20179%20109-119%20119%20159%20101-96%20192%20106'%2F%3E%0A%3Cpath%20stroke-width='.85'%20d='M84%20311l126-99%2066%2058%20106-95%20106%20111%20109-80%20102%2086%20133-115%20124%20110%20128-89%20146%20113'%2F%3E%0A%3Cpath%20stroke-width='.55'%20opacity='.55'%20d='M145%20241l60-42%2039%2034M294%20184l55-51%2041%2058M510%20215l47-39%2037%2043M708%20176l63-64%2050%2070M958%20218l52-52%2043%2052M1172%20231l52-45%2042%2046'%2F%3E%0A%3Cpath%20stroke-width='.48'%20opacity='.45'%20d='M135%20276l25-18%2018%2014M329%20220l29-20%2023%2022M744%20214l35-25%2028%2027M1018%20246l31-21%2027%2020'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20320%20420'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20stroke-width='1.35'%20d='M113%20347h101l-18-236h-65z'%2F%3E%0A%3Cpath%20stroke-width='1.05'%20d='M126%20111h75M133%2084h61l14%2027h-89zM145%2057h35l12%2027h-59z'%2F%3E%0A%3Cpath%20stroke-width='.85'%20d='M161%2057V23M82%2076L26%2045M239%2076l55-31M101%2050L65%2013M220%2050l38-37'%2F%3E%0A%3Cpath%20stroke-width='.7'%20d='M139%20157h49M143%20203h42M147%20251h35M151%20299h29'%2F%3E%0A%3Cpath%20stroke-width='.48'%20opacity='.5'%20d='M130%20137l69%2025M132%20179l72%2026M136%20224l70%2025M141%20272l67%2024'%2F%3E%0A%3Cpath%20stroke-width='1.05'%20d='M135%20347l-33%2031h126l-28-31'%2F%3E%0A%3Cpath%20stroke-width='.75'%20d='M75%20383c31%2012%2061%2012%2092%200%2029%2011%2059%2011%2088%200'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201300%20360'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%3E%0A%3Cpath%20stroke-width='1.25'%20stroke-dasharray='3%209'%20d='M45%20294C193%2074%20391%2062%20535%20181c154%20127%20319%20111%20478-45%2074-73%20147-101%20239-88'%2F%3E%0A%3Cpath%20stroke-width='.55'%20opacity='.5'%20d='M45%20294C205%20100%20397%2091%20533%20195c150%20115%20316%20104%20475-34%2080-69%20157-95%20244-79'%2F%3E%0A%3Ccircle%20cx='45'%20cy='294'%20r='5'%20stroke-width='1.2'%2F%3E%3Ccircle%20cx='1252'%20cy='48'%20r='5'%20stroke-width='1.2'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform='translate(626%20158)%20rotate(-15)'%20fill='none'%20stroke='%238E6428'%20stroke-width='1.55'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20d='M-42%200h84M7%200l-24-25M7%200l-24%2025M30%200l14-11M30%200l14%2011'%2F%3E%0A%3Cpath%20stroke-width='.7'%20d='M-25-4h28M-25%204h28'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: 50% 4%, calc(100% + 10px) 84%, 23% 53%;
+  background-size: min(1360px,118vw) auto, min(240px,18vw) auto, min(1100px,96vw) auto;
+}
+
+/* FOOTER — atlas, compass, lighthouse and archival seal */
+[data-theme="classic"] .mt-scroll-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.31;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201500%20800'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cg%20stroke-width='.48'%20opacity='.55'%3E%0A%3Cellipse%20cx='750'%20cy='400'%20rx='650'%20ry='275'%2F%3E%0A%3Cellipse%20cx='750'%20cy='400'%20rx='650'%20ry='190'%2F%3E%0A%3Cellipse%20cx='750'%20cy='400'%20rx='650'%20ry='105'%2F%3E%0A%3Cpath%20d='M100%20400h1300M750%20125v550M430%20150c-120%20160-120%20340%200%20500M1070%20150c120%20160%20120%20340%200%20500M240%20220c-70%20115-70%20245%200%20360M1260%20220c70%20115%2070%20245%200%20360'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20stroke-width='1.2'%3E%0A%3Cpath%20d='M142%20230l43-37%2055%205%2036-30%2055%209%2041-16%2031%2027%203%2038-30%2026-31%203-20%2033-41%208-19%2030-48%202-19-29-38-5-11-32z'%2F%3E%0A%3Cpath%20d='M307%20159l39-25%2051%201%2036%2025%208%2030-30%2026-42%205-27-18-26-4-9-20z'%2F%3E%0A%3Cpath%20d='M425%20306l31-31%2044-6%2035%2021%2025%2037%2043%208%2024%2031-10%2038%2031%2033-3%2042-30%2031-37-8-20-50-35-31-16-47-31-15z'%2F%3E%0A%3Cpath%20d='M631%20188l43-34%2055-5%2037-25%2059%207%2031%2028%2060%204%2034%2031%2059-3%2036%2027-19%2034-48%2016-22%2028-46-3-35%2025-59-3-41-31-50%207-38-27-45-19z'%2F%3E%0A%3Cpath%20d='M921%20334l43-25%2039%2012%2025%2028%2036%2016%2015%2032-18%2031-36%206-19%2031-41-2-26-34-33-16-1-36z'%2F%3E%0A%3Cpath%20d='M1131%20470l37-19%2051%208%2030%2030-8%2037-45%2019-48-12-25-27z'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20stroke-width='.55'%20opacity='.5'%3E%0A%3Cpath%20d='M184%20262c30-18%2062-21%2096-8M462%20346c42-19%2082-16%20121%2010M705%20220c42-17%2088-17%20137%201M965%20381c34-11%2069-9%20103%205M1162%20499c29-8%2056-7%2083%205'%2F%3E%0A%3Cpath%20d='M132%20294l36-10%2028%208M233%20213l27-7%2035%206M520%20385l22-8%2025%204M788%20245l31-6%2029%207M1000%20421l26-7%2025%205'%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20420%20420'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='166'%20stroke-width='1.4'%2F%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='143'%20stroke-width='.85'%2F%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='119'%20stroke-width='.65'%2F%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='18'%20stroke-width='1.1'%2F%3E%0A%3Cpath%20stroke-width='.7'%20d='M210%2044v18M210%20358v18M44%20210h18M358%20210h18M93%2093l13%2013M314%20314l13%2013M327%2093l-13%2013M106%20314l-13%2013'%2F%3E%0A%3Cpath%20stroke-width='1.35'%20d='M210%2067l19%20124%20124%2019-124%2019-19%20124-19-124-124-19%20124-19z'%2F%3E%0A%3Cpath%20stroke-width='.9'%20d='M210%2067l-19%20124%2019%2019%2019-19zM353%20210l-124-19-19%2019%2019%2019zM210%20353l19-124-19-19-19%2019zM67%20210l124%2019%2019-19-19-19z'%2F%3E%0A%3Cpath%20stroke-width='.55'%20d='M210%2093l12%2091M327%20210l-91%2012M210%20327l-12-91M93%20210l91-12'%2F%3E%0A%3Cpath%20stroke-width='.45'%20d='M210%2044v332M44%20210h332M92%2092l236%20236M328%2092L92%20328'%2F%3E%0A%3Cg%20stroke-width='.6'%3E%0A%3Cpath%20d='M210%2032v10M210%20378v10M32%20210h10M378%20210h10'%2F%3E%0A%3Cpath%20d='M129%2051l5%209M286%20360l5%209M51%20129l9%205M360%20286l9%205M291%2051l-5%209M134%20360l-5%209M369%20129l-9%205M60%20286l-9%205'%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3Cg%20fill='%238E6428'%20font-family='Georgia,serif'%20font-size='15'%20text-anchor='middle'%3E%0A%3Ctext%20x='210'%20y='28'%3EN%3C%2Ftext%3E%3Ctext%20x='396'%20y='215'%3EE%3C%2Ftext%3E%3Ctext%20x='210'%20y='407'%3ES%3C%2Ftext%3E%3Ctext%20x='24'%20y='215'%3EW%3C%2Ftext%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20320%20420'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20stroke-width='1.35'%20d='M113%20347h101l-18-236h-65z'%2F%3E%0A%3Cpath%20stroke-width='1.05'%20d='M126%20111h75M133%2084h61l14%2027h-89zM145%2057h35l12%2027h-59z'%2F%3E%0A%3Cpath%20stroke-width='.85'%20d='M161%2057V23M82%2076L26%2045M239%2076l55-31M101%2050L65%2013M220%2050l38-37'%2F%3E%0A%3Cpath%20stroke-width='.7'%20d='M139%20157h49M143%20203h42M147%20251h35M151%20299h29'%2F%3E%0A%3Cpath%20stroke-width='.48'%20opacity='.5'%20d='M130%20137l69%2025M132%20179l72%2026M136%20224l70%2025M141%20272l67%2024'%2F%3E%0A%3Cpath%20stroke-width='1.05'%20d='M135%20347l-33%2031h126l-28-31'%2F%3E%0A%3Cpath%20stroke-width='.75'%20d='M75%20383c31%2012%2061%2012%2092%200%2029%2011%2059%2011%2088%200'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20260%20260'%3E%0A%3Cg%20fill='none'%20stroke='%238E6428'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Ccircle%20cx='130'%20cy='130'%20r='96'%20stroke-width='1.2'%2F%3E%0A%3Ccircle%20cx='130'%20cy='130'%20r='82'%20stroke-width='.55'%20stroke-dasharray='2%205'%2F%3E%0A%3Cpath%20stroke-width='.85'%20d='M78%20135c35-46%2070-46%20105%200M88%20153c28-28%2056-28%2084%200'%2F%3E%0A%3Cpath%20stroke-width='.65'%20d='M130%2062v45M110%2085h40'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill='%238E6428'%20font-family='Georgia,serif'%20font-size='13'%20text-anchor='middle'%3E%0A%3Ctext%20x='130'%20y='42'%3EMADRASTRAILS%3C%2Ftext%3E%3Ctext%20x='130'%20y='231'%3EBEYOND%20BOUNDARIES%3C%2Ftext%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: 50% 34%, -28px 77%, calc(100% + 12px) 72%, 77% 28%;
+  background-size: min(1280px,110vw) auto, min(225px,18vw) auto, min(195px,15vw) auto, min(150px,12vw) auto;
+}
+
+@media (max-width: 767px) {
+  [data-theme="classic"] .mt-scroll-services::after {
+    opacity: 0.28;
+    background-position: 56% 48%, -42px 72%;
+    background-size: 920px auto, 155px 155px;
+  }
+
+  [data-theme="classic"] .mt-destinations-bg {
+    background-size: auto, auto, auto, 1080px auto;
+  }
+
+  [data-theme="classic"] .mt-journey-motif::before {
+    opacity: 0.16;
+    background-size: 940px auto;
+  }
+
+  [data-theme="classic"] .mt-destinations-contour::after {
+    opacity: 0.20;
+    background-position: -44px 91%, calc(100% + 40px) 87%;
+    background-size: 172px auto, 158px auto;
+  }
+
+  [data-theme="classic"] .mt-scene03-copy-column::before {
+    opacity: 0.23;
+    background-position: 50% 100%, calc(100% + 24px) 13%;
+    background-size: 790px auto, 205px auto;
+  }
+
+  [data-theme="classic"] .mt-scroll-experiences::before {
+    opacity: 0.21;
+    background-position: 50% 3%, calc(100% + 38px) 88%, 35% 56%;
+    background-size: 950px auto, 155px auto, 840px auto;
+  }
+
+  [data-theme="classic"] .mt-scroll-footer::before {
+    opacity: 0.22;
+    background-position: 50% 30%, -40px 82%, calc(100% + 30px) 82%, 72% 20%;
+    background-size: 950px auto, 155px auto, 128px auto, 105px auto;
+  }
+}
+
+
+/* ==========================================================================
+   CLASSIC THEME — REFERENCE FIDELITY PASS
+   Goal: true heritage travel theme, not a light-mode recolour.
+   Keeps approved geometry and media intact; deepens parchment, artwork and
+   editorial hierarchy to match the supplied visual references.
+   ========================================================================== */
+
+[data-theme="classic"] {
+  --mt-deep-teal: #F1DFC0;
+  --mt-bg-dark: #F1DFC0;
+  --mt-bg-deeper: #E9D2AE;
+  --mt-bg-soft: #F5E7CF;
+
+  --mt-cream: #F3E3C8;
+  --mt-logo-white: #041D22;
+
+  --mt-canvas: #F3E3C8;
+  --mt-canvas-deep: #EBD6B4;
+  --mt-surface: #EEDABB;
+  --mt-surface-elevated: #F8EAD2;
+
+  --mt-text-primary: #0A282D;
+  --mt-text-secondary: rgba(10, 40, 45, 0.76);
+  --mt-text-muted: rgba(10, 40, 45, 0.56);
+
+  --mt-accent: #B98735;
+  --mt-accent-soft: #9A6A28;
+  --mt-accent-contrast: #071B20;
+
+  --mt-border: rgba(112, 76, 31, 0.18);
+  --mt-border-strong: rgba(112, 76, 31, 0.34);
+
+  --mt-nav-bg: rgba(243, 227, 200, 0.94);
+  --mt-nav-bg-rest: rgba(243, 227, 200, 0.90);
+  --mt-nav-text: rgba(10, 40, 45, 0.82);
+  --mt-nav-text-active: #9A6A28;
+}
+
+/* Make the entire Classic experience sit on parchment rather than browser-white. */
+[data-theme="classic"] body {
+  background-color: #F3E3C8 !important;
+  background-image:
+    radial-gradient(circle at 16% 14%, rgba(255,248,233,.52), transparent 31%),
+    radial-gradient(circle at 82% 24%, rgba(167,113,44,.055), transparent 29%),
+    linear-gradient(180deg, #F7E9D2 0%, #F1DFC2 48%, #EED8B7 100%),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width='180'%20height='180'%20viewBox='0%200%20180%20180'%3E%0A%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.82'%20numOctaves='4'%20seed='8'%2F%3E%3CfeColorMatrix%20values='0%200%200%200%20.55%200%200%200%200%20.38%200%200%200%200%20.20%200%200%200%20.13%200'%2F%3E%3C%2Ffilter%3E%0A%3Crect%20width='180'%20height='180'%20fill='transparent'%20filter='url(%23n)'%2F%3E%0A%3C%2Fsvg%3E") !important;
+  background-blend-mode: normal, normal, normal, multiply;
+}
+
+/* Header becomes an archival folio header, not translucent white glass. */
+[data-theme="classic"] .mt-premium-nav,
+[data-theme="classic"] .mt-premium-nav.mt-nav-scrolled {
+  background-color: rgba(244, 228, 201, 0.96) !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,250,238,.38), rgba(218,190,148,.14)),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width='180'%20height='180'%20viewBox='0%200%20180%20180'%3E%0A%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.82'%20numOctaves='4'%20seed='8'%2F%3E%3CfeColorMatrix%20values='0%200%200%200%20.55%200%200%200%200%20.38%200%200%200%200%20.20%200%200%200%20.13%200'%2F%3E%3C%2Ffilter%3E%0A%3Crect%20width='180'%20height='180'%20fill='transparent'%20filter='url(%23n)'%2F%3E%0A%3C%2Fsvg%3E") !important;
+  border-bottom: 1px solid rgba(112,76,31,.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.66),
+    inset 0 -1px 0 rgba(112,76,31,.12),
+    0 10px 32px rgba(79,54,24,.08) !important;
+}
+
+/* SERVICES — framed editorial strip, parchment card feeling. */
+[data-theme="classic"] .mt-scroll-services {
+  --mt-canvas: #F0DDBC;
+  background:
+    linear-gradient(180deg, rgba(248,235,213,.97), rgba(235,212,177,.96)),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width='180'%20height='180'%20viewBox='0%200%20180%20180'%3E%0A%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.82'%20numOctaves='4'%20seed='8'%2F%3E%3CfeColorMatrix%20values='0%200%200%200%20.55%200%200%200%200%20.38%200%200%200%200%20.20%200%200%200%20.13%200'%2F%3E%3C%2Ffilter%3E%0A%3Crect%20width='180'%20height='180'%20fill='transparent'%20filter='url(%23n)'%2F%3E%0A%3C%2Fsvg%3E") !important;
+  border-top: 1px solid rgba(112,76,31,.16);
+  border-bottom: 1px solid rgba(112,76,31,.22);
+}
+
+[data-theme="classic"] .mt-scroll-services::after {
+  opacity: .18 !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20420%20420'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.012'%20numOctaves='2'%20seed='4'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.6'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='166'%20stroke-width='1.3'%2F%3E%3Ccircle%20cx='210'%20cy='210'%20r='143'%20stroke-width='.8'%2F%3E%3Ccircle%20cx='210'%20cy='210'%20r='118'%20stroke-width='.55'%2F%3E%0A%3Cpath%20stroke-width='1.35'%20d='M210%2063l21%20126%20126%2021-126%2021-21%20126-21-126-126-21%20126-21z'%2F%3E%0A%3Cpath%20stroke-width='.8'%20d='M210%2063l-21%20126%2021%2021%2021-21zM357%20210l-126-21-21%2021%2021%2021zM210%20357l21-126-21-21-21%2021zM63%20210l126%2021%2021-21-21-21z'%2F%3E%0A%3Cpath%20stroke-width='.45'%20d='M210%2044v332M44%20210h332M92%2092l236%20236M328%2092L92%20328'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill='%23765020'%20opacity='.8'%20font-family='Georgia,serif'%20font-size='15'%20text-anchor='middle'%3E%3Ctext%20x='210'%20y='28'%3EN%3C%2Ftext%3E%3Ctext%20x='396'%20y='215'%3EE%3C%2Ftext%3E%3Ctext%20x='210'%20y='407'%3ES%3C%2Ftext%3E%3Ctext%20x='24'%20y='215'%3EW%3C%2Ftext%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201500%20860'%3E%0A%3Cdefs%3E%0A%3Cfilter%20id='rough'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.006%20.018'%20numOctaves='2'%20seed='11'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='2.2'%2F%3E%3C%2Ffilter%3E%0A%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23rough)'%20fill='none'%20stroke='%237D5726'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cg%20opacity='.36'%20stroke-width='.75'%3E%0A%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='292'%2F%3E%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='205'%2F%3E%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='115'%2F%3E%0A%3Cpath%20d='M95%20420h1310M750%20128v584M430%20155c-128%20165-128%20365%200%20530M1070%20155c128%20165%20128%20365%200%20530M250%20225c-76%20120-76%20270%200%20390M1250%20225c76%20120%2076%20270%200%20390'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20opacity='.46'%20stroke-width='1.25'%3E%0A%3Cpath%20d='M145%20242l51-42%2064%208%2043-35%2062%2016%2048-13%2035%2034-12%2047-43%2016-22%2044-55%207-27%2039-55-5-14-34-46-7-23-42z'%2F%3E%0A%3Cpath%20d='M342%20159l49-24%2055%208%2028%2034-22%2031-47%207-33-18-31-8z'%2F%3E%0A%3Cpath%20d='M452%20323l37-36%2052-3%2040%2027%2026%2044%2048%2010%2027%2036-9%2043%2035%2039-2%2048-34%2036-43-7-24-59-39-35-19-55-38-17z'%2F%3E%0A%3Cpath%20d='M664%20197l50-39%2064-4%2041-27%2068%2011%2034%2034%2065%207%2038%2035%2067-1%2038%2033-24%2039-57%2015-25%2031-50-6-40%2029-66-6-45-36-56%206-41-32-51-21z'%2F%3E%0A%3Cpath%20d='M954%20355l50-27%2045%2017%2027%2034%2042%2018%2014%2038-21%2034-41%208-23%2035-46-4-28-39-36-17-3-40z'%2F%3E%0A%3Cpath%20d='M1168%20500l43-21%2056%2012%2033%2035-12%2043-52%2017-50-17-25-31z'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20opacity='.28'%20stroke-width='.55'%3E%0A%3Cpath%20d='M154%20282c35-18%2070-20%20106-6M480%20365c48-18%2092-13%20132%2013M721%20237c50-17%2099-15%20147%205M1002%20409c38-10%2076-7%20113%209M1197%20529c31-7%2061-4%2090%208'%2F%3E%0A%3Cpath%20d='M124%20309l49-15%2035%2011M259%20231l34-8%2042%207M546%20405l31-10%2029%205M820%20265l38-8%2035%2010M1041%20449l33-8%2030%207'%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: -40px 52%, 55% 52% !important;
+  background-size: 220px 220px, min(1180px,100vw) auto !important;
+}
+
+[data-theme="classic"] .mt-scroll-services button[aria-expanded] {
+  color: #5A3E1A !important;
+  border-color: rgba(123,83,31,.34) !important;
+  background: rgba(248,235,214,.66) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.72),
+    0 5px 14px rgba(74,48,18,.07) !important;
+}
+
+[data-theme="classic"] .mt-scroll-services button[aria-expanded]:hover,
+[data-theme="classic"] .mt-scroll-services button[aria-expanded="true"] {
+  color: #0A282D !important;
+  border-color: rgba(123,83,31,.65) !important;
+  background: linear-gradient(180deg,#F4DFC0,#DDBA7D) !important;
+}
+
+/* DESTINATIONS — dense atlas sheet with illustrations distributed in negative space. */
+[data-theme="classic"] .mt-destinations-bg {
+  --mt-canvas: #F3E3C8;
+  background-color: #F3E3C8 !important;
+  background-image:
+    radial-gradient(circle at 23% 31%, rgba(255,248,233,.42), transparent 28%),
+    radial-gradient(circle at 77% 28%, rgba(76,48,18,.045), transparent 34%),
+    linear-gradient(180deg,#F7E9D2 0%,#F1DFC2 55%,#EED9BA 100%),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201500%20860'%3E%0A%3Cdefs%3E%0A%3Cfilter%20id='rough'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.006%20.018'%20numOctaves='2'%20seed='11'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='2.2'%2F%3E%3C%2Ffilter%3E%0A%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23rough)'%20fill='none'%20stroke='%237D5726'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cg%20opacity='.36'%20stroke-width='.75'%3E%0A%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='292'%2F%3E%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='205'%2F%3E%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='115'%2F%3E%0A%3Cpath%20d='M95%20420h1310M750%20128v584M430%20155c-128%20165-128%20365%200%20530M1070%20155c128%20165%20128%20365%200%20530M250%20225c-76%20120-76%20270%200%20390M1250%20225c76%20120%2076%20270%200%20390'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20opacity='.46'%20stroke-width='1.25'%3E%0A%3Cpath%20d='M145%20242l51-42%2064%208%2043-35%2062%2016%2048-13%2035%2034-12%2047-43%2016-22%2044-55%207-27%2039-55-5-14-34-46-7-23-42z'%2F%3E%0A%3Cpath%20d='M342%20159l49-24%2055%208%2028%2034-22%2031-47%207-33-18-31-8z'%2F%3E%0A%3Cpath%20d='M452%20323l37-36%2052-3%2040%2027%2026%2044%2048%2010%2027%2036-9%2043%2035%2039-2%2048-34%2036-43-7-24-59-39-35-19-55-38-17z'%2F%3E%0A%3Cpath%20d='M664%20197l50-39%2064-4%2041-27%2068%2011%2034%2034%2065%207%2038%2035%2067-1%2038%2033-24%2039-57%2015-25%2031-50-6-40%2029-66-6-45-36-56%206-41-32-51-21z'%2F%3E%0A%3Cpath%20d='M954%20355l50-27%2045%2017%2027%2034%2042%2018%2014%2038-21%2034-41%208-23%2035-46-4-28-39-36-17-3-40z'%2F%3E%0A%3Cpath%20d='M1168%20500l43-21%2056%2012%2033%2035-12%2043-52%2017-50-17-25-31z'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20opacity='.28'%20stroke-width='.55'%3E%0A%3Cpath%20d='M154%20282c35-18%2070-20%20106-6M480%20365c48-18%2092-13%20132%2013M721%20237c50-17%2099-15%20147%205M1002%20409c38-10%2076-7%20113%209M1197%20529c31-7%2061-4%2090%208'%2F%3E%0A%3Cpath%20d='M124%20309l49-15%2035%2011M259%20231l34-8%2042%207M546%20405l31-10%2029%205M820%20265l38-8%2035%2010M1041%20449l33-8%2030%207'%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width='180'%20height='180'%20viewBox='0%200%20180%20180'%3E%0A%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.82'%20numOctaves='4'%20seed='8'%2F%3E%3CfeColorMatrix%20values='0%200%200%200%20.55%200%200%200%200%20.38%200%200%200%200%20.20%200%200%200%20.13%200'%2F%3E%3C%2Ffilter%3E%0A%3Crect%20width='180'%20height='180'%20fill='transparent'%20filter='url(%23n)'%2F%3E%0A%3C%2Fsvg%3E") !important;
+  background-size: auto, auto, auto, min(1540px,132vw) auto, 180px 180px !important;
+  background-position: center, center, center, 50% 48%, center !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat !important;
+  background-blend-mode: normal, normal, normal, multiply, multiply;
+}
+
+[data-theme="classic"] .mt-destinations-texture-reveal {
+  background:
+    radial-gradient(circle at 21% 40%, rgba(255,248,233,.20), transparent 29%),
+    linear-gradient(115deg, rgba(255,255,255,.06), transparent 44%, rgba(119,78,28,.025)) !important;
+}
+
+[data-theme="classic"] .mt-journey-motif::before {
+  opacity: .16 !important;
+  mix-blend-mode: multiply !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201400%20420'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.01%20.026'%20numOctaves='2'%20seed='7'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.8'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20opacity='.45'%20stroke-width='1.2'%20d='M0%20352l135-158%2062%2069%20108-149%20119%20169%2095-111%20102%20143%20137-201%20144%20185%20111-125%20124%20166%20104-99%20159%2091'%2F%3E%0A%3Cpath%20opacity='.32'%20stroke-width='.8'%20d='M74%20352l132-104%2069%2062%20109-100%20110%20116%20113-83%20107%2091%20139-121%20130%20115%20133-94%20150%20118'%2F%3E%0A%3Cpath%20opacity='.22'%20stroke-width='.48'%20d='M150%20279l62-45%2041%2037M302%20218l58-54%2043%2061M525%20249l50-43%2039%2048M733%20205l65-67%2052%2074M996%20251l55-56%2045%2057M1215%20269l55-47%2044%2048'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: 50% 100% !important;
+  background-size: min(1450px,120vw) auto !important;
+}
+
+[data-theme="classic"] .mt-destinations-contour::after {
+  opacity: .26 !important;
+  mix-blend-mode: multiply !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20420%20420'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.012'%20numOctaves='2'%20seed='4'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.6'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='166'%20stroke-width='1.3'%2F%3E%3Ccircle%20cx='210'%20cy='210'%20r='143'%20stroke-width='.8'%2F%3E%3Ccircle%20cx='210'%20cy='210'%20r='118'%20stroke-width='.55'%2F%3E%0A%3Cpath%20stroke-width='1.35'%20d='M210%2063l21%20126%20126%2021-126%2021-21%20126-21-126-126-21%20126-21z'%2F%3E%0A%3Cpath%20stroke-width='.8'%20d='M210%2063l-21%20126%2021%2021%2021-21zM357%20210l-126-21-21%2021%2021%2021zM210%20357l21-126-21-21-21%2021zM63%20210l126%2021%2021-21-21-21z'%2F%3E%0A%3Cpath%20stroke-width='.45'%20d='M210%2044v332M44%20210h332M92%2092l236%20236M328%2092L92%20328'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill='%23765020'%20opacity='.8'%20font-family='Georgia,serif'%20font-size='15'%20text-anchor='middle'%3E%3Ctext%20x='210'%20y='28'%3EN%3C%2Ftext%3E%3Ctext%20x='396'%20y='215'%3EE%3C%2Ftext%3E%3Ctext%20x='210'%20y='407'%3ES%3C%2Ftext%3E%3Ctext%20x='24'%20y='215'%3EW%3C%2Ftext%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20460%20370'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.015'%20numOctaves='2'%20seed='5'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.5'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20opacity='.48'%20stroke-width='1.4'%20d='M103%20258h236l-34%2050H140z'%2F%3E%0A%3Cpath%20opacity='.48'%20stroke-width='1.1'%20d='M224%2048v210M224%2065l-87%20121h87zM232%2088l92%2098h-92z'%2F%3E%0A%3Cpath%20opacity='.34'%20stroke-width='.72'%20d='M224%2066l-65%2097M224%2090l74%2075M170%20188l-18%2070M286%20186l19%2072'%2F%3E%0A%3Cpath%20opacity='.34'%20stroke-width='.75'%20d='M151%20258l13-41h88l16%2041M186%20258v-30M219%20258v-30M252%20258v-30'%2F%3E%0A%3Cpath%20opacity='.42'%20stroke-width='1.05'%20d='M91%20314c34%2017%2067%2017%20101%200%2034%2017%2067%2017%20101%200%2030%2014%2060%2015%2090%203'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: -34px 78%, calc(100% + 14px) 69% !important;
+  background-size: min(260px,20vw) auto, min(245px,19vw) auto !important;
+  animation: none !important;
+}
+
+/* STORY — archival expedition spread on the editorial half. */
+[data-theme="classic"] .mt-scene03-section,
+[data-theme="classic"] .mt-scene03-copy-column {
+  --mt-canvas: #F0DDBD;
+  background-color: #F0DDBD !important;
+}
+
+[data-theme="classic"] .mt-scene03-copy-column {
+  background-image:
+    linear-gradient(180deg, rgba(248,235,213,.30), rgba(226,198,155,.08)),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width='180'%20height='180'%20viewBox='0%200%20180%20180'%3E%0A%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.82'%20numOctaves='4'%20seed='8'%2F%3E%3CfeColorMatrix%20values='0%200%200%200%20.55%200%200%200%200%20.38%200%200%200%200%20.20%200%200%200%20.13%200'%2F%3E%3C%2Ffilter%3E%0A%3Crect%20width='180'%20height='180'%20fill='transparent'%20filter='url(%23n)'%2F%3E%0A%3C%2Fsvg%3E") !important;
+  box-shadow:
+    inset -1px 0 0 rgba(112,76,31,.20),
+    inset 0 1px 0 rgba(255,255,255,.46) !important;
+}
+
+[data-theme="classic"] .mt-scene03-copy-column::before {
+  opacity: .23 !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201400%20420'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.01%20.026'%20numOctaves='2'%20seed='7'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.8'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20opacity='.45'%20stroke-width='1.2'%20d='M0%20352l135-158%2062%2069%20108-149%20119%20169%2095-111%20102%20143%20137-201%20144%20185%20111-125%20124%20166%20104-99%20159%2091'%2F%3E%0A%3Cpath%20opacity='.32'%20stroke-width='.8'%20d='M74%20352l132-104%2069%2062%20109-100%20110%20116%20113-83%20107%2091%20139-121%20130%20115%20133-94%20150%20118'%2F%3E%0A%3Cpath%20opacity='.22'%20stroke-width='.48'%20d='M150%20279l62-45%2041%2037M302%20218l58-54%2043%2061M525%20249l50-43%2039%2048M733%20205l65-67%2052%2074M996%20251l55-56%2045%2057M1215%20269l55-47%2044%2048'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20280%20280'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.02'%20numOctaves='2'%20seed='2'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.2'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%3E%0A%3Ccircle%20cx='140'%20cy='140'%20r='104'%20stroke-width='1.1'%2F%3E%3Ccircle%20cx='140'%20cy='140'%20r='90'%20stroke-width='.5'%20stroke-dasharray='2%205'%2F%3E%0A%3Cpath%20stroke-width='.75'%20d='M83%20145c38-50%2076-50%20114%200M94%20165c31-31%2062-31%2092%200M140%2069v48M118%2094h44'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: 48% 100%, 88% 17% !important;
+  background-size: min(900px,84vw) auto, min(170px,15vw) auto !important;
+}
+
+/* EXPERIENCES — cinematic cards mounted on an illustrated expedition page. */
+[data-theme="classic"] .mt-scroll-experiences {
+  --mt-canvas: #F3E3C8;
+  background:
+    linear-gradient(180deg,#F5E5CC 0%,#EED8B7 100%),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width='180'%20height='180'%20viewBox='0%200%20180%20180'%3E%0A%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.82'%20numOctaves='4'%20seed='8'%2F%3E%3CfeColorMatrix%20values='0%200%200%200%20.55%200%200%200%200%20.38%200%200%200%200%20.20%200%200%200%20.13%200'%2F%3E%3C%2Ffilter%3E%0A%3Crect%20width='180'%20height='180'%20fill='transparent'%20filter='url(%23n)'%2F%3E%0A%3C%2Fsvg%3E") !important;
+  border-top: 1px solid rgba(112,76,31,.17) !important;
+  border-bottom: 1px solid rgba(112,76,31,.17) !important;
+}
+
+[data-theme="classic"] .mt-scroll-experiences::before {
+  opacity: .20 !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201400%20420'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.01%20.026'%20numOctaves='2'%20seed='7'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.8'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20opacity='.45'%20stroke-width='1.2'%20d='M0%20352l135-158%2062%2069%20108-149%20119%20169%2095-111%20102%20143%20137-201%20144%20185%20111-125%20124%20166%20104-99%20159%2091'%2F%3E%0A%3Cpath%20opacity='.32'%20stroke-width='.8'%20d='M74%20352l132-104%2069%2062%20109-100%20110%20116%20113-83%20107%2091%20139-121%20130%20115%20133-94%20150%20118'%2F%3E%0A%3Cpath%20opacity='.22'%20stroke-width='.48'%20d='M150%20279l62-45%2041%2037M302%20218l58-54%2043%2061M525%20249l50-43%2039%2048M733%20205l65-67%2052%2074M996%20251l55-56%2045%2057M1215%20269l55-47%2044%2048'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20330%20440'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.014'%20numOctaves='2'%20seed='9'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.5'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20opacity='.47'%20stroke-width='1.3'%20d='M117%20362h105l-19-245h-67z'%2F%3E%0A%3Cpath%20opacity='.47'%20stroke-width='1'%20d='M130%20117h78M137%2088h63l15%2029h-92zM149%2059h36l13%2029h-62z'%2F%3E%0A%3Cpath%20opacity='.35'%20stroke-width='.8'%20d='M165%2059V24M84%2079L26%2046M247%2079l57-33M104%2052L66%2014M227%2052l40-38'%2F%3E%0A%3Cpath%20opacity='.27'%20stroke-width='.5'%20d='M144%20164h51M148%20212h44M152%20262h36M156%20312h30M136%20145l72%2026M138%20188l75%2027M143%20234l73%2026M147%20283l70%2025'%2F%3E%0A%3Cpath%20opacity='.42'%20stroke-width='1'%20d='M140%20362l-34%2032h131l-29-32'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201500%20860'%3E%0A%3Cdefs%3E%0A%3Cfilter%20id='rough'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.006%20.018'%20numOctaves='2'%20seed='11'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='2.2'%2F%3E%3C%2Ffilter%3E%0A%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23rough)'%20fill='none'%20stroke='%237D5726'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cg%20opacity='.36'%20stroke-width='.75'%3E%0A%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='292'%2F%3E%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='205'%2F%3E%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='115'%2F%3E%0A%3Cpath%20d='M95%20420h1310M750%20128v584M430%20155c-128%20165-128%20365%200%20530M1070%20155c128%20165%20128%20365%200%20530M250%20225c-76%20120-76%20270%200%20390M1250%20225c76%20120%2076%20270%200%20390'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20opacity='.46'%20stroke-width='1.25'%3E%0A%3Cpath%20d='M145%20242l51-42%2064%208%2043-35%2062%2016%2048-13%2035%2034-12%2047-43%2016-22%2044-55%207-27%2039-55-5-14-34-46-7-23-42z'%2F%3E%0A%3Cpath%20d='M342%20159l49-24%2055%208%2028%2034-22%2031-47%207-33-18-31-8z'%2F%3E%0A%3Cpath%20d='M452%20323l37-36%2052-3%2040%2027%2026%2044%2048%2010%2027%2036-9%2043%2035%2039-2%2048-34%2036-43-7-24-59-39-35-19-55-38-17z'%2F%3E%0A%3Cpath%20d='M664%20197l50-39%2064-4%2041-27%2068%2011%2034%2034%2065%207%2038%2035%2067-1%2038%2033-24%2039-57%2015-25%2031-50-6-40%2029-66-6-45-36-56%206-41-32-51-21z'%2F%3E%0A%3Cpath%20d='M954%20355l50-27%2045%2017%2027%2034%2042%2018%2014%2038-21%2034-41%208-23%2035-46-4-28-39-36-17-3-40z'%2F%3E%0A%3Cpath%20d='M1168%20500l43-21%2056%2012%2033%2035-12%2043-52%2017-50-17-25-31z'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20opacity='.28'%20stroke-width='.55'%3E%0A%3Cpath%20d='M154%20282c35-18%2070-20%20106-6M480%20365c48-18%2092-13%20132%2013M721%20237c50-17%2099-15%20147%205M1002%20409c38-10%2076-7%20113%209M1197%20529c31-7%2061-4%2090%208'%2F%3E%0A%3Cpath%20d='M124%20309l49-15%2035%2011M259%20231l34-8%2042%207M546%20405l31-10%2029%205M820%20265l38-8%2035%2010M1041%20449l33-8%2030%207'%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat, no-repeat, no-repeat !important;
+  background-position: 50% 2%, calc(100% + 12px) 83%, 50% 58% !important;
+  background-size: min(1350px,118vw) auto, min(220px,17vw) auto, min(1260px,106vw) auto !important;
+}
+
+/* FOOTER — illustrated closing plate rather than a flat pale block. */
+[data-theme="classic"] .mt-scroll-footer {
+  --mt-canvas: #ECD6B3;
+  --mt-surface: #E8D0AA;
+  --mt-surface-elevated: #F8E7CC;
+  background:
+    linear-gradient(180deg,#F1DFC0 0%,#E7CDA4 100%),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width='180'%20height='180'%20viewBox='0%200%20180%20180'%3E%0A%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.82'%20numOctaves='4'%20seed='8'%2F%3E%3CfeColorMatrix%20values='0%200%200%200%20.55%200%200%200%200%20.38%200%200%200%200%20.20%200%200%200%20.13%200'%2F%3E%3C%2Ffilter%3E%0A%3Crect%20width='180'%20height='180'%20fill='transparent'%20filter='url(%23n)'%2F%3E%0A%3C%2Fsvg%3E") !important;
+  border-color: rgba(112,76,31,.22) !important;
+}
+
+[data-theme="classic"] .mt-scroll-footer::before {
+  opacity: .20 !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%201500%20860'%3E%0A%3Cdefs%3E%0A%3Cfilter%20id='rough'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.006%20.018'%20numOctaves='2'%20seed='11'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='2.2'%2F%3E%3C%2Ffilter%3E%0A%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23rough)'%20fill='none'%20stroke='%237D5726'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cg%20opacity='.36'%20stroke-width='.75'%3E%0A%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='292'%2F%3E%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='205'%2F%3E%3Cellipse%20cx='750'%20cy='420'%20rx='655'%20ry='115'%2F%3E%0A%3Cpath%20d='M95%20420h1310M750%20128v584M430%20155c-128%20165-128%20365%200%20530M1070%20155c128%20165%20128%20365%200%20530M250%20225c-76%20120-76%20270%200%20390M1250%20225c76%20120%2076%20270%200%20390'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20opacity='.46'%20stroke-width='1.25'%3E%0A%3Cpath%20d='M145%20242l51-42%2064%208%2043-35%2062%2016%2048-13%2035%2034-12%2047-43%2016-22%2044-55%207-27%2039-55-5-14-34-46-7-23-42z'%2F%3E%0A%3Cpath%20d='M342%20159l49-24%2055%208%2028%2034-22%2031-47%207-33-18-31-8z'%2F%3E%0A%3Cpath%20d='M452%20323l37-36%2052-3%2040%2027%2026%2044%2048%2010%2027%2036-9%2043%2035%2039-2%2048-34%2036-43-7-24-59-39-35-19-55-38-17z'%2F%3E%0A%3Cpath%20d='M664%20197l50-39%2064-4%2041-27%2068%2011%2034%2034%2065%207%2038%2035%2067-1%2038%2033-24%2039-57%2015-25%2031-50-6-40%2029-66-6-45-36-56%206-41-32-51-21z'%2F%3E%0A%3Cpath%20d='M954%20355l50-27%2045%2017%2027%2034%2042%2018%2014%2038-21%2034-41%208-23%2035-46-4-28-39-36-17-3-40z'%2F%3E%0A%3Cpath%20d='M1168%20500l43-21%2056%2012%2033%2035-12%2043-52%2017-50-17-25-31z'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20opacity='.28'%20stroke-width='.55'%3E%0A%3Cpath%20d='M154%20282c35-18%2070-20%20106-6M480%20365c48-18%2092-13%20132%2013M721%20237c50-17%2099-15%20147%205M1002%20409c38-10%2076-7%20113%209M1197%20529c31-7%2061-4%2090%208'%2F%3E%0A%3Cpath%20d='M124%20309l49-15%2035%2011M259%20231l34-8%2042%207M546%20405l31-10%2029%205M820%20265l38-8%2035%2010M1041%20449l33-8%2030%207'%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20420%20420'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.012'%20numOctaves='2'%20seed='4'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.6'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Ccircle%20cx='210'%20cy='210'%20r='166'%20stroke-width='1.3'%2F%3E%3Ccircle%20cx='210'%20cy='210'%20r='143'%20stroke-width='.8'%2F%3E%3Ccircle%20cx='210'%20cy='210'%20r='118'%20stroke-width='.55'%2F%3E%0A%3Cpath%20stroke-width='1.35'%20d='M210%2063l21%20126%20126%2021-126%2021-21%20126-21-126-126-21%20126-21z'%2F%3E%0A%3Cpath%20stroke-width='.8'%20d='M210%2063l-21%20126%2021%2021%2021-21zM357%20210l-126-21-21%2021%2021%2021zM210%20357l21-126-21-21-21%2021zM63%20210l126%2021%2021-21-21-21z'%2F%3E%0A%3Cpath%20stroke-width='.45'%20d='M210%2044v332M44%20210h332M92%2092l236%20236M328%2092L92%20328'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill='%23765020'%20opacity='.8'%20font-family='Georgia,serif'%20font-size='15'%20text-anchor='middle'%3E%3Ctext%20x='210'%20y='28'%3EN%3C%2Ftext%3E%3Ctext%20x='396'%20y='215'%3EE%3C%2Ftext%3E%3Ctext%20x='210'%20y='407'%3ES%3C%2Ftext%3E%3Ctext%20x='24'%20y='215'%3EW%3C%2Ftext%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20330%20440'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.014'%20numOctaves='2'%20seed='9'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.5'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20opacity='.47'%20stroke-width='1.3'%20d='M117%20362h105l-19-245h-67z'%2F%3E%0A%3Cpath%20opacity='.47'%20stroke-width='1'%20d='M130%20117h78M137%2088h63l15%2029h-92zM149%2059h36l13%2029h-62z'%2F%3E%0A%3Cpath%20opacity='.35'%20stroke-width='.8'%20d='M165%2059V24M84%2079L26%2046M247%2079l57-33M104%2052L66%2014M227%2052l40-38'%2F%3E%0A%3Cpath%20opacity='.27'%20stroke-width='.5'%20d='M144%20164h51M148%20212h44M152%20262h36M156%20312h30M136%20145l72%2026M138%20188l75%2027M143%20234l73%2026M147%20283l70%2025'%2F%3E%0A%3Cpath%20opacity='.42'%20stroke-width='1'%20d='M140%20362l-34%2032h131l-29-32'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20460%20370'%3E%0A%3Cdefs%3E%3Cfilter%20id='r'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.015'%20numOctaves='2'%20seed='5'%20result='n'%2F%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='1.5'%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%0A%3Cg%20filter='url(%23r)'%20fill='none'%20stroke='%23765020'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%0A%3Cpath%20opacity='.48'%20stroke-width='1.4'%20d='M103%20258h236l-34%2050H140z'%2F%3E%0A%3Cpath%20opacity='.48'%20stroke-width='1.1'%20d='M224%2048v210M224%2065l-87%20121h87zM232%2088l92%2098h-92z'%2F%3E%0A%3Cpath%20opacity='.34'%20stroke-width='.72'%20d='M224%2066l-65%2097M224%2090l74%2075M170%20188l-18%2070M286%20186l19%2072'%2F%3E%0A%3Cpath%20opacity='.34'%20stroke-width='.75'%20d='M151%20258l13-41h88l16%2041M186%20258v-30M219%20258v-30M252%20258v-30'%2F%3E%0A%3Cpath%20opacity='.42'%20stroke-width='1.05'%20d='M91%20314c34%2017%2067%2017%20101%200%2034%2017%2067%2017%20101%200%2030%2014%2060%2015%2090%203'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat !important;
+  background-position: 50% 35%, -26px 75%, calc(100% + 10px) 70%, 14% 72% !important;
+  background-size: min(1280px,108vw) auto, min(210px,17vw) auto, min(175px,14vw) auto, min(180px,15vw) auto !important;
+}
+
+[data-theme="classic"] .mt-scroll-footer > section {
+  background: rgba(248,235,213,.24) !important;
+  border-bottom: 1px solid rgba(112,76,31,.17) !important;
+}
+
+[data-theme="classic"] .mt-story-footer-newsletter > p {
+  color: #5D421D !important;
+}
+
+[data-theme="classic"] .mt-story-footer-newsletter form > div:first-child {
+  background: rgba(248,233,209,.82) !important;
+  border-color: rgba(112,76,31,.32) !important;
+}
+
+@media (max-width: 767px) {
+  [data-theme="classic"] .mt-scroll-services::after {
+    opacity: .13 !important;
+    background-position: -52px 68%, 50% 50% !important;
+    background-size: 150px 150px, 930px auto !important;
+  }
+
+  [data-theme="classic"] .mt-destinations-bg {
+    background-size: auto, auto, auto, 1080px auto, 180px 180px !important;
+  }
+
+  [data-theme="classic"] .mt-journey-motif::before {
+    opacity: .11 !important;
+    background-size: 900px auto !important;
+  }
+
+  [data-theme="classic"] .mt-destinations-contour::after {
+    opacity: .18 !important;
+    background-position: -45px 90%, calc(100% + 42px) 86% !important;
+    background-size: 165px auto, 150px auto !important;
+  }
+
+  [data-theme="classic"] .mt-scene03-copy-column::before {
+    opacity: .16 !important;
+    background-size: 760px auto, 115px auto !important;
+  }
+
+  [data-theme="classic"] .mt-scroll-experiences::before,
+  [data-theme="classic"] .mt-scroll-footer::before {
+    opacity: .14 !important;
+  }
+}
+/* ==========================================================================
+   OUR STORY — CLASSIC THEME FOUNDATION
+   Reuses the approved homepage parchment / heritage language.
+   Signature remains untouched.
+   ========================================================================== */
+
+[data-theme="classic"] .mt-ourstory-shell,
+[data-theme="classic"] .mt-ourstory-page {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 248, 233, 0.34), transparent 28%),
+    radial-gradient(circle at 82% 26%, rgba(168, 121, 47, 0.07), transparent 30%),
+    linear-gradient(180deg, #F7E9D2 0%, #F1DFC2 50%, #ECD5B2 100%) !important;
+  color: var(--mt-classic-ink);
+}
+
+/* Hero stays cinematic, but Classic receives a warmer archival grade */
+[data-theme="classic"] .mt-ourstory-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(92, 55, 18, 0.04), rgba(74, 44, 14, 0.13)),
+    radial-gradient(circle at 72% 20%, rgba(212, 170, 90, 0.10), transparent 32%);
+  mix-blend-mode: soft-light;
+}
+
+[data-theme="classic"] .mt-ourstory-hero > .relative {
+  z-index: 2;
+}
+
+/* Philosophy = antique editorial spread */
+[data-theme="classic"] .mt-ourstory-philosophy {
+  background:
+    radial-gradient(circle at 14% 46%, rgba(168, 121, 47, 0.08), transparent 28%),
+    linear-gradient(180deg, #F6E7CF 0%, #EFD9B8 100%);
+  border-top: 1px solid rgba(142, 100, 40, 0.17);
+  border-bottom: 1px solid rgba(142, 100, 40, 0.17);
+}
+
+[data-theme="classic"] .mt-ourstory-philosophy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.20;
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 620'%3E%3Cg fill='none' stroke='%238E6428' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M90 187l47-37 58 10 41-28 50 18 43-12 29 31-13 41-38 14-19 39-52 5-24 35-49-4-11-28-42-7-20-37z'/%3E%3Cpath d='M317 103l47-18 46 11 21 31-23 25-39 2-22-19-30-7z'/%3E%3Cpath d='M398 251l39-30 44 9 30 36 48 6 32 30-12 44 34 37-8 45-39 29-36-11-19-56-34-35-17-51-38-16z'/%3E%3Cpath d='M571 142l44-31 54 6 29-22 61 10 26 29 54 1 32 29 52-3 31 26-22 35-51 10-22 29-43-6-31 25-58-5-39-31-45 5-37-29-45-18z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 50% 58%;
+  background-size: min(1250px, 112vw) auto;
+}
+
+[data-theme="classic"] .mt-ourstory-philosophy > .relative {
+  z-index: 2;
+}
+
+/* People section = illustrated archival folio */
+[data-theme="classic"] .mt-ourstory-people {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 249, 235, 0.34), transparent 29%),
+    radial-gradient(circle at 80% 76%, rgba(168, 121, 47, 0.07), transparent 30%),
+    linear-gradient(180deg, #F3E3C8 0%, #ECD5B4 100%);
+}
+
+[data-theme="classic"] .mt-ourstory-people::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 280'%3E%3Cg fill='none' stroke='%238E6428' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 236l111-118 47 49 84-112 94 129 72-81 77 106 104-151 111 140 88-93 94 124 78-74 140 81'/%3E%3Cpath d='M75 236l104-79 52 44 84-74 84 88 86-62 79 66 105-90 98 86 101-69 116 90'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: min(1160px, 108vw) auto;
+}
+
+[data-theme="classic"] .mt-ourstory-people > .relative {
+  z-index: 2;
+}
+
+/* Founder cards become parchment portrait mounts rather than dark luxury cards */
+[data-theme="classic"] .mt-ourstory-person > div > div:first-child {
+  border-color: rgba(142, 100, 40, 0.34) !important;
+  background:
+    radial-gradient(circle at 70% 18%, rgba(168, 121, 47, 0.12), transparent 34%),
+    linear-gradient(145deg, #F8EAD2, #E7CFAB) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    0 24px 64px rgba(94, 62, 27, 0.15),
+    0 0 0 1px rgba(142, 100, 40, 0.06) !important;
+}
+
+/* Improve Classic legibility of hard-coded golds/text */
+[data-theme="classic"] .mt-ourstory-page .text-\[\#D4AF37\],
+[data-theme="classic"] .mt-ourstory-page .text-\[\#D8C08A\] {
+  color: #82591E !important;
+}
+
+[data-theme="classic"] .mt-ourstory-page .border-\[\#D4AF37\]\/60,
+[data-theme="classic"] .mt-ourstory-page .border-\[\#D4AF37\]\/38 {
+  border-color: rgba(142, 100, 40, 0.42) !important;
+}
+
+[data-theme="classic"] .mt-ourstory-philosophy .mt-display,
+[data-theme="classic"] .mt-ourstory-people .mt-display,
+[data-theme="classic"] .mt-ourstory-people .mt-display-soft,
+[data-theme="classic"] .mt-ourstory-philosophy .mt-display-soft {
+  color: #08282D;
+}
+
+[data-theme="classic"] .mt-ourstory-philosophy .mt-body-copy,
+[data-theme="classic"] .mt-ourstory-people .mt-body-copy {
+  color: rgba(8, 40, 45, 0.72);
+}
+
+@media (max-width: 767px) {
+  [data-theme="classic"] .mt-ourstory-philosophy::before,
+  [data-theme="classic"] .mt-ourstory-people::before {
+    opacity: 0.12;
+  }
+}
+/* ==========================================================================
+   CLASSIC — PREMIUM GOLD HIERARCHY
+   Classic carries equal visual authority to Signature.
+   ========================================================================== */
+
+[data-theme="classic"] {
+  --mt-classic-display-gold: #C99A3B;
+  --mt-classic-cta-gold: #C89436;
+  --mt-classic-cta-highlight: #DDB55D;
+  --mt-classic-ink-gold: #9A6A28;
+  --mt-classic-map-sepia: #8E6428;
+
+  --mt-gold: var(--mt-classic-display-gold);
+  --mt-accent: var(--mt-classic-cta-gold);
+  --mt-accent-soft: var(--mt-classic-display-gold);
+  --mt-nav-text-active: var(--mt-classic-ink-gold);
+}
+
+/* Classic changes CTA surfaces only; Signature remains the geometry master. */
+[data-theme="classic"] .btn-gold {
+  background: linear-gradient(180deg, #E0C56D 0%, #D4AF37 48%, #B9892E 100%) !important;
+  color: #08282D !important;
+  border-color: rgba(126, 83, 31, 0.48) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 218, 0.64),
+    inset 0 -1px 0 rgba(105, 65, 18, 0.16),
+    0 12px 28px rgba(111, 73, 25, 0.18) !important;
+}
+
+[data-theme="classic"] .btn-gold:hover {
+  background: linear-gradient(180deg, #E8CF7B 0%, #DDB84C 48%, #C99A3B 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 249, 220, 0.72),
+    0 16px 36px rgba(111, 73, 25, 0.22),
+    0 0 20px rgba(201, 154, 59, 0.13) !important;
+}
+
+/* Remove the overly-dark Our Story override */
+[data-theme="classic"] .mt-ourstory-page .text-\[\#D4AF37\] {
+  color: var(--mt-classic-display-gold) !important;
+}
+/* ==========================================================================
+   EXPERIENCES PAGE — CLASSIC THEME
+   Heritage expedition folio + cinematic journey plates.
+   Signature remains untouched.
+   ========================================================================== */
+
+[data-theme="classic"] .mt-experiences-page {
+  position: relative;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(255, 249, 235, 0.42), transparent 28%),
+    radial-gradient(circle at 84% 26%, rgba(168, 121, 47, 0.08), transparent 30%),
+    linear-gradient(180deg, #F7E9D2 0%, #F1DFC2 46%, #ECD5B2 100%) !important;
+  color: #08282D;
+}
+
+/* Old travel-map layer across the page */
+[data-theme="classic"] .mt-experiences-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 760'%3E%3Cg fill='none' stroke='%238E6428' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='700' cy='380' rx='600' ry='255' stroke-width='.7'/%3E%3Cellipse cx='700' cy='380' rx='600' ry='170' stroke-width='.5'/%3E%3Cpath d='M100 380h1200M700 125v510M398 150c-115 145-115 315 0 460M1002 150c115 145 115 315 0 460' stroke-width='.5'/%3E%3Cpath d='M140 230l48-39 60 8 40-31 58 15 44-12 32 31-11 44-40 15-21 41-53 6-24 36-50-4-13-31-43-7-21-39zM600 180l48-35 58 5 35-24 64 10 31 31 58 5 34 31 58-2 34 29-22 37-53 14-23 30-46-5-36 27-61-6-42-34-50 6-39-30-48-20zM965 400l45-24 41 15 25 31 39 17 13 35-20 31-38 8-21 31-43-3-27-36-33-16-2-38z' stroke-width='1.05'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: min(1500px, 128vw) auto;
+}
+
+/* --------------------------------------------------------------------------
+   JOURNEY TILES
+   Keep photography cinematic; mount cards like dark archival travel plates.
+   -------------------------------------------------------------------------- */
+
+[data-theme="classic"] .mt-experiences-tile {
+  border-color: rgba(142, 100, 40, 0.46) !important;
+
+  box-shadow:
+    0 24px 58px rgba(78, 51, 22, 0.18),
+    0 0 0 1px rgba(142, 100, 40, 0.07),
+    inset 0 1px 0 rgba(255, 245, 219, 0.06) !important;
+}
+
+[data-theme="classic"] .mt-experiences-tile:hover {
+  border-color: rgba(201, 154, 59, 0.80) !important;
+
+  box-shadow:
+    0 34px 78px rgba(78, 51, 22, 0.24),
+    0 0 28px rgba(201, 154, 59, 0.13),
+    inset 0 1px 0 rgba(255, 245, 219, 0.08) !important;
+}
+
+/* Fine engraved frame line */
+[data-theme="classic"] .mt-experiences-tile::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  z-index: 20;
+  pointer-events: none;
+  border: 1px solid rgba(222, 181, 93, 0.11);
+  border-radius: calc(1.7rem - 7px);
+}
+
+/* Gold details must remain strong */
+[data-theme="classic"] .mt-experiences-tile .text-\[\#D4AF37\] {
+  color: var(--mt-classic-display-gold) !important;
+}
+
+/* --------------------------------------------------------------------------
+   FULL EXPERIENCE SHOWCASE
+   Still cinematic — Classic becomes an old expedition theatre.
+   -------------------------------------------------------------------------- */
+
+[data-theme="classic"] .mt-experiences-showcase {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(201, 154, 59, 0.07), transparent 28%),
+    linear-gradient(180deg, #071B20 0%, #031216 100%) !important;
+
+  border-top: 1px solid rgba(201, 154, 59, 0.24);
+  border-bottom: 1px solid rgba(201, 154, 59, 0.20);
+}
+
+[data-theme="classic"] .mt-experiences-showcase::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.10;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 280'%3E%3Cg fill='none' stroke='%23D0A34A' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0 236l111-118 47 49 84-112 94 129 72-81 77 106 104-151 111 140 88-93 94 124 78-74 140 81'/%3E%3Cpath d='M75 236l104-79 52 44 84-74 84 88 86-62 79 66 105-90 98 86 101-69 116 90'/%3E%3C/g%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: min(1300px, 116vw) auto;
+}
+
+[data-theme="classic"] .mt-experiences-showcase > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Heritage glass information panel */
+[data-theme="classic"] .mt-experiences-showcase-panel {
+  border-color: rgba(201, 154, 59, 0.34) !important;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 37, 38, 0.74),
+      rgba(5, 20, 24, 0.82)
+    ) !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 239, 198, 0.10),
+    0 28px 84px rgba(0, 0, 0, 0.35),
+    0 0 28px rgba(201, 154, 59, 0.05) !important;
+}
+
+/* --------------------------------------------------------------------------
+   JOURNEY RAIL
+   Give the navigation rail a precise antique-gold identity.
+   -------------------------------------------------------------------------- */
+
+[data-theme="classic"] .mt-experiences-rail {
+  color: #E0B55E;
+}
+
+[data-theme="classic"] .mt-experiences-rail::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1rem;
+  bottom: 1rem;
+  width: 1px;
+  transform: translateX(-50%);
+
+  background:
+    linear-gradient(
+      180deg,
+      transparent,
+      rgba(201, 154, 59, 0.28) 16%,
+      rgba(201, 154, 59, 0.28) 84%,
+      transparent
+    );
+}
+
+/* Classic body text / labels on parchment */
+[data-theme="classic"] .mt-experiences-page .mt-eyebrow.text-\[\#D4AF37\],
+[data-theme="classic"] .mt-experiences-page .mt-ui.text-\[\#D4AF37\] {
+  color: var(--mt-classic-ink-gold) !important;
+}
+
+[data-theme="classic"] .mt-experiences-page .mt-display .text-\[\#D4AF37\],
+[data-theme="classic"] .mt-experiences-page .mt-display-soft .text-\[\#D4AF37\] {
+  color: var(--mt-classic-display-gold) !important;
+}
+
+@media (max-width: 767px) {
+  [data-theme="classic"] .mt-experiences-page::before {
+    opacity: 0.10;
+    background-size: 980px auto;
+  }
+
+  [data-theme="classic"] .mt-experiences-tile::after {
+    inset: 5px;
+  }
+}
+/* ==========================================================================
+   CLASSIC — MEDIA LIGHTING SYSTEM
+   Signature keeps its cinematic grading.
+   Classic reveals substantially more photography/video.
+   ========================================================================== */
+
+/* ==========================================================================
+   CLASSIC — ORIGINAL MEDIA
+   No dark Signature grading over photos/videos.
+   ========================================================================== */
+
+[data-theme="classic"] .mt-classic-media-overlay {
+  opacity: 0 !important;
+}
+
+/* Remove the additional Classic-only archival wash over Our Story hero */
+[data-theme="classic"] .mt-ourstory-hero::after {
+  opacity: 0 !important;
+}
+/* ==========================================================================
+   CLASSIC — ORIGINAL MEDIA STRENGTH
+   Videos/photos show at full visual intensity in Classic.
+   Signature remains unchanged.
+   ========================================================================== */
+
+[data-theme="classic"] .mt-scroll-experiences video,
+[data-theme="classic"] .mt-experiences-page video,
+[data-theme="classic"] .mt-ourstory-page video,
+[data-theme="classic"] .mt-destination-page video,
+[data-theme="classic"] .mt-services-page video {
+  opacity: 1 !important;
+  filter: none !important;
+}
+/* ==========================================================================
+   CLASSIC — TEXT LINKS VS PRIMARY CTAs
+   Text links stay editorial; real CTAs keep burnished gold treatment.
+   ========================================================================== */
+
+[data-theme="classic"] .mt-classic-text-link {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #0A282D !important;
+}
+
+[data-theme="classic"] .mt-classic-text-link:hover {
+  color: #0A282D !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   CLASSIC — TEXT LEGIBILITY SYSTEM
+   Dark editorial ink for readable content.
+   Gold reserved for accents, buttons and deliberate emphasis.
+   ========================================================================== */
+
+[data-theme="classic"] {
+  --mt-classic-ink-strong: #08282D;
+  --mt-classic-ink-body: #17383C;
+  --mt-classic-label-gold: #7E531C;
+}
+
+/* Keep Classic's editorial sizing without assigning a surface colour globally. */
+
+
+
+
+
+
+/* Inside light Classic cards/panels, force titles to ink */
+[data-theme="classic"] .mt-story-destination-card .mt-display,
+[data-theme="classic"] .mt-story-destination-card .mt-display-soft,
+[data-theme="classic"] .mt-ourstory-person .mt-display,
+[data-theme="classic"] .mt-ourstory-person .mt-display-soft {
+  color: var(--mt-classic-ink-strong) !important;
+}
+
+/* Typography is ink only on named light/parchment surfaces. */
+[data-theme="classic"] :where(
+  .mt-scene03-copy,
+  .mt-story-destination-copy,
+  .mt-ourstory-philosophy,
+  .mt-ourstory-people
+) :where(.mt-display, .mt-display-soft, .text-white, .text-\[\#FAFAF9\]) {
+  color: var(--mt-classic-ink-strong);
+}
+
+[data-theme="classic"] :where(
+  .mt-scene03-copy,
+  .mt-story-destination-copy,
+  .mt-ourstory-philosophy,
+  .mt-ourstory-people
+) .mt-body-copy {
+  color: rgba(8, 40, 45, 0.78);
+}
+
+[data-theme="classic"] :where(
+  .mt-scene03-copy,
+  .mt-story-destination-copy,
+  .mt-ourstory-philosophy,
+  .mt-ourstory-people
+) :where(.mt-eyebrow, .mt-ui, .text-\[\#C9A24A\], .text-\[\#D4AF37\], .text-\[\#D8C08A\]) {
+  color: var(--mt-classic-label-gold) !important;
+}
+
+/* Copy placed directly over photography/video remains light in Classic. */
+[data-theme="classic"] :where(
+  .mt-hero-typography,
+  .mt-experiences-tile,
+  .mt-experiences-showcase,
+  .mt-experiences-page > section:first-of-type
+) :where(.mt-display, .mt-display-soft, .text-white, .text-\[\#FAFAF9\]) {
+  color: #FFFDF7 !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="classic"] :where(
+  .mt-hero-typography,
+  .mt-experiences-tile,
+  .mt-experiences-showcase,
+  .mt-experiences-page > section:first-of-type
+) .mt-body-copy {
+  color: rgba(255, 255, 255, 0.84) !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.26);
+}
+
+/* ==========================================================================
+   CLASSIC — SOFT SECTION TRANSITIONS
+   Remove Signature-style heavy gradient veils from the parchment experience.
+   ========================================================================== */
+
+/* Any remaining full-bleed gradient wash should be very restrained in Classic */
+[data-theme="classic"]
+[class*="absolute"][class*="inset-0"][class*="bg-gradient"]:not(.mt-classic-media-overlay):not(.mt-services-pill),
+[data-theme="classic"]
+[class*="absolute"][class*="inset-0"][class*="bg-[linear-gradient"]:not(.mt-classic-media-overlay):not(.mt-services-pill) {
+  opacity: 0.22 !important;
+}
+
+/* Bottom/top cinematic fades are especially harsh against parchment */
+[data-theme="classic"]
+[class*="absolute"][class*="inset-x-0"][class*="bottom-0"][class*="bg-gradient"],
+[data-theme="classic"]
+[class*="absolute"][class*="inset-x-0"][class*="top-0"][class*="bg-gradient"] {
+  opacity: 0.18 !important;
+}
+
+/* Classic section boundaries should feel like one continuous parchment sheet */
+[data-theme="classic"] section {
+  border-top-color: rgba(112, 76, 31, 0.10);
+  border-bottom-color: rgba(112, 76, 31, 0.10);
+}
+
+/* Remove overly cinematic shadowing between major Classic sections */
+[data-theme="classic"] .mt-scroll-services,
+[data-theme="classic"] .mt-destinations-bg,
+[data-theme="classic"] .mt-scroll-experiences,
+[data-theme="classic"] .mt-ourstory-philosophy,
+[data-theme="classic"] .mt-ourstory-people,
+[data-theme="classic"] .mt-experiences-page {
+  box-shadow: none !important;
+}
+/* ==========================================================================
+   PLAN YOUR JOURNEY — CLASSIC LIGHTING
+   Classic shows the journey films at their original strength.
+   Signature remains untouched.
+   ========================================================================== */
+
+[data-theme="classic"] .mt-journey-planner {
+  background: #F3E3C8 !important;
+}
+
+/* Background journey films: original image/video strength */
+[data-theme="classic"] .mt-journey-planner > video {
+  filter: none !important;
+}
+
+/*
+   Each journey screen adds its own dark Signature wash.
+   Remove those full-screen washes in Classic.
+*/
+[data-theme="classic"] .mt-journey-planner main > div.absolute.inset-0:not([class*="z-"]) {
+  opacity: 0 !important;
+}
+
+/* The planner itself also carries a full-screen dark film grade */
+[data-theme="classic"] .mt-journey-planner > div.pointer-events-none.absolute.inset-0 {
+  opacity: 0 !important;
+}
+
+/* Journey screen copy sits over full-bleed films, so it remains light. */
+[data-theme="classic"] .mt-journey-planner main {
+  color: #FFFDF7 !important;
+}
+
+[data-theme="classic"] .mt-journey-planner main header h1 {
+  color: #FFFDF7 !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="classic"] .mt-journey-planner main header > p:not(.mt-eyebrow) {
+  color: rgba(255, 255, 255, 0.82) !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.24);
+}
+
+/* Deliberate eyebrow accents remain gold over the journey films. */
+[data-theme="classic"] .mt-journey-planner .mt-eyebrow {
+  color: #D4AF37 !important;
+  font-weight: 750 !important;
+}
+
+/* Bottom step navigation becomes parchment glass */
+[data-theme="classic"] .mt-journey-planner nav[aria-label="Journey progress"] {
+  background: rgba(244, 226, 197, 0.88) !important;
+  border-color: rgba(116, 76, 28, 0.20) !important;
+  box-shadow: 0 -10px 30px rgba(76, 51, 24, 0.08) !important;
+}
+
+[data-theme="classic"] .mt-journey-planner nav[aria-label="Journey progress"] p,
+[data-theme="classic"] .mt-journey-planner nav[aria-label="Journey progress"] button:not(:disabled) {
+  color: #08282D;
+}
+/* ==========================================================================
+   PLAN YOUR JOURNEY — CLASSIC UI SURFACES
+   Parchment glass for interface panels; photographic cards stay photographic.
+   ========================================================================== */
+
+/* Desktop progress rail */
+[data-theme="classic"] .mt-journey-planner aside[aria-label="Journey progress"] > div {
+  background: rgba(243, 227, 200, 0.54) !important;
+  border-color: rgba(126, 83, 31, 0.24) !important;
+
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.56),
+    0 18px 48px rgba(83, 55, 24, 0.14) !important;
+}
+
+/* Home control */
+[data-theme="classic"] .mt-journey-planner .mt-iphone-journey-home {
+  background: rgba(247, 232, 207, 0.90) !important;
+  border-color: rgba(112, 73, 26, 0.28) !important;
+  color: #08282D !important;
+}
+
+[data-theme="classic"] .mt-journey-planner .mt-iphone-journey-home:hover {
+  background: #D9AD53 !important;
+  color: #08282D !important;
+}
+
+/* Non-photographic information cards */
+[data-theme="classic"] .mt-journey-planner article {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(249, 237, 216, 0.92),
+      rgba(233, 211, 176, 0.88)
+    ) !important;
+
+  border-color: rgba(126, 83, 31, 0.25) !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.72),
+    0 16px 42px rgba(78, 51, 22, 0.12) !important;
+
+  color: #08282D !important;
+}
+
+/* Summary / guidance panels */
+[data-theme="classic"] .mt-journey-planner aside:not([aria-label="Journey progress"]) {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(249, 237, 216, 0.92),
+      rgba(235, 216, 185, 0.90)
+    ) !important;
+
+  border-color: rgba(126, 83, 31, 0.25) !important;
+  color: #08282D !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.72),
+    0 18px 48px rgba(77, 51, 22, 0.12) !important;
+}
+
+/* Inputs / textareas / selects */
+[data-theme="classic"] .mt-journey-planner input,
+[data-theme="classic"] .mt-journey-planner textarea,
+[data-theme="classic"] .mt-journey-planner select {
+  background: rgba(250, 239, 219, 0.90) !important;
+  border-color: rgba(115, 75, 27, 0.30) !important;
+  color: #08282D !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.72),
+    0 8px 20px rgba(72, 47, 20, 0.06) !important;
+}
+
+[data-theme="classic"] .mt-journey-planner input::placeholder,
+[data-theme="classic"] .mt-journey-planner textarea::placeholder {
+  color: rgba(8, 40, 45, 0.46) !important;
+}
+
+/* White typography inside the parchment UI becomes ink */
+[data-theme="classic"] .mt-journey-planner article .text-white,
+[data-theme="classic"] .mt-journey-planner aside:not([aria-label="Journey progress"]) .text-white,
+[data-theme="classic"] .mt-journey-planner article [class*="text-white/"],
+[data-theme="classic"] .mt-journey-planner aside:not([aria-label="Journey progress"]) [class*="text-white/"] {
+  color: #17383C !important;
+}
+
+/* Selected controls retain the premium gold language */
+[data-theme="classic"] .mt-journey-planner button[aria-pressed="true"] {
+  border-color: #C89436 !important;
+}
+
+/* ==========================================================================
+   CLASSIC — LINK / ACTIVE STATE SYSTEM
+   Dark ink typography with warm gold interaction states.
+   ========================================================================== */
+
+/* Standard editorial links become ink only on known light surfaces. */
+[data-theme="classic"] :where(
+  .mt-premium-nav,
+  .mt-scene03-copy,
+  .mt-story-destination-copy,
+  .mt-ourstory-philosophy,
+  .mt-ourstory-people
+) a:not(.btn-gold):not(.mt-gold-sheen) {
+  color: #08282D;
+}
+
+/* Light-surface hover/focus stays ink. */
+[data-theme="classic"] :where(
+  .mt-premium-nav,
+  .mt-scene03-copy,
+  .mt-story-destination-copy,
+  .mt-ourstory-philosophy,
+  .mt-ourstory-people
+) a:not(.btn-gold):not(.mt-gold-sheen):is(:hover, :focus-visible) {
+  color: #08282D !important;
+}
+
+/* Premium navigation links */
+[data-theme="classic"] .mt-premium-nav a:not([href="/plan"]) {
+  color: #08282D !important;
+}
+
+[data-theme="classic"] .mt-premium-nav a:not([href="/plan"]):hover,
+[data-theme="classic"] .mt-premium-nav a:not([href="/plan"]):focus-visible,
+[data-theme="classic"] .mt-premium-nav a[aria-current="page"]:not([href="/plan"]) {
+  color: #08282D !important;
+  background: rgba(214, 170, 78, 0.18) !important;
+}
+
+/* Gold highlight instead of white flash */
+[data-theme="classic"] [aria-current="page"]:not(.btn-gold):not(.mt-gold-sheen),
+[data-theme="classic"] [aria-selected="true"]:not(.btn-gold):not(.mt-gold-sheen) {
+  background-color: rgba(214, 170, 78, 0.18);
+}
+
+/* ==========================================================================
+   PLAN YOUR JOURNEY — CLASSIC LEGIBILITY CLEANUP
+   Final pass for parchment UI typography.
+   Photographic destination/experience card copy remains untouched.
+   ========================================================================== */
+
+/* Journey progress rail */
+[data-theme="classic"] .mt-journey-planner aside[aria-label="Journey progress"] {
+  color: #08282D;
+}
+
+[data-theme="classic"] .mt-journey-planner aside[aria-label="Journey progress"] [class*="text-white/"] {
+  color: rgba(8, 40, 45, 0.58) !important;
+}
+
+/* Active progress remains premium gold but readable */
+[data-theme="classic"] .mt-journey-planner aside[aria-label="Journey progress"] .text-\[\#F5D77A\] {
+  color: #9A681F !important;
+  text-shadow: none !important;
+}
+
+/* Bottom navigation */
+[data-theme="classic"] .mt-journey-planner nav[aria-label="Journey progress"] {
+  color: #08282D !important;
+}
+
+[data-theme="classic"] .mt-journey-planner nav[aria-label="Journey progress"] [class*="text-white/"] {
+  color: rgba(8, 40, 45, 0.58) !important;
+}
+
+[data-theme="classic"] .mt-journey-planner nav[aria-label="Journey progress"] button:hover {
+  color: #08282D !important;
+}
+
+/* Traveller cards */
+[data-theme="classic"] .mt-journey-planner article h2,
+[data-theme="classic"] .mt-journey-planner article p,
+[data-theme="classic"] .mt-journey-planner article span[class*="text-white"] {
+  color: #17383C !important;
+}
+
+/* Strong numeric values */
+[data-theme="classic"] .mt-journey-planner article .font-serif.text-5xl {
+  color: #08282D !important;
+}
+
+/* Brief / contact / dream-journey informational panels */
+[data-theme="classic"] .mt-journey-planner aside:not([aria-label="Journey progress"]) p,
+[data-theme="classic"] .mt-journey-planner aside:not([aria-label="Journey progress"]) h2,
+[data-theme="classic"] .mt-journey-planner aside:not([aria-label="Journey progress"]) span {
+  color: #17383C;
+}
+
+/* Tiny metadata keeps its gold accent over the journey films. */
+[data-theme="classic"] .mt-journey-planner .mt-eyebrow,
+[data-theme="classic"] .mt-journey-planner .mt-ui {
+  color: #D4AF37 !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="classic"] .mt-journey-planner .mt-eyebrow {
+  font-size: max(11px, 0.72rem) !important;
+}
+
+[data-theme="classic"] .mt-journey-planner .mt-ui {
+  font-size: max(10px, 0.66rem);
+}
+
+/* Preserve titles/copy sitting directly over photographic selection cards */
+[data-theme="classic"] .mt-journey-planner button[aria-pressed] span.absolute[class*="bottom-"] {
+  color: #FFFDF7 !important;
+}
+
+/* Selected photographic cards retain gold selection language */
+[data-theme="classic"] .mt-journey-planner button[aria-pressed="true"] {
+  border-color: #C89436 !important;
+}
+
+/* Disabled primary CTA must still be visible on parchment */
+[data-theme="classic"] .mt-journey-planner nav .justify-self-end:disabled {
+  background: rgba(8, 40, 45, 0.08) !important;
+  border-color: rgba(8, 40, 45, 0.12) !important;
+  color: rgba(8, 40, 45, 0.34) !important;
+}
+
+/* ==========================================================================
+   CLASSIC — SEMANTIC SURFACE CONTRAST
+   Colour follows the local surface; Signature remains untouched.
+   ========================================================================== */
+
+/* Services: parchment controls and isolated dark-glass descriptions. */
+[data-theme="classic"] .mt-services-pill {
+  color: #D4AF37 !important;
+  border-color: rgba(212, 175, 55, 0.45) !important;
+  background: #111719 !important;
+}
+
+[data-theme="classic"] .mt-services-pill:hover,
+[data-theme="classic"] .mt-services-pill[aria-expanded="true"] {
+  color: #07171A !important;
+  border-color: #D4AF37 !important;
+  background: #D4AF37 !important;
+}
+
+[data-theme="classic"] .mt-services-pill svg {
+  color: currentColor !important;
+}
+
+[data-theme="classic"] .mt-services-tooltip,
+[data-theme="classic"] .mt-services-tooltip .mt-body-copy {
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+/* Homepage destination photography. */
+[data-theme="classic"] .mt-story-destination-card .mt-display {
+  color: #FFFDF7 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="classic"] .mt-story-destination-card .mt-body-copy {
+  color: #F2E7CC !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+}
+
+/* Destination rail and destination experience photography. */
+[data-theme="classic"] .mt-destination-rail-card .mt-display,
+[data-theme="classic"] .mt-destination-experience-card h3 {
+  color: #FFFDF7 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="classic"] .mt-destination-experience-card :where(
+  [class*="text-white"],
+  [class*="text-[#FAFAF9]"]
+) {
+  color: rgba(255, 255, 255, 0.86) !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="classic"] .mt-destination-experience-card [class*="text-[#d6b06e]"] {
+  display: inline-block;
+  min-width: 0;
+  color: #DDB55D !important;
+  background: rgba(3, 18, 22, 0.50);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 999px;
+  padding: 0.14rem 0.4rem;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="classic"] .mt-destination-rail-card h3 {
+  color: #FFFDF7 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="classic"] .mt-destination-rail-card div > span:nth-child(2) {
+  color: #F2E7CC !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+}
+
+/* Main dossier image stays crisp; its local information glass remains intact. */
+[data-theme="classic"] .mt-destination-dossier-image {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+[data-theme="classic"] .mt-destination-dossier-media > .absolute.inset-0 {
+  opacity: 0 !important;
+}
+
+[data-theme="classic"] .mt-destination-dossier-sheen {
+  display: none;
+}
+
+[data-theme="classic"] .mt-destination-panel-media img {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Parchment destination copy uses ink, including small metadata. */
+[data-theme="classic"] :where(
+  .mt-destination-discover,
+  .mt-destination-experiences,
+  .mt-destination-panel
+) [class*="text-[#D6B06E]"],
+[data-theme="classic"] :where(
+  .mt-destination-discover,
+  .mt-destination-experiences,
+  .mt-destination-panel
+) [class*="text-[#d6b06e]"],
+[data-theme="classic"] .mt-destination-panel [class*="text-[#D4AF37]"] {
+  color: #08282D !important;
+  font-size: max(10px, 0.625rem);
+  font-weight: 650;
+}
+
+/* Dark dossier glass restores its deliberate media accents and light copy. */
+[data-theme="classic"] .mt-destination-dossier-media [class*="text-[#D6B06E]"] {
+  color: #DDB55D !important;
+}
+
+[data-theme="classic"] .mt-destination-dossier-media [class*="text-white"] {
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+/* Did You Know is a light editorial surface in Classic. */
+[data-theme="classic"] .mt-did-you-know {
+  border-color: rgba(8, 40, 45, 0.16) !important;
+}
+
+[data-theme="classic"] .mt-did-you-know > div:first-child > p,
+[data-theme="classic"] .mt-did-you-know h4,
+[data-theme="classic"] .mt-did-you-know button:last-child {
+  color: #08282D !important;
+}
+
+[data-theme="classic"] .mt-did-you-know > div:first-child > span {
+  background: rgba(8, 40, 45, 0.16) !important;
+}
+
+[data-theme="classic"] .mt-did-you-know h4 + p {
+  color: rgba(8, 40, 45, 0.76) !important;
+}
+
+[data-theme="classic"] .mt-did-you-know button[aria-label^="Show fact"] {
+  background: rgba(8, 40, 45, 0.24) !important;
+}
+
+[data-theme="classic"] .mt-did-you-know button[aria-current="true"] {
+  background: #9A681F !important;
+}
+
+[data-theme="classic"] .mt-did-you-know button:last-child:hover {
+  color: #08282D !important;
+  background: rgba(212, 175, 55, 0.16);
+}
+
+
+
+/* ==========================================================================
+   CLASSIC HEADER — FINAL GEOMETRY / CTA LOCK
+   Signature owns geometry. Classic changes surface only.
+   ========================================================================== */
+
+[data-theme="classic"] .mt-premium-nav .mt-nav-plan-cta {
+  background:
+    linear-gradient(
+      135deg,
+      #E0C56D 0%,
+      #D4AF37 52%,
+      #B9892E 100%
+    ) !important;
+
+  color: #08282D !important;
+  border-color: rgba(126, 83, 31, 0.48) !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 214, 0.58),
+    0 8px 24px rgba(105, 72, 26, 0.18) !important;
+}
+
+[data-theme="classic"] .mt-premium-nav .mt-nav-plan-cta:hover {
+  background:
+    linear-gradient(
+      135deg,
+      #E8CF7B 0%,
+      #DDB84C 52%,
+      #C99A3B 100%
+    ) !important;
+
+  color: #08282D !important;
+}
+
+/* ==========================================================================
+   CLASSIC HOMEPAGE — SERVICE STRIP TRANSITION
+   Keep the strip in the same position, but shorten the parchment handoff so
+   more of the hero/video remains visible. Signature remains untouched.
+   ========================================================================== */
+
+[data-theme="classic"] .mt-scroll-services > div.pointer-events-none.absolute.inset-x-0.-top-16 {
+  top: -1.5rem !important;
+  height: 2.5rem !important;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(243, 227, 200, 0.18) 52%,
+      var(--mt-canvas) 100%
+    ) !important;
+}
+
+[data-theme="classic"] .mt-scroll-services > div.pointer-events-none.absolute.inset-x-0.bottom-0 {
+  height: 2rem !important;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(243, 227, 200, 0.12) 55%,
+      var(--mt-canvas) 100%
+    ) !important;
+}
+
+
+/* MADRASTRAILS — HOMEPAGE FLOATING NAVIGATION */
+.mt-premium-nav.mt-home-nav,
+.mt-premium-nav.mt-home-nav.mt-nav-scrolled,
+[data-theme="classic"] .mt-premium-nav.mt-home-nav,
+[data-theme="classic"] .mt-premium-nav.mt-home-nav.mt-nav-scrolled {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.mt-home-nav::before,
+.mt-home-nav::after,
+.mt-home-nav > .pointer-events-none.absolute {
+  display: none !important;
+}
+
+.mt-home-nav .mt-nav-link {
+  font-size: 12px !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #fffaf0 !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.65);
+  background: transparent !important;
+}
+
+.mt-home-nav .mt-nav-link:hover {
+  color: #f0d397 !important;
+}
+
+.mt-home-nav a[aria-label="MadrasTrails homepage"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mt-home-nav .mt-logo-receipt::before {
+  display: none !important;
+}
+
+.mt-home-nav > div.relative.z-10 .mt-nav-plan-cta,
+[data-theme="classic"] .mt-home-nav > div.relative.z-10 .mt-nav-plan-cta {
+  background: rgba(22, 35, 39, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 9999px !important;
+  gap: 8px !important;
+  color: #fffaf2 !important;
+  padding: 7px 13px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+.mt-home-nav > div.relative.z-10 .mt-nav-plan-cta > span:first-child {
+  display: none !important;
+}
+
+.mt-home-nav > div.relative.z-10 .mt-nav-plan-cta:hover {
+  background: rgba(22, 35, 39, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.14) !important;
+}
+
+
+/* HOMEPAGE NAVIGATION VERTICAL POSITION */
+.mt-home-nav > div.relative.z-10 {
+  padding-top: 22px !important;
+}
+
+@media (min-width: 768px) {
+  .mt-home-nav > div.relative.z-10 {
+    padding-top: 23px !important;
+  }
+}
+
+
+/* HOMEPAGE HERO — CLEAR LOGO AREA */
+@media (min-width: 768px) {
+  .mt-scroll-hero .mt-hero-left-vignette {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0px, transparent 110px, rgba(0,0,0,0.22) 220px, black 360px);
+    mask-image: linear-gradient(to bottom, transparent 0px, transparent 110px, rgba(0,0,0,0.22) 220px, black 360px);
+  }
+}
+
+.mt-scroll-hero .mt-hero-top-vignette {
+  opacity: 0 !important;
+}
+
+/* HOMEPAGE BLACK NAV SEPARATORS */
+.mt-home-nav .mt-nav-link + span {
+  background-color: rgba(90, 99, 100, 0.25) !important;
+  height: 12px !important;
+}
+/* HOMEPAGE JOURNEY BUTTON — OPTICAL CENTERING */
+.mt-home-nav .mt-nav-plan-cta > span:not(:first-child) {
+  top: 1px;
+}
+
+
+/* HOMEPAGE GLASS V3 — REFINED MINIMAL TREATMENT */
+
+/* Homepage navigation scrolls away */
+.mt-home-nav {
+  position: absolute !important;
+}
+
+/* Logo: no glass container */
+.mt-home-nav a[aria-label="MadrasTrails homepage"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Service pills: restrained dark frosting, like the description cards */
+.mt-scroll-services .mt-home-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 29, 33, 0.88),
+    rgba(5, 17, 21, 0.84)
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #f5f3ed !important;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+}
+
+/* Remove icons and artificial glass reflections */
+.mt-scroll-services .mt-home-glass-pill > svg,
+.mt-scroll-services .mt-home-glass-pill::before,
+.mt-scroll-services .mt-home-glass-pill::after {
+  display: none !important;
+}
+
+/* Keep labels clean and readable */
+.mt-scroll-services .mt-home-glass-pill > span {
+  color: #f5f3ed !important;
+}
+
+/* Gentle interaction, matching the existing tooltip aesthetic */
+.mt-scroll-services .mt-home-glass-pill:hover,
+.mt-scroll-services .mt-home-glass-pill[aria-expanded="true"] {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 49, 54, 0.94),
+    rgba(9, 27, 31, 0.92)
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Discover Journeys: Plan Your Journey aesthetic */
+.mt-home-discover-glass.mt-nav-plan-cta {
+  background: rgba(22, 35, 39, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 9999px !important;
+  color: #fffaf2 !important;
+  padding: 10px 20px !important;
+  gap: 10px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+/* Remove the old gold shine */
+.mt-home-discover-glass.mt-nav-plan-cta > span:first-child {
+  display: none !important;
+}
+
+.mt-home-discover-glass.mt-nav-plan-cta:hover {
+  background: rgba(22, 35, 39, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.14) !important;
+}
+
+
+/* HOMEPAGE SERVICES — BALANCED PROPORTIONS */
+
+.mt-scroll-services {
+  --mt-service-pill-width: clamp(154px, 13.1vw, 176px);
+  --mt-service-pill-gap: 12px;
+}
+
+/* Uniform pill dimensions; existing frosted styling remains */
+.mt-scroll-services .mt-services-equal-row > div {
+  min-width: 0;
+  width: 100%;
+}
+
+.mt-scroll-services .mt-services-equal-row .mt-home-glass-pill {
+  width: 100% !important;
+  min-height: 46px !important;
+  border-radius: 9999px !important;
+}
+
+/* Tablet: three equal columns */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .mt-scroll-services .mt-services-equal-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    max-width: 900px;
+    margin-inline: auto;
+    gap: 12px;
+  }
+}
+
+/* Desktop: six identical pills */
+@media (min-width: 1280px) {
+  .mt-scroll-services .mt-services-equal-row {
+    display: grid !important;
+    grid-template-columns: repeat(6, var(--mt-service-pill-width));
+    gap: var(--mt-service-pill-gap);
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  /*
+   * Service row = 6 pill widths + 5 gaps.
+   * LED board   = 7 pill widths + 5 gaps.
+   * Difference  = exactly 1 pill width,
+   * centered = half a pill extra on each side.
+   */
+  .mt-scroll-services #mt-services-led-slot {
+    width: calc(
+      7 * var(--mt-service-pill-width)
+      + 5 * var(--mt-service-pill-gap)
+    ) !important;
+    max-width: none !important;
+  }
+}
+
+/* Comfortable LED width on smaller screens */
+.mt-scroll-services #mt-services-led-slot {
+  width: calc(100% - 48px) !important;
+  max-width: 920px !important;
+}
+
+@media (min-width: 1280px) {
+  .mt-scroll-services #mt-services-led-slot {
+    width: calc(
+      7 * var(--mt-service-pill-width)
+      + 5 * var(--mt-service-pill-gap)
+    ) !important;
+    max-width: none !important;
+  }
+}
+
+/* Vintage LED display, refined to complement the hero */
+.mt-scroll-services #mt-services-led-slot > div {
+  border: 1px solid rgba(170, 192, 188, 0.23) !important;
+  border-radius: 8px !important;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 41, 44, 0.96),
+    rgba(5, 15, 18, 0.98)
+  ) !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  overflow: hidden;
+}
+
+/* Homepage phone layout. Keep the established desktop composition above this range. */
+@media (max-width: 520px) {
+  .mt-homepage {
+    --mt-home-mobile-gutter: clamp(16px, 4.8vw, 24px);
+  }
+
+  .mt-homepage .mt-scroll-hero {
+    --mt-home-hero-height: clamp(30rem, 88svh, 47rem);
+    align-items: end;
+    padding-bottom: clamp(44px, 9svh, 76px);
+  }
+
+  .mt-homepage .mt-hero-content { padding-inline: var(--mt-home-mobile-gutter); }
+
+  .mt-homepage .mt-scroll-services {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+    padding-block: 10px 20px;
+    background-color: var(--mt-canvas);
+  }
+
+  .mt-homepage .mt-services-scene,
+  .mt-homepage .mt-service-layout { display: contents; }
+
+  .mt-homepage .mt-services-equal-row {
+    position: relative;
+    z-index: 10;
+    order: 1;
+    margin-inline: var(--mt-home-mobile-gutter);
+    gap: 9px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 48px;
+  }
+
+  .mt-homepage .mt-services-equal-row .mt-home-glass-pill {
+    height: 100%;
+    padding-inline: 8px;
+    background: linear-gradient(180deg, rgba(24, 43, 47, .74), rgba(7, 20, 24, .83)) !important;
+    border-color: rgba(217, 231, 226, .21) !important;
+    box-shadow: inset 0 1px 0 rgba(240, 248, 244, .11),
+      0 3px 10px rgba(0, 0, 0, .13) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+
+  .mt-homepage .mt-services-equal-row .mt-home-glass-pill:is(:hover, [aria-expanded="true"]) {
+    background: linear-gradient(180deg, rgba(30, 51, 55, .85), rgba(10, 26, 30, .88)) !important;
+    border-color: rgba(217, 231, 226, .28) !important;
+  }
+
+  .mt-homepage .mt-home-glass-pill > span:not([aria-hidden]) {
+    font-size: clamp(11px, 2.85vw, 13px);
+    line-height: 1.18;
+    letter-spacing: .045em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .mt-homepage .mt-scroll-services #mt-services-led-slot {
+    order: 2;
+    margin-top: 12px;
+    width: calc(100% - 2 * var(--mt-home-mobile-gutter)) !important;
+  }
+
+  .mt-homepage .mt-service-mobile-details {
+    z-index: 10;
+    order: 3;
+    min-height: 0;
+    margin: 0 var(--mt-home-mobile-gutter);
+  }
+
+  .mt-homepage .mt-service-mobile-details > div {
+    position: relative;
+    inset: auto;
+    margin-top: 10px;
+  }
+
+  .mt-homepage .mt-service-mobile-details [data-service-explore] { min-height: 44px; }
+
+  .mt-homepage .mt-scroll-experiences {
+    width: calc(100% - 2 * var(--mt-home-mobile-gutter));
+    height: max(33rem, calc(100svh - 112px));
+    margin-block: 14px 16px;
+  }
+}
+
+/* Mobile-only homepage refinements */
+@media (max-width: 520px) {
+  .mt-homepage .mt-services-equal-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 44px;
+    gap: 7px;
+  }
+
+  .mt-homepage .mt-services-equal-row .mt-home-glass-pill {
+    padding-inline: 5px;
+  }
+
+  .mt-homepage .mt-home-glass-pill > span:not([aria-hidden]) {
+    font-size: clamp(10px, 2.65vw, 12px);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .mt-homepage .mt-scroll-services {
+    border-bottom: 0;
+  }
+
+  .mt-homepage section[aria-labelledby="home-interlude-heading"] {
+    margin-top: -4px;
+    border-top: 0;
+  }
+
+  .mt-homepage section[aria-labelledby="home-interlude-heading"] img {
+    transform: scale(1.025);
+  }
+}
+
+/* Mobile hero and service overlay */
+@media (max-width: 520px) {
+  .mt-homepage .mt-scroll-hero {
+    padding-bottom: calc(
+      clamp(44px, 9svh, 76px) +
+      clamp(76px, 21svh, 160px)
+    );
+  }
+
+  .mt-homepage .mt-scroll-services {
+    overflow: visible;
+  }
+
+  .mt-homepage .mt-services-equal-row {
+    grid-auto-rows: 34px;
+    gap: 7px;
+    margin-top: -97px;
+    z-index: 20;
+  }
+
+  .mt-homepage .mt-services-equal-row .mt-home-glass-pill {
+    min-height: 34px !important;
+    height: 34px !important;
+    padding-block: 0 !important;
+  }
+}
+
+/* Mobile hero final alignment */
+@media (max-width: 520px) {
+  .mt-homepage .mt-scroll-hero {
+    padding-bottom: calc(
+      clamp(44px, 9svh, 76px) +
+      clamp(76px, 21svh, 160px) - 52px
+    );
+  }
+
+  .mt-homepage .mt-hero-camera-copy p {
+    padding-top: 68px;
+  }
+
+  .mt-homepage .mt-services-equal-row .mt-home-glass-pill {
+    background: rgba(22,35,39,.18) !important;
+    border: 1px solid rgba(255,255,255,.24) !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(4px) !important;
+  }
+
+  .mt-homepage .mt-services-equal-row .mt-home-glass-pill:is(:hover, [aria-expanded="true"]) {
+    background: rgba(22,35,39,.28) !important;
+  }
+
+  .mt-homepage .mt-home-glass-pill > span:not([aria-hidden]) {
+    font-size: clamp(10px, 2.45vw, 11px);
+    letter-spacing: .025em;
+  }
+
+  .mt-homepage .mt-scroll-services #mt-services-led-slot {
+    margin-top: 24px;
+  }
+
+  .mt-homepage .mt-scroll-services {
+    padding-bottom: 16px;
+  }
+}
+
+
+/* Mobile synchronized hero separator */
+@media (max-width: 520px) {
+  .mt-homepage [data-hero-reveal="divider"] {
+    opacity: var(--mt-mobile-divider-opacity, 0) !important;
+  }
+
+  .mt-homepage [data-hero-reveal="description"],
+  .mt-homepage [data-hero-reveal="ctas"] {
+    position: relative;
+    top: 20px;
+  }
+}
+
+@media (max-width: 520px) and (prefers-reduced-motion: reduce) {
+  .mt-homepage [data-hero-reveal="divider"] {
+    opacity: 1 !important;
+  }
+}
+
+/* Final mobile homepage polish */
+@media (max-width: 520px) {
+
+  /* Minimal golden separator */
+  .mt-homepage [data-hero-reveal="divider"] {
+    position: relative;
+    top: -14px;
+    width: clamp(10.6rem, 53.5vw, 12.75rem);
+    align-self: flex-start;
+    margin-left: 0;
+  }
+
+  .mt-homepage [data-hero-reveal="divider"] > div {
+    visibility: hidden;
+  }
+
+  .mt-homepage [data-hero-reveal="divider"]::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(212, 189, 148, .75);
+  }
+
+  /* Match Discover Journeys */
+  .mt-home-nav .mt-nav-plan-cta.w-full {
+    background: rgba(22, 35, 39, .42) !important;
+    border: 1px solid rgba(255, 255, 255, .24) !important;
+    border-radius: 9999px !important;
+    color: #fffaf2 !important;
+    width: fit-content !important;
+    justify-content: center !important;
+    padding: 10px 20px !important;
+    gap: 10px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: .12em !important;
+    text-transform: uppercase !important;
+    text-shadow: none !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,.10) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+
+  .mt-home-nav .mt-nav-plan-cta.w-full:hover {
+    background: rgba(22,35,39,.55) !important;
+    border-color: rgba(255,255,255,.38) !important;
+    color: #ffffff !important;
+  }
+}
+
+/* Compact right-aligned mobile navigation */
+@media (max-width: 520px) {
+  .mt-home-nav > div:has(> div > .mt-nav-link) {
+    width: min(100%, max(50%, 210px));
+    margin-left: auto;
+    margin-right: 0;
+    border-radius: 0 0 0 16px;
+  }
+
+  .mt-home-nav > div:has(> div > .mt-nav-link) > div {
+    padding: 12px;
+    gap: 3px;
+  }
+
+  .mt-home-nav .mt-nav-link {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: .08em !important;
+    padding-inline: 10px;
+    min-height: 44px;
+  }
+
+  .mt-home-nav .mt-nav-plan-cta.w-full {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: .08em !important;
+    padding: 10px !important;
+    gap: 8px !important;
+    max-width: 100%;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+}
+
+
+/* Classic mobile navigation */
+@media (max-width: 520px) {
+  .mt-home-nav [data-mt-mobile-menu] {
+    background: rgba(7,22,25,.51) !important;
+    backdrop-filter: blur(3px) !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+  }
+
+  .mt-home-nav .mt-nav-plan-cta.w-full {
+    min-height: 36px !important;
+    padding-block: 6px !important;
+    line-height: 1.2 !important;
+  }
+
+  .mt-homepage [data-hero-reveal="divider"] {
+    visibility: hidden !important;
+  }
+
+  .mt-homepage [data-hero-reveal="divider"]::after {
+    content: none !important;
+  }
+}
+
+/* Floating glass mobile navigation */
+@media (max-width: 520px) {
+  .mt-home-nav [data-mt-mobile-menu] {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .mt-home-nav [data-mt-mobile-menu] > div {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .mt-home-nav [data-mt-mobile-menu] .mt-nav-link,
+  .mt-home-nav [data-mt-mobile-menu] .mt-nav-plan-cta.w-full {
+    width: 100% !important;
+    min-height: 36px !important;
+    padding: 8px 12px !important;
+    margin: 0 !important;
+    border: 1px solid rgba(255,255,255,.24) !important;
+    border-radius: 9999px !important;
+    background: rgba(22,35,39,.42) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fffaf2 !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: .08em !important;
+    justify-content: space-between !important;
+    text-transform: uppercase;
+  }
+}

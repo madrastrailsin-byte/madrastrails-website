@@ -1,0 +1,20 @@
+# The Living Postcard
+Unsplash photography, downloaded 15 December 2026 under the [Unsplash License](https://unsplash.com/license). Original files displayed with CSS cropping and masking. The destination stamps refer to the guide collection, not necessarily the location of the photographs.
+
+- [4.jpg](https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=1650&q=87&fit=max)
+- [3.jpg](https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1650&q=87&fit=max)
+- [1.jpg](https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1650&q=87&fit=max)
+- [9.jpg](https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1650&q=87&fit=max)
+- [7.jpg](https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1650&q=87&fit=max)
+- [12.jpg](https://images.unsplash.com/photo-1551632811-561732d1e306?w=1650&q=87&fit=max)
+- [10.jpg](https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1650&q=87&fit=max)
+- [15.jpg](https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?w=1650&q=87&fit=max)
+- [14.jpg](https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1650&q=87&fit=max)
+- [17.jpg](https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1650&q=87&fit=max)
+- [19.jpg](https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1650&q=87&fit=max)
+- [21.jpg](https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1650&q=87&fit=max)
+- [22.jpg](https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=1650&q=87&fit=max)
+- [25.jpg](https://images.unsplash.com/photo-1510312305653-8ed496efae75?w=1650&q=87&fit=max)
+- [23.jpg](https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=1650&q=87&fit=max)
+- [30.jpg](https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=1650&q=87&fit=max)
+- [27.jpg](https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1650&q=87&fit=max)

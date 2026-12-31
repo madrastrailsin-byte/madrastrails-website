@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+<defs>
+<path id="bubble" d="M65 18 H174
+C225 18 234 67 207 87
+C221 97 225 116 218 128
+H270
+C324 128 324 202 270 202
+H104
+C68 202 57 180 66 158
+C4 171 0 91 48 88
+C22 65 31 18 65 18Z"/>
+</defs>
+<use href="#bubble" fill="#23365D" transform="translate(2 7)" stroke="#23365D" stroke-width="5"/>
+<use href="#bubble" fill="#EED6AD" stroke="#23365D" stroke-width="3"/>
+<g fill="#EED6AD" stroke="#23365D" stroke-width="3" stroke-linejoin="round">
+<path d="M25 111 L57 128 L22 121Z"/>
+<path d="M22 132 L55 135 L24 142Z"/>
+<path d="M34 153 L57 142 L43 158Z"/>
+<path d="M239 67 L222 94 L252 77Z"/>
+<path d="M260 88 L231 103 L269 99Z"/>
+<path d="M274 111 L234 114 L274 120Z"/>
+</g>
+<g fill="none" stroke="#E8BB55" stroke-linecap="round">
+<path d="M19 48 Q26 15 65 8" stroke-width="5"/>
+<path d="M16 27 Q31 8 47 5" stroke-width="3"/>
+<path d="M269 216 Q299 214 311 194" stroke-width="4"/>
+</g>
+</svg>

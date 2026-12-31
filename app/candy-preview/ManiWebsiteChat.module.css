@@ -1,0 +1,42 @@
+/* CANDY MANI WEBSITE ASSISTANT V1 */
+/* CANDY MANI SINGLE CLICK CHAT V2 */
+/* CANDY MANI SPEECH BUBBLE V4 */
+.bubble{position:fixed;z-index:100;left:12px;top:12px;width:min(320px,calc(100vw - 24px));box-sizing:border-box;background:#fff3d9;color:#173e42;border:2px solid #173e42;border-radius:16px;padding:7px;box-shadow:3px 4px 0 #edb42c,0 5px 16px #173e4226;font:600 13px/1.45 system-ui,sans-serif;pointer-events:auto!important;visibility:visible!important;isolation:isolate}
+.bubble::after{content:'';position:absolute;width:10px;height:10px;background:#fff3d9;border:2px solid #173e42;transform:rotate(45deg);z-index:-1;pointer-events:none}
+.bubble[data-side=left]::after{right:-7px;top:calc(var(--mani-tail-y,24px) - 5px);border-left:0;border-bottom:0}
+.bubble[data-side=right]::after{left:-7px;top:calc(var(--mani-tail-y,24px) - 5px);border-right:0;border-top:0}
+.bubble[data-side=above]::after{bottom:-7px;left:50%;border-left:0;border-top:0}
+.composer{display:flex;align-items:center;gap:5px;margin:0}
+.composer input{flex:1;min-width:0;height:34px;box-sizing:border-box;padding:5px 8px;background:#fffaf0;color:#173e42;font:600 13px/1.2 system-ui,sans-serif;border:1px solid #d2c09b;border-radius:9px;outline:none}
+.composer input:focus-visible{outline:2px solid #087a73;outline-offset:1px}
+.composer button{display:grid;place-items:center;width:32px;height:34px;flex:none;border:1.5px solid #173e42;border-radius:9px;font:800 17px/1 system-ui,sans-serif;cursor:pointer}
+.send{background:#087a73;color:#fffaf0;box-shadow:1px 2px 0 #173e42}.send:disabled{opacity:.45;cursor:default}.close{background:#fffaf0;color:#173e42}
+.bubble button:focus-visible,.bubble a:focus-visible{outline:2px solid #087a73;outline-offset:2px}
+.answer{border-top:1px dashed #c7a46b;margin-top:8px;padding:7px 4px 3px;max-height:min(130px,25vh);overflow:auto;overscroll-behavior:contain}
+.answer p{margin:0 0 7px;color:#173e42;font:600 13px/1.45 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer a{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1.5px solid #173e42;border-radius:8px;background:#087a73;color:#fffaf0;box-shadow:1px 2px 0 #173e42;font:800 12px/1.3 system-ui,sans-serif;text-decoration:none;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.answer a:hover{background:#096760}.status,.error{margin:6px 4px 2px;font-size:12px}.error{color:#a72c33}.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.bubble input,.bubble button,.bubble a{pointer-events:auto!important;touch-action:manipulation}.bubble input{cursor:text}.answer a{cursor:pointer}.bubble[data-side=above]::after{bottom:-7px;left:calc(50% - 5px)}
+
+/* CANDY MANI COMPACT BUBBLE V4.2 */
+.bubble{width:min(238px,calc(100vw - 18px));padding:4px;border-radius:12px;box-shadow:2px 3px 0 #edb42c,0 3px 9px #173e4220;font-size:12px;line-height:1.35}
+.bubble::after{width:8px;height:8px}
+.bubble[data-side=left]::after{right:-6px;top:calc(var(--mani-tail-y,15px) - 4px)}
+.bubble[data-side=right]::after{left:-6px;top:calc(var(--mani-tail-y,15px) - 4px)}
+.bubble[data-side=above]::after{bottom:-6px;left:calc(50% - 4px)}
+.composer{gap:3px}
+.composer input{height:27px;padding:3px 6px;border-radius:7px;font-size:12px}
+.composer button{width:26px;height:27px;border-radius:7px;font-size:14px}
+.answer{margin-top:5px;padding:4px 3px 2px;max-height:min(110px,23vh)}
+.answer p{margin:0 0 4px;font-size:12px;line-height:1.35}
+.answer a{padding:4px 7px;border-radius:6px;font-size:11px;line-height:1.3;min-height:24px}
+.status,.error{margin:4px 3px 1px;font-size:11px}
+
+/* CANDY MANI SHOE ALIGNMENT V4.3 */
+.bubble{font-family:CandyControl,var(--font-catamaran,Arial),sans-serif;font-weight:700}
+.bubble .composer input{font:700 13px/1.12 CandyControl,var(--font-catamaran,Arial),sans-serif;letter-spacing:.01em}
+.bubble .composer input::placeholder{font:800 13px/1.12 ArcadeCondensed,CandyControl,var(--font-catamaran,Arial),sans-serif;letter-spacing:.025em;color:#526f69;opacity:1}
+.bubble .answer p{font:700 13px/1.28 CandyControl,var(--font-catamaran,Arial),sans-serif;letter-spacing:.005em}
+.bubble .answer a{font:800 12px/1.2 ArcadeCondensed,CandyControl,var(--font-catamaran,Arial),sans-serif;letter-spacing:.025em}
+.bubble .status,.bubble .error{font-family:CandyControl,var(--font-catamaran,Arial),sans-serif}

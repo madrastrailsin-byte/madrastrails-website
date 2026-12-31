@@ -1,0 +1,1764 @@
+.cast {
+  --cream: #fff3db;
+  --display: 'Madras Edition Anton', Impact, sans-serif;
+  --body: 'Madras Edition Catamaran', Arial, sans-serif;
+  background: #192421;
+  color: var(--cream);
+  padding: clamp(22px, 2.8vw, 42px);
+  font-family: var(--body);
+}
+
+.cast [data-person="gideon"] { --tone: #b99ae4; --ink: #38214f; }
+.cast [data-person="geetha"] { --tone: #ef9177; --ink: #73262a; }
+.cast [data-person="sree"] { --tone: #ffd744; --ink: #60400a; }
+.cast [data-person="subi"] { --tone: #a0d4b1; --ink: #174f3e; }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.kicker {
+  color: #ffd744;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+
+.cast .title {
+  font: 400 clamp(58px, 8vw, 125px)/1.05 var(--display);
+  letter-spacing: -.025em;
+  margin: 8px 0 0;
+}
+
+.header p {
+  color: #ffd744;
+  font-weight: 800;
+}
+
+.lineup {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.character {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--cream);
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--body);
+}
+
+.poster {
+  position: relative;
+  width: 100%;
+  height: clamp(260px, 29vw, 440px);
+  background: var(--tone);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.name {
+  position: absolute;
+  z-index: 3;
+  left: 7%;
+  bottom: 5%;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--ink);
+  font: 400 clamp(38px, 4.8vw, 76px)/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+}
+
+.poster .portrait {
+  object-fit: contain;
+  object-position: right bottom;
+  width: 83% !important;
+  left: auto !important;
+  right: 0;
+  transition: transform .5s cubic-bezier(.16,1,.3,1);
+}
+
+.designation {
+  display: block;
+  color: var(--cream);
+  font-size: clamp(14px, 1.2vw, 19px);
+  font-weight: 800;
+  line-height: 1.3;
+  padding: 13px 8px 7px;
+  min-height: 65px;
+}
+
+.discover {
+  color: var(--tone);
+  padding: 0 8px 8px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .07em;
+  margin-top: auto;
+}
+
+.character:focus-visible {
+  outline: 3px solid #ffd744;
+  outline-offset: 3px;
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .character:hover .portrait {
+    transform: scale(1.06);
+  }
+
+  .character:hover .discover {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .cast[data-entered="true"] .character {
+    animation: castEntrance .7s cubic-bezier(.16,1,.3,1) both;
+  }
+
+  @keyframes castEntrance {
+    from { opacity: .3; clip-path: inset(100% 0 0 0); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
+}
+
+/* Full-screen character introduction */
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(25px, 5vw, 75px);
+  background: #192421;
+  color: var(--cream);
+  border: 0;
+  overflow-y: auto;
+}
+
+.dialog::backdrop {
+  background: #192421;
+}
+
+.close {
+  display: block;
+  margin: 0 0 24px auto;
+  padding: 10px 18px;
+  background: #ffd744;
+  color: #153f3c;
+  border: 0;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.characterStory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1450px;
+  margin: auto;
+  gap: clamp(25px, 4vw, 65px);
+  align-items: center;
+}
+
+.storyArt {
+  min-height: clamp(350px, 65vh, 650px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--tone);
+}
+
+.storyArt > span {
+  display: block;
+  padding: 20px;
+  font: 400 clamp(45px, 7vw, 105px)/1 var(--display);
+  color: var(--ink);
+}
+
+.storyArt img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.cast .storyCopy h2 {
+  color: var(--tone);
+  font: 400 clamp(46px, 6vw, 95px)/1 var(--display);
+  text-transform: uppercase;
+}
+
+.storyCopy > strong {
+  display: block;
+  font-size: 21px;
+  margin-top: 12px;
+}
+
+.cast .storyCopy h3 {
+  font-family: var(--body);
+  font-size: clamp(22px, 2.3vw, 34px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 24px 0 12px;
+  color: var(--tone);
+}
+
+.storyCopy p {
+  margin-bottom: 25px;
+}
+
+.storyCopy ul {
+  padding-left: 20px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.switcher button {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid currentColor;
+  padding: 9px 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.switcher button[aria-pressed="true"] {
+  background: var(--tone);
+  color: var(--ink);
+  border-color: var(--tone);
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .characterStory {
+    animation: storyEntrance .4s ease-out both;
+  }
+
+  @keyframes storyEntrance {
+    from { opacity: .3; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (max-width: 700px) {
+  .cast { padding: 20px 14px; }
+  .header { flex-direction: column; align-items: start; }
+  .lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 6px; }
+  .poster { height: 260px; }
+  .name { font-size: clamp(34px, 9vw, 56px); }
+  .characterStory { grid-template-columns: 1fr; }
+  .storyArt { min-height: 350px; }
+  .dialog { padding: 20px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .cast *, .cast *::before, .cast *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* CREW CAST REFINEMENT 01 START */
+
+.cast {
+    padding: clamp(18px,2vw,30px);
+}
+
+.header {
+    margin-bottom: 16px;
+    align-items: flex-end;
+}
+
+.cast .title {
+    font-size: clamp(48px,5.2vw,82px);
+    line-height: 1;
+    margin-top: 6px;
+}
+
+.header p {
+    font-size: clamp(14px,1.2vw,19px);
+}
+
+.lineup {
+    gap: 6px;
+}
+
+.poster {
+    height: clamp(240px,46svh,390px);
+}
+
+/* Give names a dedicated readable area */
+
+.name {
+    left: 3%;
+    bottom: 5%;
+    font-size: clamp(28px,3.6vw,58px);
+    z-index: 3;
+}
+
+.poster .portrait {
+    width: 80% !important;
+    left: auto !important;
+    right: 0;
+    object-position: right bottom;
+}
+
+.designation {
+    font-size: clamp(14px,1.15vw,18px);
+    min-height: 48px;
+    padding: 10px 5px 5px;
+}
+
+.discover {
+    padding: 5px;
+    font-size: 11px;
+}
+
+@media (min-width:1051px) and (max-height:800px) {
+    .cast {
+        padding: 20px;
+    }
+
+    .cast .title {
+        font-size: clamp(45px,5vw,72px);
+    }
+
+    .poster {
+        height: 43svh;
+    }
+}
+
+@media (max-width:700px) {
+    .cast {
+        padding: 18px 12px;
+    }
+
+    .poster {
+        height: 240px;
+    }
+
+    .name {
+        font-size: clamp(30px,8vw,48px);
+    }
+
+    .designation {
+        min-height: 58px;
+    }
+}
+
+/* CREW CAST REFINEMENT 01 END */
+
+
+/* CREW CINEMATIC MOTION START */
+
+.character[data-person="gideon"] {
+  --scene: url("/images/our-story/editorial/alps.webp");
+}
+.character[data-person="geetha"] {
+  --scene: url("/images/our-story/editorial/kyoto.webp");
+}
+.character[data-person="sree"] {
+  --scene: url("/images/our-story/editorial/rome.webp");
+}
+.character[data-person="subi"] {
+  --scene: url("/images/our-story/editorial/giza.webp");
+}
+
+/* Layered cinematic scenery */
+
+.poster {
+    isolation: isolate;
+    background: linear-gradient(
+        150deg, var(--tone), var(--ink)
+    );
+}
+
+.scene {
+    position: absolute;
+    inset: 0 -12% 0;
+    z-index: 0;
+    background-image: var(--scene);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    opacity: .48;
+    filter: grayscale(.65) contrast(1.1);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+.sceneLight {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        115deg,
+        transparent 32%,
+        #fff3db65 49%,
+        transparent 66%
+    );
+    transform: translateX(-110%);
+    pointer-events: none;
+}
+
+/* Absolutely no portrait movement */
+
+.poster .portrait,
+.character:hover .portrait {
+    z-index: 2;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Strong, readable character typography */
+
+.name {
+    z-index: 3;
+    color: var(--tone);
+    background: var(--ink);
+    padding: 12px 5px;
+    left: 0;
+    bottom: 0;
+    font-size: clamp(31px,3.8vw,62px);
+}
+
+/* Movie subtitle reveal */
+
+.sceneCaption {
+    position: absolute;
+    z-index: 4;
+    top: 12px;
+    right: 12px;
+    left: 24%;
+    padding: 10px 12px;
+    background: #192421ed;
+    color: #fff3db;
+    font-family: var(--body);
+    font-weight: 800;
+    font-size: clamp(13px,1.1vw,18px);
+    line-height: 1.25;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-12px);
+}
+
+.character:hover .sceneCaption,
+.character:focus-visible .sceneCaption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion:no-preference) {
+
+    .scene {
+        transition:
+            transform .85s cubic-bezier(.16,1,.3,1),
+            opacity .6s ease,
+            filter .6s ease;
+    }
+
+    .sceneCaption {
+        transition:
+            opacity .3s ease,
+            transform .4s cubic-bezier(.16,1,.3,1);
+    }
+
+    .character:hover .scene,
+    .character:focus-visible .scene {
+        transform: translateX(-7%);
+        opacity: .85;
+        filter: grayscale(.15) contrast(1.05);
+    }
+
+    .character:nth-child(even):hover .scene,
+    .character:nth-child(even):focus-visible .scene {
+        transform: translateX(7%);
+    }
+
+    .character:hover .sceneLight,
+    .character:focus-visible .sceneLight {
+        animation: castLightSweep .85s ease-out both;
+    }
+
+    @keyframes castLightSweep {
+        from { transform: translateX(-110%); }
+        to { transform: translateX(110%); }
+    }
+
+    .cast[data-entered="true"] .scene {
+        animation: castSceneryIn .9s ease-out both;
+    }
+
+    @keyframes castSceneryIn {
+        from { opacity: .12; }
+        to { opacity: .48; }
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .sceneLight {
+        display: none;
+    }
+
+    .scene,
+    .sceneCaption {
+        transition: none;
+        transform: none;
+    }
+}
+
+@media (max-width:700px) {
+    .name {
+        font-size: clamp(28px,8vw,46px);
+    }
+
+    .sceneCaption {
+        display: none;
+    }
+}
+
+/* CREW CINEMATIC MOTION END */
+
+
+/* CREW CHARACTER PREMIERE START */
+
+.dialog[data-person="gideon"] {
+    --scene: url("/images/our-story/editorial/alps.webp");
+}
+
+.dialog[data-person="geetha"] {
+    --scene: url("/images/our-story/editorial/kyoto.webp");
+}
+
+.dialog[data-person="sree"] {
+    --scene: url("/images/our-story/editorial/rome.webp");
+}
+
+.dialog[data-person="subi"] {
+    --scene: url("/images/our-story/editorial/giza.webp");
+}
+
+.dialog {
+    background:
+        radial-gradient(
+            ellipse at 12% 50%,
+            var(--ink),
+            #192421 70%
+        );
+    padding: clamp(20px,3.5vw,55px);
+}
+
+.characterStory {
+    animation: none !important;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(25px,4vw,65px);
+}
+
+.storyArt {
+    min-height: clamp(330px,68svh,650px);
+    background: var(--tone);
+}
+
+.premiereScenery {
+    position: absolute;
+    inset: 0 -15%;
+    background-image: var(--scene);
+    background-size: cover;
+    background-position: center bottom;
+    mix-blend-mode: multiply;
+    opacity: .65;
+    z-index: 0;
+}
+
+.premiereLight {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 25%,
+        #fff3db88 50%,
+        transparent 75%
+    );
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.storyArt img {
+    z-index: 2;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+.storyArt > span {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    padding: 18px;
+    background: var(--ink);
+    color: var(--tone);
+    font-size: clamp(42px,6vw,95px);
+}
+
+/* Name appears only inside the portrait */
+
+.accessibleName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.storyCopy > strong {
+    font-family: 'Madras Edition Barlow', sans-serif;
+    font-size: clamp(22px,2.2vw,35px);
+    color: var(--tone);
+}
+
+.cast .storyCopy h3 {
+    font-size: clamp(30px,3.2vw,52px);
+    line-height: 1.12;
+    color: #fff3db;
+}
+
+.storyCopy ul {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.storyCopy li {
+    background: #ffffff0d;
+    border-left: 3px solid var(--tone);
+    padding: 9px 12px;
+    font-weight: 700;
+}
+
+.switcher {
+    gap: 5px;
+}
+
+.switcher button {
+    flex: 1 1 auto;
+    font-family: 'Madras Edition Barlow', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+
+    .dialog[open] .premiereScenery {
+        animation: premiereSceneryIn 1.5s
+            cubic-bezier(.16,1,.3,1) both;
+    }
+
+    .dialog[open] .premiereLight {
+        animation: premiereLightPass 1.1s ease-out both;
+    }
+
+    .dialog[open] .storyArt > span {
+        animation: premiereTitleIn .65s
+            cubic-bezier(.16,1,.3,1) both;
+    }
+
+    .dialog[open] .storyCopy > strong,
+    .dialog[open] .storyCopy h3,
+    .dialog[open] .storyCopy p,
+    .dialog[open] .storyCopy li {
+        animation: premiereCopyIn .5s ease-out both;
+    }
+
+    .storyCopy h3 { animation-delay: .15s !important; }
+    .storyCopy p { animation-delay: .25s !important; }
+    .storyCopy li:nth-child(1) { animation-delay: .30s !important; }
+    .storyCopy li:nth-child(2) { animation-delay: .38s !important; }
+    .storyCopy li:nth-child(3) { animation-delay: .46s !important; }
+    .storyCopy li:nth-child(4) { animation-delay: .54s !important; }
+
+    @keyframes premiereSceneryIn {
+        from { transform: translateX(12%); opacity: .25; }
+        to { transform: translateX(0); opacity: .65; }
+    }
+
+    @keyframes premiereLightPass {
+        0% { transform: translateX(-100%); opacity: 0; }
+        40% { opacity: .65; }
+        100% { transform: translateX(100%); opacity: 0; }
+    }
+
+    @keyframes premiereTitleIn {
+        from { clip-path: inset(0 100% 0 0); }
+        to { clip-path: inset(0); }
+    }
+
+    @keyframes premiereCopyIn {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+
+@media (hover:hover) {
+    .switcher button:hover {
+        background: var(--tone);
+        color: var(--ink);
+    }
+}
+
+@media (max-width:700px) {
+    .characterStory {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .storyArt {
+        min-height: 340px;
+    }
+
+    .storyCopy ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CREW CHARACTER PREMIERE END */
+
+
+/* CREW INTERACTIVE ARTWORK START */
+
+.poster {
+    --scene-x: 65%;
+    --scene-y: 50%;
+    isolation: isolate;
+}
+
+.cast .character .scene {
+    inset: 0;
+    animation: none;
+    transform: none;
+    opacity: .55;
+    filter: grayscale(.8) contrast(1.12);
+}
+
+.scenePortal {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: var(--tone);
+    background-image: var(--scene);
+    background-position: center bottom;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: saturate(1.15) contrast(1.05);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity .35s ease,
+        clip-path .18s ease-out;
+}
+
+/* Sree — vertical reveal */
+
+.character[data-person="sree"] .scenePortal {
+    clip-path: inset(
+        0 calc(100% - var(--scene-x)) 0 0
+    );
+}
+
+/* Geetha — diagonal reveal */
+
+.character[data-person="geetha"] .scenePortal {
+    clip-path: polygon(
+        calc(var(--scene-x) + 15%) 0,
+        100% 0,
+        100% 100%,
+        calc(var(--scene-x) - 15%) 100%
+    );
+}
+
+/* Gideon — interactive spotlight */
+
+.character[data-person="gideon"] .scenePortal {
+    clip-path: circle(
+        42% at var(--scene-x) var(--scene-y)
+    );
+}
+
+/* Subi — horizontal reveal */
+
+.character[data-person="subi"] .scenePortal {
+    clip-path: inset(
+        calc(100% - var(--scene-y)) 0 0 0
+    );
+}
+
+.character:hover .scenePortal,
+.character:focus-visible .scenePortal {
+    opacity: 1;
+}
+
+/* Keep the actual person completely stationary */
+
+.cast .character .portrait {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Cinematic subtitles near the bottom of the poster */
+
+.sceneCaption {
+    top: auto;
+    right: 10px;
+    bottom: 12px;
+    left: 25%;
+    padding: 10px 12px;
+    background: var(--ink);
+    color: #fff3db;
+    font-size: clamp(13px,1.1vw,17px);
+    font-weight: 850;
+    transform: translateY(12px);
+    opacity: 0;
+}
+
+.character:hover .sceneCaption,
+.character:focus-visible .sceneCaption {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Character typography responds without moving */
+
+.name {
+    transition:
+        background-color .3s ease,
+        color .3s ease;
+}
+
+.character:hover .name,
+.character:focus-visible .name {
+    background: var(--tone);
+    color: var(--ink);
+}
+
+.discover {
+    transition: color .25s ease;
+}
+
+.character:hover .discover {
+    color: #fff3db;
+}
+
+/* Touch devices retain a clean static composition */
+
+@media (hover:none) {
+    .scenePortal {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .scenePortal {
+        display: none;
+    }
+
+    .name,
+    .sceneCaption {
+        transition: none;
+    }
+}
+
+/* CREW INTERACTIVE ARTWORK END */
+
+
+/* CREW OPENING CREDITS START */
+
+.poster {
+    container-type: inline-size;
+}
+
+.characterCredits {
+    position: absolute;
+    top: 5%;
+    left: 24%;
+    right: 3%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    color: var(--tone);
+    font-family: var(--display);
+    font-size: clamp(27px,18cqw,70px);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -.025em;
+    text-align: right;
+    transition: opacity .3s ease;
+}
+
+.characterCredits > span {
+    display: block;
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
+}
+
+.character:hover .characterCredits,
+.character:focus-visible .characterCredits {
+    opacity: .7;
+}
+
+/* Layered movie-title choreography */
+
+@media (prefers-reduced-motion:no-preference) {
+
+    .character:hover .characterCredits > span:first-child,
+    .character:focus-visible .characterCredits > span:first-child {
+        animation: creditFromRight .65s
+            cubic-bezier(.16,1,.3,1) both;
+    }
+
+    .character:hover .characterCredits > span:last-child,
+    .character:focus-visible .characterCredits > span:last-child {
+        animation: creditFromLeft .65s
+            cubic-bezier(.16,1,.3,1) .12s both;
+    }
+
+    @keyframes creditFromRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes creditFromLeft {
+        from {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+}
+
+/* More cinematic subtitle treatment */
+
+.sceneCaption {
+    background: linear-gradient(
+        90deg, #111e1af5, #111e1ac9
+    );
+    color: #fff3db;
+    border-bottom: 2px solid var(--tone);
+    padding: 10px 12px;
+}
+
+.cast .character .portrait {
+    transform: none !important;
+    animation: none !important;
+}
+
+@media (hover:none) {
+    .characterCredits {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .characterCredits,
+    .characterCredits > span {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* CREW OPENING CREDITS END */
+
+
+/* CREW CINEMATIC CUT START */
+
+.filmCut {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    display: none;
+    overflow: hidden;
+}
+
+.filmCut::before,
+.filmCut::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 51%;
+    background: var(--tone);
+}
+
+.filmCut::before {
+    top: 0;
+}
+
+.filmCut::after {
+    bottom: 0;
+    background: var(--ink);
+}
+
+/* Keep the close control available */
+
+.dialog .close {
+    position: relative;
+    z-index: 101;
+}
+
+/* Correct the outlined opening-credit lettering */
+
+.characterCredits > span {
+    -webkit-text-stroke: 1px var(--tone);
+}
+
+@media (prefers-reduced-motion:no-preference) {
+
+    .dialog[data-cutting="true"] .filmCut {
+        display: block;
+    }
+
+    .dialog[data-cutting="true"] .filmCut::before {
+        animation: filmCutTop .6s
+            cubic-bezier(.65,0,.35,1) both;
+    }
+
+    .dialog[data-cutting="true"] .filmCut::after {
+        animation: filmCutBottom .6s
+            cubic-bezier(.65,0,.35,1) both;
+    }
+
+    @keyframes filmCutTop {
+        0% { transform: translateX(-101%); }
+        40%, 60% { transform: translateX(0); }
+        100% { transform: translateX(101%); }
+    }
+
+    @keyframes filmCutBottom {
+        0% { transform: translateX(101%); }
+        40%, 60% { transform: translateX(0); }
+        100% { transform: translateX(-101%); }
+    }
+
+    .switcher button {
+        transition:
+            background-color .2s ease,
+            color .2s ease;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .filmCut {
+        display: none !important;
+    }
+}
+
+/* CREW CINEMATIC CUT END */
+
+
+
+/* CINEMATIC TYPOGRAPHY CORRECTION */
+
+.cast .character .characterCredits {
+    display: none;
+}
+
+.cast .character .sceneCaption {
+    background: linear-gradient(
+        0deg, #101917f5, #101917b0 65%, transparent
+    );
+    border: 0;
+    bottom: 0;
+    right: 0;
+    left: 22%;
+    padding: 38px 14px 16px;
+    color: #fff3db;
+    text-shadow: 0 2px 8px #000;
+}
+
+.cast .character .sceneCaption::before {
+    display: block;
+    color: var(--tone);
+    font-family: var(--display);
+    font-size: clamp(16px,7cqw,29px);
+    margin-bottom: 6px;
+}
+
+.character[data-person="gideon"] .sceneCaption::before {
+    content: "CREATE. DESIGN.";
+}
+
+.character[data-person="geetha"] .sceneCaption::before {
+    content: "LEAD. GROW.";
+}
+
+.character[data-person="sree"] .sceneCaption::before {
+    content: "LISTEN. CONNECT.";
+}
+
+.character[data-person="subi"] .sceneCaption::before {
+    content: "PLAN. DELIVER.";
+}
+
+
+
+/* CREW OFF SCRIPT */
+
+.scriptMoment {
+    margin-top: 20px;
+}
+
+.offScript {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--tone);
+    font-family: var(--display);
+    font-size: 19px;
+    cursor: pointer;
+    letter-spacing: .06em;
+}
+
+.offScript:hover {
+    color: #fff3db;
+}
+
+.cast .scriptMoment h3 {
+    margin-top: 10px;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    .cast .scriptMoment h3 {
+        animation: dialogueReveal .45s ease-out both;
+    }
+
+    @keyframes dialogueReveal {
+        from { clip-path: inset(0 100% 0 0); }
+        to { clip-path: inset(0); }
+    }
+}
+
+/* CREW CINEMA CANVAS ST%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0Awidth%3D%22420%22%20height%3D%22240%22%20viewBox%3D%220%200%20420%20240%22%0Afill%3D%22none%22%20stroke%3D%22%23e5d5b7%22%20stroke-width%3D%221.15%22%0Astroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%0Aopacity%3D%22.34%22%3E%0A%0A%3C%21--%20Aeroplane%20--%3E%0A%3Cg%20transform%3D%22translate%2825%2020%29%20rotate%28-15%29%22%3E%0A%3Cpath%20d%3D%22M0%2012L35%200L24%2032L16%2019L0%2012Z%0AM16%2019L35%200M10%2017L9%2026L16%2019%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Passport%20--%3E%0A%3Cg%20transform%3D%22translate%28134%2012%29%20rotate%2812%29%22%3E%0A%3Crect%20width%3D%2223%22%20height%3D%2231%22%20rx%3D%222%22%2F%3E%0A%3Ccircle%20cx%3D%2211.5%22%20cy%3D%2214%22%20r%3D%227%22%2F%3E%0A%3Cellipse%20cx%3D%2211.5%22%20cy%3D%2214%22%20rx%3D%223%22%20ry%3D%227%22%2F%3E%0A%3Cpath%20d%3D%22M5%2014H18M7%2025H16%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Mountains%20--%3E%0A%3Cg%20transform%3D%22translate%28235%2035%29%22%3E%0A%3Cpath%20d%3D%22M0%2024L17%200L34%2024M22%2016L34%205L49%2024%0AM11%209L17%2014L23%209%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Camera%20--%3E%0A%3Cg%20transform%3D%22translate%28350%2016%29%20rotate%288%29%22%3E%0A%3Crect%20width%3D%2233%22%20height%3D%2223%22%20rx%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M9%200L12%20-5H21L24%200%22%2F%3E%0A%3Ccircle%20cx%3D%2217%22%20cy%3D%2212%22%20r%3D%227%22%2F%3E%0A%3Ccircle%20cx%3D%2217%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Location%20pin%20--%3E%0A%3Cg%20transform%3D%22translate%2865%20108%29%22%3E%0A%3Cpath%20d%3D%22M12%2029Q-9%208%204%201Q12%20-4%2020%201Q33%208%2012%2029Z%22%2F%3E%0A%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%224%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Hot%20air%20balloon%20--%3E%0A%3Cg%20transform%3D%22translate%28188%2095%29%22%3E%0A%3Cpath%20d%3D%22M6%2029C-14%207%201%20-5%2013%20-4%0AC29%20-5%2041%209%2020%2029Z%0AM6%2029L9%2035H17L20%2029%0AM13%20-4C2%205%204%2017%2010%2029%0AM13%20-4C24%205%2022%2017%2016%2029%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Suitcase%20--%3E%0A%3Cg%20transform%3D%22translate%28319%20101%29%20rotate%28-12%29%22%3E%0A%3Crect%20width%3D%2224%22%20height%3D%2230%22%20rx%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M7%200V-7H17V0M7%205V25M17%205V25%22%2F%3E%0A%3Ccircle%20cx%3D%225%22%20cy%3D%2233%22%20r%3D%222%22%2F%3E%0A%3Ccircle%20cx%3D%2219%22%20cy%3D%2233%22%20r%3D%222%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Globe%20--%3E%0A%3Cg%20transform%3D%22translate%2820%20190%29%22%3E%0A%3Ccircle%20cx%3D%2215%22%20cy%3D%2215%22%20r%3D%2214%22%2F%3E%0A%3Cellipse%20cx%3D%2215%22%20cy%3D%2215%22%20rx%3D%226%22%20ry%3D%2214%22%2F%3E%0A%3Cpath%20d%3D%22M1%2015H29M4%208H26M4%2022H26%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Palm%20tree%20--%3E%0A%3Cg%20transform%3D%22translate%28112%20188%29%22%3E%0A%3Cpath%20d%3D%22M15%2032Q10%2016%2017%206%0AM17%206Q3%20-7%200%208Q8%200%2017%206%0AM17%206Q29%20-8%2036%208Q24%200%2017%206%0AM17%206Q0%208%204%2018M17%206Q34%208%2030%2019%0AM0%2033Q17%2027%2034%2033%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Folded%20map%20--%3E%0A%3Cg%20transform%3D%22translate%28258%20179%29%20rotate%287%29%22%3E%0A%3Cpath%20d%3D%22M0%200L12%205L24%200L36%205V30%0AL24%2025L12%2030L0%2025ZM12%205V30M24%200V25%22%2F%3E%0A%3Cpath%20d%3D%22M4%2012L9%2018L19%2010L31%2019%22%0Astroke-dasharray%3D%222%203%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Cruise%20ship%20--%3E%0A%3Cg%20transform%3D%22translate%28352%20192%29%22%3E%0A%3Cpath%20d%3D%22M0%2018H42L34%2030H8Z%0AM7%2018V8H34V18M15%208V2H27V8%0AM3%2034Q9%2030%2015%2034T27%2034T39%2034%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Tiny%20gold%20accents%20--%3E%0A%3Cg%20stroke%3D%22%23dfb85a%22%3E%0A%3Cpath%20d%3D%22M95%2055V63M91%2059H99%0AM190%2043V51M186%2047H194%0AM389%2073V83M384%2078H394%0AM145%20151V161M140%20156H150%0AM224%20216V226M219%20221H229%22%2F%3E%0A%3Cpath%20d%3D%22M91%2084Q122%2060%20147%2089%0AM249%20121Q270%20146%20294%20120%0AM51%20159Q70%20177%2091%20161%22%0Astroke-dasharray%3D%222%205%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A */
+
+.cast {
+    background: #181818 url("data:image/svg+xml,%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0Awidth%3D%22420%22%20height%3D%22240%22%20viewBox%3D%220%200%20420%20240%22%0Afill%3D%22none%22%20stroke%3D%22%23e5d5b7%22%20stroke-width%3D%221.15%22%0Astroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%0Aopacity%3D%22.34%22%3E%0A%0A%3C%21--%20Aeroplane%20--%3E%0A%3Cg%20transform%3D%22translate%2825%2020%29%20rotate%28-15%29%22%3E%0A%3Cpath%20d%3D%22M0%2012L35%200L24%2032L16%2019L0%2012Z%0AM16%2019L35%200M10%2017L9%2026L16%2019%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Passport%20--%3E%0A%3Cg%20transform%3D%22translate%28134%2012%29%20rotate%2812%29%22%3E%0A%3Crect%20width%3D%2223%22%20height%3D%2231%22%20rx%3D%222%22%2F%3E%0A%3Ccircle%20cx%3D%2211.5%22%20cy%3D%2214%22%20r%3D%227%22%2F%3E%0A%3Cellipse%20cx%3D%2211.5%22%20cy%3D%2214%22%20rx%3D%223%22%20ry%3D%227%22%2F%3E%0A%3Cpath%20d%3D%22M5%2014H18M7%2025H16%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Mountains%20--%3E%0A%3Cg%20transform%3D%22translate%28235%2035%29%22%3E%0A%3Cpath%20d%3D%22M0%2024L17%200L34%2024M22%2016L34%205L49%2024%0AM11%209L17%2014L23%209%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Camera%20--%3E%0A%3Cg%20transform%3D%22translate%28350%2016%29%20rotate%288%29%22%3E%0A%3Crect%20width%3D%2233%22%20height%3D%2223%22%20rx%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M9%200L12%20-5H21L24%200%22%2F%3E%0A%3Ccircle%20cx%3D%2217%22%20cy%3D%2212%22%20r%3D%227%22%2F%3E%0A%3Ccircle%20cx%3D%2217%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Location%20pin%20--%3E%0A%3Cg%20transform%3D%22translate%2865%20108%29%22%3E%0A%3Cpath%20d%3D%22M12%2029Q-9%208%204%201Q12%20-4%2020%201Q33%208%2012%2029Z%22%2F%3E%0A%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%224%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Hot%20air%20balloon%20--%3E%0A%3Cg%20transform%3D%22translate%28188%2095%29%22%3E%0A%3Cpath%20d%3D%22M6%2029C-14%207%201%20-5%2013%20-4%0AC29%20-5%2041%209%2020%2029Z%0AM6%2029L9%2035H17L20%2029%0AM13%20-4C2%205%204%2017%2010%2029%0AM13%20-4C24%205%2022%2017%2016%2029%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Suitcase%20--%3E%0A%3Cg%20transform%3D%22translate%28319%20101%29%20rotate%28-12%29%22%3E%0A%3Crect%20width%3D%2224%22%20height%3D%2230%22%20rx%3D%223%22%2F%3E%0A%3Cpath%20d%3D%22M7%200V-7H17V0M7%205V25M17%205V25%22%2F%3E%0A%3Ccircle%20cx%3D%225%22%20cy%3D%2233%22%20r%3D%222%22%2F%3E%0A%3Ccircle%20cx%3D%2219%22%20cy%3D%2233%22%20r%3D%222%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Globe%20--%3E%0A%3Cg%20transform%3D%22translate%2820%20190%29%22%3E%0A%3Ccircle%20cx%3D%2215%22%20cy%3D%2215%22%20r%3D%2214%22%2F%3E%0A%3Cellipse%20cx%3D%2215%22%20cy%3D%2215%22%20rx%3D%226%22%20ry%3D%2214%22%2F%3E%0A%3Cpath%20d%3D%22M1%2015H29M4%208H26M4%2022H26%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Palm%20tree%20--%3E%0A%3Cg%20transform%3D%22translate%28112%20188%29%22%3E%0A%3Cpath%20d%3D%22M15%2032Q10%2016%2017%206%0AM17%206Q3%20-7%200%208Q8%200%2017%206%0AM17%206Q29%20-8%2036%208Q24%200%2017%206%0AM17%206Q0%208%204%2018M17%206Q34%208%2030%2019%0AM0%2033Q17%2027%2034%2033%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Folded%20map%20--%3E%0A%3Cg%20transform%3D%22translate%28258%20179%29%20rotate%287%29%22%3E%0A%3Cpath%20d%3D%22M0%200L12%205L24%200L36%205V30%0AL24%2025L12%2030L0%2025ZM12%205V30M24%200V25%22%2F%3E%0A%3Cpath%20d%3D%22M4%2012L9%2018L19%2010L31%2019%22%0Astroke-dasharray%3D%222%203%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Cruise%20ship%20--%3E%0A%3Cg%20transform%3D%22translate%28352%20192%29%22%3E%0A%3Cpath%20d%3D%22M0%2018H42L34%2030H8Z%0AM7%2018V8H34V18M15%208V2H27V8%0AM3%2034Q9%2030%2015%2034T27%2034T39%2034%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%21--%20Tiny%20gold%20accents%20--%3E%0A%3Cg%20stroke%3D%22%23dfb85a%22%3E%0A%3Cpath%20d%3D%22M95%2055V63M91%2059H99%0AM190%2043V51M186%2047H194%0AM389%2073V83M384%2078H394%0AM145%20151V161M140%20156H150%0AM224%20216V226M219%20221H229%22%2F%3E%0A%3Cpath%20d%3D%22M91%2084Q122%2060%20147%2089%0AM249%20121Q270%20146%20294%20120%0AM51%20159Q70%20177%2091%20161%22%0Astroke-dasharray%3D%222%205%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A");
+    background-size: 420px 240px;
+    background-repeat: repeat;
+    color: #fff3db;
+}
+
+.cast .header::after {
+    display: none;
+}
+
+.cast .title {
+    color: #fff3db;
+    text-shadow: none;
+}
+
+.cast .header .kicker {
+    color: #ffd744;
+}
+
+.cast .header p,
+.cast .character .designation {
+    color: #fff3db;
+}
+
+.cast .character .discover {
+    color: var(--tone);
+}
+
+.cast .character:hover .discover {
+    color: #ffffff;
+}
+
+/* CREW CINEMA CANVAS END */
+
+/* CREW MINIMAL DOODLES ST%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0AviewBox%3D%220%200%20540%20110%22%20fill%3D%22none%22%0Astroke%3D%22%23e5d5b7%22%20stroke-width%3D%221.5%22%0Astroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cg%20transform%3D%22translate%2830%2022%29%20rotate%28-12%29%22%3E%0A%3Cpath%20d%3D%22M0%2012L35%200L24%2032L16%2019Z%20M16%2019L35%200%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate%28165%2055%29%20rotate%2810%29%22%3E%0A%3Crect%20width%3D%2223%22%20height%3D%2230%22%20rx%3D%222%22%2F%3E%0A%3Ccircle%20cx%3D%2211.5%22%20cy%3D%2214%22%20r%3D%227%22%2F%3E%0A%3Cpath%20d%3D%22M5%2014H18M7%2025H16%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate%28290%2018%29%22%3E%0A%3Cpath%20d%3D%22M0%2025L18%200L36%2025M25%2012L40%204L55%2025%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate%28450%2054%29%20rotate%28-8%29%22%3E%0A%3Crect%20width%3D%2233%22%20height%3D%2223%22%20rx%3D%223%22%2F%3E%0A%3Ccircle%20cx%3D%2217%22%20cy%3D%2212%22%20r%3D%227%22%2F%3E%0A%3Cpath%20d%3D%22M9%200L12%20-5H22L25%200%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A */
+
+.cast {
+    background: #181818 !important;
+}
+
+.cast .header {
+    position: relative;
+}
+
+.cast .header::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0 28% 0 29%;
+    background: url("data:image/svg+xml,%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0AviewBox%3D%220%200%20540%20110%22%20fill%3D%22none%22%0Astroke%3D%22%23e5d5b7%22%20stroke-width%3D%221.5%22%0Astroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cg%20transform%3D%22translate%2830%2022%29%20rotate%28-12%29%22%3E%0A%3Cpath%20d%3D%22M0%2012L35%200L24%2032L16%2019Z%20M16%2019L35%200%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate%28165%2055%29%20rotate%2810%29%22%3E%0A%3Crect%20width%3D%2223%22%20height%3D%2230%22%20rx%3D%222%22%2F%3E%0A%3Ccircle%20cx%3D%2211.5%22%20cy%3D%2214%22%20r%3D%227%22%2F%3E%0A%3Cpath%20d%3D%22M5%2014H18M7%2025H16%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate%28290%2018%29%22%3E%0A%3Cpath%20d%3D%22M0%2025L18%200L36%2025M25%2012L40%204L55%2025%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20transform%3D%22translate%28450%2054%29%20rotate%28-8%29%22%3E%0A%3Crect%20width%3D%2233%22%20height%3D%2223%22%20rx%3D%223%22%2F%3E%0A%3Ccircle%20cx%3D%2217%22%20cy%3D%2212%22%20r%3D%227%22%2F%3E%0A%3Cpath%20d%3D%22M9%200L12%20-5H22L25%200%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A")
+        center / contain no-repeat;
+    opacity: .15;
+    pointer-events: none;
+}
+
+.cast .character::after {
+    display: none;
+}
+
+@media (max-width:1050px) {
+    .cast .header::after {
+        display: none;
+    }
+}
+
+/* CREW MINIMAL DOODLES END */
+
+/* CHARACTER EDITORIAL START */
+
+.cast .dialog {
+    background:
+        radial-gradient(ellipse at 0% 50%,
+        var(--ink), transparent 65%),
+        #141414;
+}
+
+.cast .storyArt {
+    isolation: isolate;
+    min-height: clamp(340px,67svh,650px);
+}
+
+.storyArt::after {
+    content: '';
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(
+        transparent, #080808e8
+    );
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Name integrated into the movie artwork */
+
+.cast .storyArt > span {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 20px;
+    background: transparent;
+    color: var(--tone);
+    font-size: clamp(65px,9vw,140px);
+    letter-spacing: -.025em;
+    z-index: 4;
+}
+
+/* Editorial typography */
+
+.cast .storyCopy > strong {
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-size: clamp(20px,2vw,32px);
+}
+
+.cast .storyCopy h3 {
+    font-size: clamp(28px,3vw,48px);
+    line-height: 1.12;
+}
+
+.cast .storyCopy p {
+    color: #e5dfd5;
+    line-height: 1.65;
+    max-width: 65ch;
+}
+
+/* Remove corporate responsibility boxes */
+
+.cast .storyCopy ul {
+    gap: 10px 24px;
+}
+
+.cast .storyCopy li {
+    border: 0;
+    background: transparent;
+    padding: 4px 0;
+    font-weight: 650;
+    color: #fff3db;
+}
+
+.cast .storyCopy li::before {
+    content: '✦';
+    color: var(--tone);
+    margin-right: 10px;
+}
+
+/* Cast credits instead of rectangular buttons */
+
+.cast .switcher button {
+    border: 0;
+    background: transparent;
+    color: #fff3db;
+    font-size: clamp(16px,1.8vw,26px);
+    opacity: .6;
+}
+
+.cast .switcher button[aria-pressed="true"],
+.cast .switcher button:hover,
+.cast .switcher button:focus-visible {
+    background: transparent;
+    color: var(--tone);
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 7px;
+}
+
+.cast .dialog .close {
+    background: transparent;
+    color: #fff3db;
+    border: 0;
+    font-size: 15px;
+}
+
+.cast .offScript {
+    font-size: 15px;
+    letter-spacing: .12em;
+}
+
+@media (max-width:700px) {
+    .cast .storyArt > span {
+        font-size: clamp(54px,15vw,95px);
+    }
+}
+
+/* CHARACTER EDITORIAL END */
+
+/* CHARACTER FULL BLEED START */
+
+@media (min-width:1000px) {
+
+    .cast .dialog {
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .cast .dialog .close {
+        position: fixed;
+        top: 25px;
+        right: 30px;
+        z-index: 101;
+    }
+
+    .cast .characterStory {
+        grid-template-columns: minmax(0,46fr) minmax(0,54fr);
+        min-height: 100%;
+        max-width: none;
+        gap: 0;
+        align-items: stretch;
+    }
+
+    .cast .storyArt {
+        container-type: inline-size;
+        min-height: 100svh;
+    }
+
+    .cast .storyArt img {
+        object-position: center bottom;
+    }
+
+    .cast .storyArt > span {
+        font-size: clamp(90px,25cqw,220px);
+        padding: 24px;
+        line-height: 1;
+    }
+
+    .cast .storyCopy {
+        align-self: center;
+        padding: 70px clamp(30px,4vw,65px) 40px;
+        min-width: 0;
+    }
+
+    .cast .storyCopy h3 {
+        text-wrap: balance;
+    }
+}
+
+/* CHARACTER FULL BLEED END */
+
+/* CREW POP ART START */
+
+.dialog[data-person="gideon"] {
+    --paper: #d8ed9a;
+    --accent: #38214f;
+    --splash: #ff956f;
+}
+
+.dialog[data-person="geetha"] {
+    --paper: #ffe18a;
+    --accent: #73262a;
+    --splash: #e9a5cc;
+}
+
+.dialog[data-person="sree"] {
+    --paper: #f7b8d0;
+    --accent: #60400a;
+    --splash: #b9c8ff;
+}
+
+.dialog[data-person="subi"] {
+    --paper: #bbdef5;
+    --accent: #174f3e;
+    --splash: #ffd744;
+}
+
+.cast .dialog {
+    background: var(--paper);
+    color: var(--accent);
+}
+
+.cast .storyArt {
+    container-type: inline-size;
+    background-color: var(--tone);
+    background-image:
+        radial-gradient(#00000016 .8px, transparent 1px);
+    background-size: 7px 7px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.cast .storyArt::after {
+    display: none;
+}
+
+.popWords {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    right: 5%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    font: 400 clamp(36px,17cqw,150px)/1.02 var(--display);
+    color: var(--accent);
+    letter-spacing: -.035em;
+}
+
+.popSun {
+    position: absolute;
+    width: 65%;
+    aspect-ratio: 1;
+    background: var(--paper);
+    border-radius: 50%;
+    top: 32%;
+    left: 18%;
+}
+
+.popPhoto {
+    position: absolute;
+    inset: 29% 7% 0;
+    z-index: 2;
+}
+
+.cast .popPhoto img {
+    object-position: center bottom;
+}
+
+.popName {
+    position: absolute;
+    bottom: 5%;
+    left: 5%;
+    z-index: 4;
+    padding: 10px 20px;
+    background: var(--splash);
+    color: var(--accent);
+    font: 400 clamp(40px,13cqw,110px)/1 var(--display);
+    transform: rotate(-3deg);
+}
+
+.cast .storyCopy {
+    color: var(--accent);
+}
+
+.cast .storyCopy > strong {
+    color: var(--accent);
+    font-size: clamp(20px,2.4vw,38px);
+}
+
+.cast .scriptMoment {
+    background: var(--accent);
+    color: #fff3db;
+    padding: clamp(18px,2vw,30px);
+    margin: 20px 0;
+}
+
+.cast .scriptMoment h3 {
+    color: #fff3db;
+    font-size: clamp(25px,2.8vw,46px);
+    margin: 12px 0 0;
+    text-wrap: balance;
+}
+
+.cast .offScript {
+    color: #fff3db;
+    font-size: 14px;
+}
+
+.cast .storyCopy p {
+    color: var(--accent);
+    font-weight: 650;
+    font-size: clamp(16px,1.3vw,21px);
+}
+
+.cast .storyCopy .kicker {
+    color: var(--accent);
+}
+
+.cast .storyCopy li {
+    color: var(--accent);
+}
+
+.cast .storyCopy li::before {
+    color: var(--accent);
+}
+
+.cast .switcher {
+    background: var(--splash);
+    padding: 9px;
+}
+
+.cast .switcher button {
+    color: var(--accent);
+    opacity: .8;
+}
+
+.cast .switcher button[aria-pressed="true"],
+.cast .switcher button:hover {
+    background: var(--accent);
+    color: #fff3db;
+    opacity: 1;
+    text-decoration: none;
+}
+
+.cast .dialog .close {
+    color: var(--accent);
+}
+
+@media (min-width:1000px) {
+    .cast .characterStory {
+        grid-template-columns: minmax(0,42fr) minmax(0,58fr);
+    }
+}
+
+@media (max-width:999px) {
+    .cast .characterStory {
+        grid-template-columns: 1fr;
+    }
+
+    .cast .storyArt {
+        min-height: 460px;
+    }
+
+    .cast .storyCopy {
+        padding: 8px;
+    }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    .dialog[open] .popWords {
+        animation: popHeadline .55s ease-out both;
+    }
+
+    .dialog[open] .popName {
+        animation: popSignature .55s ease-out both;
+    }
+
+    @keyframes popHeadline {
+        from { clip-path: inset(0 100% 0 0); }
+        to { clip-path: inset(0); }
+    }
+
+    @keyframes popSignature {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+}
+
+/* CREW POP ART END */
+
+.cast .header::after {
+    display: block;
+    inset: 0 26% 0 27%;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20650%20110%22%20fill%3D%22none%22%20stroke%3D%22%23dfcfae%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2820%2020%29%20rotate%28-12%29%22%3E%3Cpath%20d%3D%22M0%2012L35%200L24%2032L16%2019Z%20M16%2019L35%200%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28135%2065%29%20rotate%288%29%22%3E%3Crect%20width%3D%2223%22%20height%3D%2230%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2211.5%22%20cy%3D%2213%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22M5%2013H18M7%2025H16%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28245%2015%29%20rotate%28-5%29%22%3E%3Cpath%20d%3D%22M0%2026L17%200L34%2026M23%2016L35%205L48%2026%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28370%2065%29%20rotate%2812%29%22%3E%3Crect%20width%3D%2233%22%20height%3D%2223%22%20rx%3D%223%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2212%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22M9%200L12%20-5H22L25%200%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28485%2015%29%20rotate%28-8%29%22%3E%3Cpath%20d%3D%22M15%2032Q-8%208%205%201Q15%20-5%2025%201Q38%208%2015%2032Z%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%229%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28590%2062%29%20rotate%2810%29%22%3E%3Crect%20width%3D%2224%22%20height%3D%2230%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M7%200V-7H17V0M7%205V25M17%205V25%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")
+        center / contain no-repeat;
+    opacity: .32;
+}
+
+.cast .character {
+    position: relative;
+}
+
+.cast .character::after {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: 5px;
+    right: 8px;
+    width: 27px;
+    height: 27px;
+    background: var(--footer-art) center / contain no-repeat;
+    opacity: .24;
+    pointer-events: none;
+}
+
+@media (max-width:1050px) {
+    .cast .header::after,
+    .cast .character::after {
+        display: none;
+    }
+}
+
+.cast .character:nth-child(1) {--footer-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-5%20-10%2050%2050%22%20fill%3D%22none%22%20stroke%3D%22%23dfcfae%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2032Q-8%208%205%201Q15%20-5%2025%201Q38%208%2015%2032Z%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%229%22%20r%3D%224%22%2F%3E%3C%2Fsvg%3E");}
+
+.cast .character:nth-child(2) {--footer-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-5%20-10%2050%2050%22%20fill%3D%22none%22%20stroke%3D%22%23dfcfae%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2224%22%20height%3D%2230%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M7%200V-7H17V0M7%205V25M17%205V25%22%2F%3E%3C%2Fsvg%3E");}
+
+.cast .character:nth-child(3) {--footer-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-5%20-10%2050%2050%22%20fill%3D%22none%22%20stroke%3D%22%23dfcfae%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2215%22%20r%3D%2214%22%2F%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2215%22%20rx%3D%226%22%20ry%3D%2214%22%2F%3E%3Cpath%20d%3D%22M1%2015H29%22%2F%3E%3C%2Fsvg%3E");}
+
+.cast .character:nth-child(4) {--footer-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-5%20-10%2050%2050%22%20fill%3D%22none%22%20stroke%3D%22%23dfcfae%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%200L12%205L24%200L36%205V30L24%2025L12%2030L0%2025ZM12%205V30M24%200V25%22%2F%3E%3C%2Fsvg%3E");}
+
+/* CAST POP %0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0AviewBox%3D%220%200%20720%20130%22%20fill%3D%22none%22%0Astroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%0A%3Cg%20stroke%3D%22%23d5b67e%22%20stroke-width%3D%221.4%22%3E%0A%3Cpath%20d%3D%22M5%20110Q45%2090%2082%20102T161%2097%0AL210%2038L235%2065L270%2015L329%2087%0AL355%2059L399%20105%22%2F%3E%0A%3Cpath%20d%3D%22M210%2038L221%2062L235%2065%0AM270%2015L258%2047L275%2039L289%2046%22%2F%3E%0A%3Cpath%20d%3D%22M175%20105L220%2092L259%20108L302%2091L360%20108%22%0Aopacity%3D%22.45%22%2F%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%2229%22%20r%3D%2218%22%2F%3E%0A%3Cpath%20d%3D%22M335%204L337%200M364%2015L373%2011%0AM364%2039L373%2043%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3Cg%20stroke%3D%22%23d5b67e%22%20stroke-width%3D%221.2%22%3E%0A%3Cpath%20d%3D%22M405%20104Q434%2092%20460%20104%0AT515%20103T570%20103T630%20103T710%20103%22%2F%3E%0A%3Cpath%20d%3D%22M405%20115Q434%20103%20460%20115%0AT515%20114T570%20114T630%20114T710%20114%22%0Aopacity%3D%22.45%22%2F%3E%0A%3Cpath%20d%3D%22M491%2099L483%2089H548L536%2099Z%0AM512%2089V48L539%2083H512%0AM508%2055L490%2083H508Z%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3Cpath%20d%3D%22M35%2062C90%202%20151%2084%20190%2048%0AS310%203%20400%2055S540%2015%20628%2039%22%0Astroke%3D%22%23b99ae4%22%20stroke-width%3D%221.5%22%0Astroke-dasharray%3D%223%207%22%2F%3E%0A%0A%3Cg%20transform%3D%22translate%28628%2027%29%20rotate%28-12%29%22%0Astroke%3D%22%23e9d6b0%22%20stroke-width%3D%221.5%22%3E%0A%3Cpath%20d%3D%22M0%2012L24%208L44%200L48%204L32%2016%0AL44%2030L38%2033L21%2021L9%2026L5%2022L14%2015Z%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%2Fsvg%3E%0A CANVAS ST%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0AviewBox%3D%220%200%20720%20130%22%20fill%3D%22none%22%0Astroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%0A%3Cg%20stroke%3D%22%23d5b67e%22%20stroke-width%3D%221.4%22%3E%0A%3Cpath%20d%3D%22M5%20110Q45%2090%2082%20102T161%2097%0AL210%2038L235%2065L270%2015L329%2087%0AL355%2059L399%20105%22%2F%3E%0A%3Cpath%20d%3D%22M210%2038L221%2062L235%2065%0AM270%2015L258%2047L275%2039L289%2046%22%2F%3E%0A%3Cpath%20d%3D%22M175%20105L220%2092L259%20108L302%2091L360%20108%22%0Aopacity%3D%22.45%22%2F%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%2229%22%20r%3D%2218%22%2F%3E%0A%3Cpath%20d%3D%22M335%204L337%200M364%2015L373%2011%0AM364%2039L373%2043%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3Cg%20stroke%3D%22%23d5b67e%22%20stroke-width%3D%221.2%22%3E%0A%3Cpath%20d%3D%22M405%20104Q434%2092%20460%20104%0AT515%20103T570%20103T630%20103T710%20103%22%2F%3E%0A%3Cpath%20d%3D%22M405%20115Q434%20103%20460%20115%0AT515%20114T570%20114T630%20114T710%20114%22%0Aopacity%3D%22.45%22%2F%3E%0A%3Cpath%20d%3D%22M491%2099L483%2089H548L536%2099Z%0AM512%2089V48L539%2083H512%0AM508%2055L490%2083H508Z%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3Cpath%20d%3D%22M35%2062C90%202%20151%2084%20190%2048%0AS310%203%20400%2055S540%2015%20628%2039%22%0Astroke%3D%22%23b99ae4%22%20stroke-width%3D%221.5%22%0Astroke-dasharray%3D%223%207%22%2F%3E%0A%0A%3Cg%20transform%3D%22translate%28628%2027%29%20rotate%28-12%29%22%0Astroke%3D%22%23e9d6b0%22%20stroke-width%3D%221.5%22%3E%0A%3Cpath%20d%3D%22M0%2012L24%208L44%200L48%204L32%2016%0AL44%2030L38%2033L21%2021L9%2026L5%2022L14%2015Z%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%2Fsvg%3E%0A */
+
+.cast {
+    background:
+        radial-gradient(ellipse at 15% 0%,
+            #30263555, transparent 52%),
+        radial-gradient(ellipse at 90% 100%,
+            #59432630, transparent 55%),
+        #111111 !important;
+    color: #fff3db;
+}
+
+.cast .header {
+    position: relative;
+}
+
+.cast .header::after {
+    content: '' !important;
+    display: block !important;
+    position: absolute;
+    inset: 0 25% 0 28%;
+    background: url("data:image/svg+xml,%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0AviewBox%3D%220%200%20720%20130%22%20fill%3D%22none%22%0Astroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%0A%3Cg%20stroke%3D%22%23d5b67e%22%20stroke-width%3D%221.4%22%3E%0A%3Cpath%20d%3D%22M5%20110Q45%2090%2082%20102T161%2097%0AL210%2038L235%2065L270%2015L329%2087%0AL355%2059L399%20105%22%2F%3E%0A%3Cpath%20d%3D%22M210%2038L221%2062L235%2065%0AM270%2015L258%2047L275%2039L289%2046%22%2F%3E%0A%3Cpath%20d%3D%22M175%20105L220%2092L259%20108L302%2091L360%20108%22%0Aopacity%3D%22.45%22%2F%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%2229%22%20r%3D%2218%22%2F%3E%0A%3Cpath%20d%3D%22M335%204L337%200M364%2015L373%2011%0AM364%2039L373%2043%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3Cg%20stroke%3D%22%23d5b67e%22%20stroke-width%3D%221.2%22%3E%0A%3Cpath%20d%3D%22M405%20104Q434%2092%20460%20104%0AT515%20103T570%20103T630%20103T710%20103%22%2F%3E%0A%3Cpath%20d%3D%22M405%20115Q434%20103%20460%20115%0AT515%20114T570%20114T630%20114T710%20114%22%0Aopacity%3D%22.45%22%2F%3E%0A%3Cpath%20d%3D%22M491%2099L483%2089H548L536%2099Z%0AM512%2089V48L539%2083H512%0AM508%2055L490%2083H508Z%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3Cpath%20d%3D%22M35%2062C90%202%20151%2084%20190%2048%0AS310%203%20400%2055S540%2015%20628%2039%22%0Astroke%3D%22%23b99ae4%22%20stroke-width%3D%221.5%22%0Astroke-dasharray%3D%223%207%22%2F%3E%0A%0A%3Cg%20transform%3D%22translate%28628%2027%29%20rotate%28-12%29%22%0Astroke%3D%22%23e9d6b0%22%20stroke-width%3D%221.5%22%3E%0A%3Cpath%20d%3D%22M0%2012L24%208L44%200L48%204L32%2016%0AL44%2030L38%2033L21%2021L9%2026L5%2022L14%2015Z%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%2Fsvg%3E%0A")
+        center / contain no-repeat;
+    opacity: .65;
+    pointer-events: none;
+}
+
+.cast .character::after {
+    display: none !important;
+}
+
+.cast .title {
+    color: #fff3db;
+    text-shadow: none;
+}
+
+.cast .header .kicker {
+    color: #ffd744;
+}
+
+.cast .header p {
+    color: #fff3db;
+    font-size: clamp(14px,1.2vw,19px);
+    max-width: none;
+}
+
+.cast .character .designation {
+    color: #fff3db;
+}
+
+.cast .character .discover {
+    color: var(--tone);
+}
+
+@media (max-width:1050px) {
+    .cast .header::after {
+        display: none !important;
+    }
+}
+
+/* CAST POP %0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%0AviewBox%3D%220%200%20720%20130%22%20fill%3D%22none%22%0Astroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%0A%3Cg%20stroke%3D%22%23d5b67e%22%20stroke-width%3D%221.4%22%3E%0A%3Cpath%20d%3D%22M5%20110Q45%2090%2082%20102T161%2097%0AL210%2038L235%2065L270%2015L329%2087%0AL355%2059L399%20105%22%2F%3E%0A%3Cpath%20d%3D%22M210%2038L221%2062L235%2065%0AM270%2015L258%2047L275%2039L289%2046%22%2F%3E%0A%3Cpath%20d%3D%22M175%20105L220%2092L259%20108L302%2091L360%20108%22%0Aopacity%3D%22.45%22%2F%3E%0A%3Ccircle%20cx%3D%22340%22%20cy%3D%2229%22%20r%3D%2218%22%2F%3E%0A%3Cpath%20d%3D%22M335%204L337%200M364%2015L373%2011%0AM364%2039L373%2043%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3Cg%20stroke%3D%22%23d5b67e%22%20stroke-width%3D%221.2%22%3E%0A%3Cpath%20d%3D%22M405%20104Q434%2092%20460%20104%0AT515%20103T570%20103T630%20103T710%20103%22%2F%3E%0A%3Cpath%20d%3D%22M405%20115Q434%20103%20460%20115%0AT515%20114T570%20114T630%20114T710%20114%22%0Aopacity%3D%22.45%22%2F%3E%0A%3Cpath%20d%3D%22M491%2099L483%2089H548L536%2099Z%0AM512%2089V48L539%2083H512%0AM508%2055L490%2083H508Z%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3Cpath%20d%3D%22M35%2062C90%202%20151%2084%20190%2048%0AS310%203%20400%2055S540%2015%20628%2039%22%0Astroke%3D%22%23b99ae4%22%20stroke-width%3D%221.5%22%0Astroke-dasharray%3D%223%207%22%2F%3E%0A%0A%3Cg%20transform%3D%22translate%28628%2027%29%20rotate%28-12%29%22%0Astroke%3D%22%23e9d6b0%22%20stroke-width%3D%221.5%22%3E%0A%3Cpath%20d%3D%22M0%2012L24%208L44%200L48%204L32%2016%0AL44%2030L38%2033L21%2021L9%2026L5%2022L14%2015Z%22%2F%3E%0A%3C%2Fg%3E%0A%0A%3C%2Fsvg%3E%0A CANVAS END */
+
+/* CAST SCATTERED ART START */
+
+.cast {
+    background: #202020 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600.0%20700.0%22%20preserveAspectRatio%3D%22none%22%20fill%3D%22none%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2889.5%20431.8%29%20rotate%28-36.2%29%20scale%280.70%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.22%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28373.7%20465.3%29%20rotate%2838.1%29%20scale%280.84%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.28%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28478.4%20372.4%29%20rotate%2839.4%29%20scale%280.82%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.28%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281542.8%2034.3%29%20rotate%2820.9%29%20scale%280.88%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281096.0%2096.2%29%20rotate%2810.6%29%20scale%280.50%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28426.8%20499.1%29%20rotate%2822.5%29%20scale%280.64%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281308.9%20186.6%29%20rotate%2838.3%29%20scale%280.82%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281405.9%20613.7%29%20rotate%28-8.6%29%20scale%280.65%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.35%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281229.2%20314.3%29%20rotate%28-36.3%29%20scale%280.70%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28678.5%20305.2%29%20rotate%285.1%29%20scale%280.71%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.32%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28748.3%20433.3%29%20rotate%28-6.6%29%20scale%280.50%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28258.4%20583.6%29%20rotate%289.2%29%20scale%280.72%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.38%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281509.9%20271.0%29%20rotate%28-19.4%29%20scale%280.59%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.28%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2832.0%20660.2%29%20rotate%2843.4%29%20scale%280.68%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28531.3%20593.6%29%20rotate%2815.2%29%20scale%280.69%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.27%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28354.8%2069.0%29%20rotate%2836.4%29%20scale%280.87%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28763.5%20228.6%29%20rotate%28-22.4%29%20scale%280.66%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.37%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28307.8%20178.6%29%20rotate%2822.8%29%20scale%280.53%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.30%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28870.9%20199.9%29%20rotate%2843.9%29%20scale%280.64%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.27%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281266.6%20508.6%29%20rotate%289.6%29%20scale%280.74%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M2%2020H30L25%2028H7ZM8%2020V12H25V20M12%2012V5H21V12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281498.0%20377.1%29%20rotate%2837.2%29%20scale%280.64%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.35%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281467.5%20470.9%29%20rotate%28-37.5%29%20scale%280.60%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.32%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28827.6%20606.1%29%20rotate%28-42.5%29%20scale%280.68%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.27%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281562.2%20240.4%29%20rotate%28-44.6%29%20scale%280.49%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.29%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28764.1%20315.5%29%20rotate%28-14.7%29%20scale%280.87%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28115.9%20642.9%29%20rotate%280.1%29%20scale%280.69%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281148.7%20161.6%29%20rotate%2815.8%29%20scale%280.56%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.29%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28836.0%20499.3%29%20rotate%28-0.5%29%20scale%280.63%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28957.5%20389.5%29%20rotate%2815.8%29%20scale%280.57%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2839.5%2069.5%29%20rotate%28-21.2%29%20scale%280.73%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.36%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28986.6%20267.4%29%20rotate%2844.5%29%20scale%280.78%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.36%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28295.7%20242.2%29%20rotate%2832.5%29%20scale%280.48%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28968.4%20150.6%29%20rotate%28-13.7%29%20scale%280.54%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28559.3%20344.1%29%20rotate%28-16.7%29%20scale%280.48%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.36%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28233.2%20392.9%29%20rotate%287.5%29%20scale%280.75%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.36%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281082.1%20577.9%29%20rotate%2834.9%29%20scale%280.56%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.35%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28662.6%20553.1%29%20rotate%284.3%29%20scale%280.45%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.36%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281149.7%20300.4%29%20rotate%28-10.1%29%20scale%280.76%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28365.9%20377.7%29%20rotate%28-39.5%29%20scale%280.45%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.36%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28787.4%20562.0%29%20rotate%2825.8%29%20scale%280.83%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281120.2%20427.7%29%20rotate%28-24.6%29%20scale%280.59%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.23%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281375.2%20265.5%29%20rotate%28-36.8%29%20scale%280.70%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28662.0%2055.4%29%20rotate%2829.6%29%20scale%280.85%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.23%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281127.4%2032.5%29%20rotate%28-42.4%29%20scale%280.48%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.30%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28273.6%20505.0%29%20rotate%28-9.2%29%20scale%280.82%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.23%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28824.6%20134.9%29%20rotate%2814.3%29%20scale%280.85%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.34%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28420.9%20258.0%29%20rotate%28-39.6%29%20scale%280.52%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.29%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281576.7%20639.2%29%20rotate%2818.2%29%20scale%280.89%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.30%22%3E%3Cpath%20d%3D%22M2%2020H30L25%2028H7ZM8%2020V12H25V20M12%2012V5H21V12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281292.0%20646.2%29%20rotate%2843.9%29%20scale%280.60%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28129.3%20352.9%29%20rotate%284.6%29%20scale%280.68%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.35%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281015.0%20618.5%29%20rotate%28-18.4%29%20scale%280.60%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28905.8%20627.3%29%20rotate%28-14.8%29%20scale%280.85%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.24%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28835.5%20408.7%29%20rotate%285.5%29%20scale%280.76%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.29%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28522.2%20121.6%29%20rotate%288.0%29%20scale%280.88%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.36%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28200.7%20135.4%29%20rotate%2828.5%29%20scale%280.63%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.37%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28614.5%20631.5%29%20rotate%28-16.3%29%20scale%280.63%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.32%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28214.6%20543.4%29%20rotate%28-17.4%29%20scale%280.64%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.24%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28586.0%20233.1%29%20rotate%284.3%29%20scale%280.58%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.27%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28120.8%20222.1%29%20rotate%28-3.3%29%20scale%280.73%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.38%22%3E%3Cpath%20d%3D%22M2%2020H30L25%2028H7ZM8%2020V12H25V20M12%2012V5H21V12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281200.6%20217.5%29%20rotate%28-6.6%29%20scale%280.57%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.32%22%3E%3Cpath%20d%3D%22M7%208H25V29H7ZM12%208V2H20V8M12%2013V24M20%2013V24%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281532.1%20446.2%29%20rotate%28-30.8%29%20scale%280.76%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.27%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281210.8%20604.4%29%20rotate%28-20.9%29%20scale%280.88%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.23%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28952.3%20451.6%29%20rotate%28-25.7%29%20scale%280.46%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.38%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28639.2%20131.2%29%20rotate%28-40.4%29%20scale%280.61%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28319.8%20556.9%29%20rotate%28-10.8%29%20scale%280.56%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281464.9%2076.7%29%20rotate%28-38.7%29%20scale%280.73%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28159.4%20524.0%29%20rotate%2840.6%29%20scale%280.52%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.32%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2869.4%20141.0%29%20rotate%28-38.0%29%20scale%280.52%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M7%208H25V29H7ZM12%208V2H20V8M12%2013V24M20%2013V24%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281382.7%20321.5%29%20rotate%2839.2%29%20scale%280.84%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28232.2%20460.4%29%20rotate%2841.5%29%20scale%280.53%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281261.0%20233.7%29%20rotate%28-44.5%29%20scale%280.71%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.37%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28920.6%20496.8%29%20rotate%2813.3%29%20scale%280.63%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.28%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28702.5%20354.9%29%20rotate%2817.8%29%20scale%280.50%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.36%22%3E%3Cpath%20d%3D%22M2%2020H30L25%2028H7ZM8%2020V12H25V20M12%2012V5H21V12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281041.4%20210.6%29%20rotate%28-26.0%29%20scale%280.73%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M7%208H25V29H7ZM12%208V2H20V8M12%2013V24M20%2013V24%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28501.2%20191.0%29%20rotate%281.2%29%20scale%280.85%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.24%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281082.0%20297.6%29%20rotate%28-32.9%29%20scale%280.65%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281517.7%20505.2%29%20rotate%28-33.2%29%20scale%280.53%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.28%22%3E%3Cpath%20d%3D%22M7%208H25V29H7ZM12%208V2H20V8M12%2013V24M20%2013V24%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28971.4%20564.9%29%20rotate%28-2.3%29%20scale%280.83%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.35%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281185.4%20424.0%29%20rotate%282.0%29%20scale%280.60%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.23%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281394.5%20495.9%29%20rotate%286.7%29%20scale%280.66%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.34%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281244.6%20374.2%29%20rotate%28-38.9%29%20scale%280.75%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281344.1%20113.2%29%20rotate%2838.3%29%20scale%280.53%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.37%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281296.9%2025.5%29%20rotate%2844.3%29%20scale%280.49%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.29%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28179.1%20586.7%29%20rotate%285.7%29%20scale%280.85%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.38%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281452.1%20177.4%29%20rotate%28-32.2%29%20scale%280.57%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")
+        center / 100% 100% no-repeat !important;
+}
+
+/* Remove the old header and footer illustrations */
+
+.cast .header::after,
+.cast .character::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Clean, unobstructed typography */
+
+.cast .header > div,
+.cast .header p,
+.cast .character .designation,
+.cast .character .discover {
+    background-color: #202020;
+    box-shadow: 0 0 9px 5px #202020;
+}
+
+.cast .character .designation,
+.cast .character .discover {
+    width: fit-content;
+    max-width: 100%;
+}
+
+@media (max-width:700px) {
+    .cast {
+        background-image:
+            url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20500.0%201200.0%22%20preserveAspectRatio%3D%22none%22%20fill%3D%22none%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2840.5%20743.7%29%20rotate%28-36.2%29%20scale%280.70%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.22%22%3E%3Cpath%20d%3D%22M2%2020H30L25%2028H7ZM8%2020V12H25V20M12%2012V5H21V12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28124.3%20802.7%29%20rotate%2838.1%29%20scale%280.84%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.28%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28155.2%20639.3%29%20rotate%2839.4%29%20scale%280.82%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.28%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28469.0%2045.1%29%20rotate%2820.9%29%20scale%280.88%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28337.3%20153.9%29%20rotate%2810.6%29%20scale%280.50%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140.0%20862.0%29%20rotate%2822.5%29%20scale%280.64%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M7%208H25V29H7ZM12%208V2H20V8M12%2013V24M20%2013V24%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28400.0%20312.9%29%20rotate%2838.3%29%20scale%280.82%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28428.7%201063.5%29%20rotate%28-8.6%29%20scale%280.65%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.35%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28376.6%20537.3%29%20rotate%28-36.3%29%20scale%280.70%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28214.2%20521.2%29%20rotate%285.1%29%20scale%280.71%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.32%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28234.8%20746.3%29%20rotate%28-6.6%29%20scale%280.50%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2890.3%201010.5%29%20rotate%289.2%29%20scale%280.72%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.38%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28459.3%20461.1%29%20rotate%28-19.4%29%20scale%280.59%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.28%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2823.5%201145.2%29%20rotate%2843.4%29%20scale%280.68%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28170.8%201028.1%29%20rotate%2815.2%29%20scale%280.69%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.27%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2832.1%20668.7%29%20rotate%28-38.3%29%20scale%280.55%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.37%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28125.6%20323.3%29%20rotate%2826.0%29%20scale%280.66%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.29%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28253.0%20138.9%29%20rotate%2817.3%29%20scale%280.79%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M7%202H25V30H7ZM10%2024H22M16%207A6%206%200%201%200%2016%2019A6%206%200%201%200%2016%207%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28143.8%20250.3%29%20rotate%28-32.8%29%20scale%280.55%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.29%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28299.2%20843.0%29%20rotate%2840.3%29%20scale%280.79%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28440.2%20971.9%29%20rotate%2838.5%29%20scale%280.56%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28424.9%20620.5%29%20rotate%280.9%29%20scale%280.85%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.22%22%3E%3Cpath%20d%3D%22M2%2020H30L25%2028H7ZM8%2020V12H25V20M12%2012V5H21V12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28349.6%20647.6%29%20rotate%2844.0%29%20scale%280.55%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.27%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2822.0%20543.3%29%20rotate%28-2.1%29%20scale%280.69%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.29%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2895.7%2088.0%29%20rotate%2820.7%29%20scale%280.52%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.37%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28384.1%20838.0%29%20rotate%2820.1%29%20scale%280.69%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28330.9%2092.4%29%20rotate%2817.9%29%20scale%280.62%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.32%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28296.5%20669.5%29%20rotate%2815.8%29%20scale%280.57%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.31%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28465.8%20375.7%29%20rotate%28-38.3%29%20scale%280.46%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.32%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28477.4%201021.7%29%20rotate%28-29.1%29%20scale%280.57%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.27%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28406.6%201137.1%29%20rotate%28-6.4%29%20scale%280.58%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bdb6a7%22%20opacity%3D%220.36%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28323.1%20909.0%29%20rotate%28-13.9%29%20scale%280.79%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.30%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28406.7%2071.3%29%20rotate%28-4.5%29%20scale%280.64%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.33%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2890.8%20184.0%29%20rotate%2829.3%29%20scale%280.62%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.32%22%3E%3Cpath%20d%3D%22M2%2020H30L25%2028H7ZM8%2020V12H25V20M12%2012V5H21V12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28197.5%20791.5%29%20rotate%28-22.4%29%20scale%280.50%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M7%208H25V29H7ZM12%208V2H20V8M12%2013V24M20%2013V24%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28412.7%20160.9%29%20rotate%28-3.5%29%20scale%280.74%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.24%22%3E%3Cpath%20d%3D%22M16%2030Q-7%207%2016%202Q39%207%2016%2030ZM16%208A4%204%200%201%200%2016%2016A4%204%200%201%200%2016%208%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28451.7%201179.9%29%20rotate%28-0.7%29%20scale%280.79%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.35%22%3E%3Cpath%20d%3D%22M2%2012L30%202L21%2030L14%2018ZM14%2018L30%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28344.4%20736.5%29%20rotate%28-24.6%29%20scale%280.59%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23bfa16b%22%20opacity%3D%220.23%22%3E%3Cpath%20d%3D%22M16%202A14%2014%200%201%200%2016%2030A14%2014%200%201%200%2016%202M2%2016H30M16%202Q3%2016%2016%2030Q29%2016%2016%202%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2854.4%20898.6%29%20rotate%2834.6%29%20scale%280.89%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.29%22%3E%3Cpath%20d%3D%22M16%2030Q12%2018%2018%207M18%207Q3%20-2%202%2010Q10%203%2018%207Q30%20-2%2031%2011Q24%204%2018%207M18%207Q5%2010%207%2019M18%207Q31%2010%2027%2019%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28321.0%2027.9%29%20rotate%280.5%29%20scale%280.45%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.36%22%3E%3Cpath%20d%3D%22M2%204L11%208L21%204L30%208V29L21%2025L11%2029L2%2025ZM11%208V29M21%204V25%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2851.8%2053.3%29%20rotate%28-38.3%29%20scale%280.67%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.27%22%3E%3Cpath%20d%3D%22M1%2027L13%206L26%2027M19%2017L25%209L32%2027M9%2013L13%2017L17%2013%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28397.2%20481.6%29%20rotate%2819.5%29%20scale%280.47%29%20translate%28-16%20-16%29%22%20stroke%3D%22%23ded3ba%22%20opacity%3D%220.30%22%3E%3Cpath%20d%3D%22M3%209H29V29H3ZM10%209L12%204H21L23%209M16%2013A6%206%200%201%200%2016%2025A6%206%200%201%200%2016%2013%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+    }
+}
+
+/* CAST SCATTERED ART END */
+
+/* TEMPORARY STATIC CAST */
+.cast .character {
+    cursor: default;
+}

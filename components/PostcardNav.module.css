@@ -1,0 +1,15 @@
+/* Keep the same box, including the transparent border, at every breakpoint. */
+.white a[href='/'] img {
+  filter: brightness(0) invert(1);
+}
+.white a[href='/'] span {
+  color: white;
+}
+.white.white > div:global(.relative.z-10) :global(.mt-nav-plan-cta) {
+  background: transparent !important;
+  color: white !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

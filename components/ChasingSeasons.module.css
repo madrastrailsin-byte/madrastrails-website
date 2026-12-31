@@ -1,0 +1,1210 @@
+.page {
+  background: #192b29;
+  color: #fff0d1;
+  min-height: 100svh;
+}
+
+.nav {
+  height: 84px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav a {
+  color: #e8ba78;
+  text-decoration: none;
+  letter-spacing: .14em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+}
+
+.brand img {
+  width: 215px;
+  height: auto;
+}
+
+.hero {
+  min-height: calc(100svh - 84px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+}
+
+.landscape > div {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: seasonalCycle 24s infinite;
+}
+
+.spring {
+  background-color: #654c59;
+  background-image: url('/images/retro/seasons/spring.webp');
+}
+
+.summer {
+  background-color: #496447;
+  background-image: url('/images/retro/seasons/summer.webp');
+  animation-delay: 6s !important;
+}
+
+.autumn {
+  background-color: #79502b;
+  background-image: url('/images/retro/seasons/autumn.webp');
+  animation-delay: 12s !important;
+}
+
+.winter {
+  background-color: #3f596d;
+  background-image: url('/images/retro/seasons/winter.webp');
+  animation-delay: 18s !important;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,#101c20b8,#101c2022);
+}
+
+@keyframes seasonalCycle {
+  0%, 25% { opacity: 1; }
+  30%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.copy {
+  width: min(88%, 1440px);
+  padding-bottom: 70px;
+}
+
+.copy small,
+.worlds > small {
+  font-size: 13px;
+  letter-spacing: .35em;
+  font-weight: 700;
+  color: #f1c78b;
+}
+
+.copy h1 {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(64px, 9vw, 160px);
+  font-style: italic;
+  line-height: .95;
+  margin: 24px 0;
+  text-shadow: 5px 6px 0 #172320;
+}
+
+.copy h1 em {
+  display: block;
+  color: #efb257;
+}
+
+.copy p {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 26px;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 13px 25px;
+  border: 1px solid #d3ad76;
+  color: #ffe5b4;
+  background: #263b2d;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .18em;
+}
+
+.seasonTrack {
+  position: absolute;
+  bottom: 32px;
+  left: 6%;
+  right: 6%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  gap: 8px;
+}
+
+.seasonTrack span {
+  border-top: 2px solid #e8c38a;
+  padding-top: 12px;
+  font-size: 12px;
+  letter-spacing: .2em;
+}
+
+.worlds {
+  text-align: center;
+  padding: 60px 5% 48px;
+  background: #192b29;
+}
+
+.worlds h2 {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(40px, 5vw, 76px);
+  font-style: italic;
+  margin: 15px 0 36px;
+  color: #f4c77e;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.world {
+  color: inherit;
+  text-decoration: none;
+  transition: transform .3s;
+}
+
+.world:hover {
+  transform: translateY(-7px);
+}
+
+.art {
+  aspect-ratio: 16/9;
+  background-position: center;
+  background-size: cover;
+  border-top: 2px solid #c4a373;
+  margin-bottom: 20px;
+}
+
+.world[data-world="0"] .art {
+  background-color: #785766;
+  background-image: url('/images/retro/seasons/japan.webp');
+}
+
+.world[data-world="1"] .art {
+  background-color: #8b6338;
+  background-image: url('/images/retro/seasons/switzerland.webp');
+}
+
+.world[data-world="2"] .art {
+  background-color: #48664d;
+  background-image: url('/images/retro/seasons/britain.webp');
+}
+
+.world small {
+  color: #efbc76;
+  letter-spacing: .22em;
+}
+
+.world h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px,3vw,48px);
+  margin: 8px 0;
+}
+
+.world p {
+  max-width: 340px;
+  margin: 18px auto;
+  line-height: 1.6;
+  opacity: .85;
+}
+
+@media (max-width: 767px) {
+  .grid { grid-template-columns: 1fr; }
+  .brand img { width: 145px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landscape > div { animation: none; }
+  .spring { opacity: 1 !important; }
+  .world { transition: none; }
+}
+
+/* Chasing Seasons: independent train doorway, passing landscapes and four destinations */
+.hero { background: #192b29; }
+.landscape { left: 40%; overflow: hidden; }
+.landscape > div {
+  background-size: auto 115%; background-repeat: repeat-x;
+  animation: seasonalCycle 24s infinite, passingScenery 12s linear infinite;
+  image-rendering: pixelated;
+}
+.spring { animation-delay: 0s, 0s !important; }
+.summer { animation-delay: 6s, 0s !important; }
+.autumn { animation-delay: 12s, 0s !important; }
+.winter { animation-delay: 18s, 0s !important; }
+@keyframes passingScenery { from { background-position: 0 center; } to { background-position: 600px center; } }
+.hero::after { background: linear-gradient(90deg,#192b29 0%,#192b29 36%,#192b29eb 42%,#192b2900 67%); }
+.copy { position: relative; z-index: 3; pointer-events: none; }
+.copy a { pointer-events: auto; }
+.trainScene { position: absolute; z-index: 2; right: 0; top: 3%; bottom: 14%; width: 47%; display: flex; align-items: stretch; animation: trainRide .65s steps(2,end) infinite; }
+.trainDoor { position: relative; width: 77%; border: 15px solid #274c66; border-top-width: 30px; border-bottom-width: 25px; box-shadow: inset 5px 0 #9aaba9, inset -5px 0 #101f2a, 0 0 0 5px #172e38; background: linear-gradient(90deg,#182e3b66,transparent 25%,transparent 75%,#182e3b55); }
+.doorTop { position:absolute; top:-24px; left:0; right:0; height:8px; background:#c5c8bb; box-shadow:0 4px #12242b; }
+.grabLeft,.grabRight { position:absolute; z-index:3; top:15%; bottom:15%; width:9px; border-radius:3px; background:linear-gradient(90deg,#485a60,#d9d8c4 45%,#7e9094 70%,#273c48); box-shadow: 3px 2px #101d24; }
+.grabLeft { left:8px; } .grabRight { right:8px; }
+.trainFloor { position:absolute; bottom:0; left:0; right:0; height:12%; background:repeating-linear-gradient(0deg,#273d43 0 5px,#465960 5px 7px); border-top:5px solid #a7aaa0; }
+.guitarist { position:absolute; z-index:2; bottom:4%; right:1%; width:95%; max-height:86%; object-fit:contain; object-position:bottom right; image-rendering:pixelated; filter:drop-shadow(5px 5px 0 #14252a80); animation:guitarSway 2.4s ease-in-out infinite; transform-origin:bottom center; }
+.trainPanel { flex:1; border-left:5px solid #142d3a; background:linear-gradient(#b8bbb0 0 23%,#365a76 23% 75%,#c1beb0 75% 79%,#29495f 79%); position:relative; box-shadow: inset 5px 0 #7d939e; }
+.trainPanel i { display:block; height:4px; background:#203c50; margin-top:12px; }
+.seasonTrack { z-index:4; }
+@keyframes trainRide { 0%,100% { transform:translateY(0); } 50% { transform:translateY(2px); } }
+@keyframes guitarSway { 0%,100% { transform:rotate(-.35deg); } 50% { transform:rotate(.35deg); } }
+.grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+.art { image-rendering:pixelated; }
+.world[data-world="0"] .art { background-image:url('/images/retro/seasons/japan.webp'); }
+.world[data-world="1"] .art { background-image:url('/images/retro/seasons/britain.webp'); }
+.world[data-world="2"] .art { background-image:url('/images/retro/seasons/switzerland.webp'); }
+.world[data-world="3"] .art { background-image:url('/images/retro/seasons/finland.webp'); }
+.world h3 { font-size:clamp(25px,2.7vw,44px); }
+@media(max-width:767px) { .grid { grid-template-columns:1fr; } .trainScene { width:70%; opacity:.45; } }
+@media(prefers-reduced-motion:reduce) { .trainScene,.guitarist,.landscape > div { animation:none; } }
+
+/* Chasing Seasons — illustrated carriage replacement */
+.hero > .landscape { display:none; }
+.hero::after { background:none; }
+.trainScene {
+  top:auto; bottom:11%; right:0; width:min(53%, calc((100svh - 165px) * 1.051));
+  aspect-ratio:1076/1024; display:block; height:auto; isolation:isolate;
+  animation:trainRide .9s steps(2,end) infinite;
+}
+.carriageArt { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; z-index:1; }
+.doorScenery { position:absolute; left:22%; top:21%; width:34%; height:48%; overflow:hidden; background:#587e89; }
+.doorScenery > div { position:absolute; inset:0; background-size:cover; background-repeat:no-repeat; opacity:0; animation:seasonalCycle 24s infinite, doorTravel 6s ease-in-out infinite alternate; }
+.doorScenery .spring { background-image:url('/images/retro/seasons/spring-door.webp'); }
+.doorScenery .summer { background-image:url('/images/retro/seasons/summer-door.webp'); }
+.doorScenery .autumn { background-image:url('/images/retro/seasons/autumn-door.webp'); }
+.doorScenery .winter { background-image:url('/images/retro/seasons/winter-door.webp'); }
+@keyframes doorTravel { from { transform:scale(1.15) translateX(-4%); } to { transform:scale(1.15) translateX(4%); } }
+.trainScene .guitarist { left:12%; right:auto; bottom:24%; width:46%; max-height:none; height:auto; z-index:2; image-rendering:auto; filter:drop-shadow(3px 4px 0 #14252a80); }
+@media(max-width:767px) { .trainScene { width:70%; opacity:.45; } }
+@media(prefers-reduced-motion:reduce) { .doorScenery > div { animation:none; } .doorScenery .spring { opacity:1; } .trainScene,.guitarist { animation:none; } }
+
+/* SEASONS V3 */
+.page,.nav,.worlds { background:#0b2034; }
+.hero { --sky:#19394c; --glow:#b77193; --particle:#f8adca; background:radial-gradient(ellipse at 77% 48%,var(--glow) 0%,var(--sky) 43%,#0b2034 85%); transition:background .8s; }
+.hero[data-season="summer"] { --sky:#234a55; --glow:#c2a95b; --particle:#ffe8a0; }
+.hero[data-season="autumn"] { --sky:#493b3b; --glow:#ab693c; --particle:#f7a342; }
+.hero[data-season="winter"] { --sky:#173d63; --glow:#5e90ac; --particle:#e4f5ff; }
+.hero::after { background:linear-gradient(90deg,#0b2034 0%,#0b2034d9 32%,transparent 78%); }
+.seasonAtmosphere { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.seasonAtmosphere i { position:absolute; display:block; width:10px; height:6px; background:var(--particle); opacity:.65; clip-path:polygon(0 35%,40% 0,100% 20%,80% 80%,35% 100%); animation:seasonDrift 8s linear infinite; }
+.hero[data-season="winter"] .seasonAtmosphere i { width:5px;height:5px;clip-path:none; }
+.hero[data-season="summer"] .seasonAtmosphere i { width:4px;height:4px;clip-path:none;opacity:.45; }
+@keyframes seasonDrift { from { transform:translate(120px,-35px) rotate(0); } to { transform:translate(-300px,120px) rotate(180deg); } }
+.trainScene { width:min(60%,calc((100svh - 165px)*1.051)); }
+.trainScene .doorScenery { background:linear-gradient(100deg,#152a42,#081421 68%,#17283b); }
+.standingPlayer { position:absolute; left:25%; bottom:24%; width:34%; height:60%; z-index:2; transform-origin:bottom center; }
+.standingPlayer img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:bottom center; opacity:0; image-rendering:auto; filter:drop-shadow(3px 4px 0 #0a142980); animation:standingStrum 2.4s steps(1,end) infinite; }
+.standingPlayer img[data-frame="0"] { animation-delay:0s; }
+.standingPlayer img[data-frame="1"] { animation-delay:-1.8s; }
+.standingPlayer img[data-frame="2"] { animation-delay:-1.2s; }
+.standingPlayer img[data-frame="3"] { animation-delay:-.6s; }
+@keyframes standingStrum { 0% { opacity:1; } 25%,100% { opacity:0; } }
+.cta { background:#102a42; }
+.seasonTrack { gap:8px; }
+.seasonTrack button { appearance:none; cursor:pointer; position:relative; border:0; border-top:2px solid #e8c38a80; background:transparent; color:#e9dfc6; padding:14px 0 5px; font:inherit; font-size:12px; letter-spacing:.2em; text-transform:uppercase; }
+.seasonTrack button::before { content:''; position:absolute; left:50%; top:-7px; width:12px; height:12px; border:1px solid #e8c38a; background:#0b2034; border-radius:50%; transform:translateX(-50%); }
+.seasonTrack button[aria-pressed="true"] { border-color:#ffd07e; color:#ffd07e; font-weight:700; }
+.seasonTrack button[aria-pressed="true"]::before { background:#ffd07e; box-shadow:0 0 0 4px #ffd07e33; }
+.seasonTrack button:focus-visible { outline:2px solid #ffd07e; outline-offset:5px; }
+@media(max-width:767px) { .trainScene { width:70%; } .seasonTrack button { letter-spacing:.05em; font-size:10px; } }
+@media(prefers-reduced-motion:reduce) { .standingPlayer img,.seasonAtmosphere i { animation:none; } .standingPlayer img[data-frame="0"] { opacity:1; } }
+
+/* SEASONS V4 */
+.hero { background:#0b2034; }
+.hero::after { z-index:0; background:linear-gradient(90deg,#0b2034 0%,#0b2034f5 24%,#0b2034b8 42%,#0b203420 68%,#0b203410 100%); pointer-events:none; }
+.seasonPanorama { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.seasonLandscape { position:absolute; inset:0 -12% 0 0; background-size:cover; background-position:center; opacity:0; transition:opacity .75s ease; transform:scale(1.05); animation:scenicTravel 19s linear infinite alternate; image-rendering:auto; }
+.hero[data-season="spring"] [data-landscape="spring"], .hero[data-season="summer"] [data-landscape="summer"], .hero[data-season="autumn"] [data-landscape="autumn"], .hero[data-season="winter"] [data-landscape="winter"] { opacity:1; }
+@keyframes scenicTravel { from { transform:translateX(0) scale(1.05); } to { transform:translateX(-8%) scale(1.05); } }
+.railMotion { position:absolute; bottom:9%; left:0; right:0; height:8%; opacity:.8; background:linear-gradient(0deg,#0e1c28 0 15%,transparent 15% 30%,#aab1b0 30% 35%,#263640 35% 65%,#8e9b9c 65% 70%,transparent 70%), repeating-linear-gradient(110deg,#182431 0 21px,#687278 21px 36px,#182431 36px 65px); background-size:100% 100%,130px 100%; animation:railTravel .6s linear infinite; }
+@keyframes railTravel { to { background-position:0 0,-130px 0; } }
+.trainScene { animation:trainRide .75s steps(2,end) infinite; }
+.trainScene .doorScenery { background:linear-gradient(100deg,#172a3f,#101a27 70%,#0d1c2d); }
+.standingPlayer { left:13%; bottom:24%; width:36%; height:65%; transform:rotate(-3deg); transform-origin:bottom center; }
+.standingPlayer img { animation:none; opacity:1; }
+.standingPlayer .strumPose { animation:handStrum .65s steps(1,end) infinite; }
+@keyframes handStrum { 0%,100% { opacity:0; } 50% { opacity:1; } }
+.seasonTrack { padding:12px 0 0; background:linear-gradient(0deg,#0b2034e8,#0b203400); }
+.brand img { filter:brightness(1.65); }
+@media(prefers-reduced-motion:reduce) { .seasonLandscape,.railMotion,.trainScene,.standingPlayer .strumPose { animation:none; } .standingPlayer .strumPose { opacity:0; } }
+
+/* CHASING SEASONS — Clean cinematic background */
+
+.hero {
+  background: #0b2133;
+}
+
+.landscape,
+.landscape > div {
+  background-image: none !important;
+}
+
+
+/* CHASING SEASONS — Clean cinematic background */
+
+.hero {
+  background: #0b2133;
+}
+
+.landscape,
+.landscape > div {
+  background-image: none !important;
+}
+
+
+/* Remove seasonal panorama images */
+.seasonLandscape {
+  display: none !important;
+}
+
+.hero {
+  background: #0b2034;
+}
+
+.hero::after {
+  background: none;
+}
+
+/* CHASING SEASONS — Refined cinematic proportions */
+
+.seasonAtmosphere {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .trainScene {
+    scale: .75;
+    transform-origin: right bottom;
+  }
+
+  .copy h1 {
+    font-size: clamp(72px, 10.08vw, 179px);
+  }
+}
+
+
+/* CHASING SEASONS — Tamil cinema identity */
+
+@font-face {
+  font-family: 'SeasonsTamil';
+  src: url('/fonts/ghilli/Bamini_Tamil_30.ttf') format('truetype');
+  font-display: swap;
+}
+
+.tamilTitle {
+  font-family: 'SeasonsTamil', sans-serif;
+  font-size: clamp(48px, 5vw, 85px);
+  line-height: 1;
+  color: #e8b16b;
+  text-shadow: 2px 3px 0 #71452b, 4px 5px 0 #071522;
+  margin-top: 18px;
+}
+
+.copy h1 {
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.journeyPlaque {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 22px;
+  background: #173c58;
+  border: 2px solid #ba945f;
+  outline: 1px dashed #ba945f;
+  outline-offset: 5px;
+  color: #ffe0a4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+/* Seasonal cinematic rays */
+
+.hero {
+  --ray: #b7769430;
+  background:
+    repeating-conic-gradient(
+      from -15deg at 70% 52%,
+      var(--ray) 0deg 12deg,
+      transparent 12deg 30deg
+    ),
+    radial-gradient(
+      ellipse at 70% 52%,
+      #23465f,
+      #0b2034 75%
+    );
+}
+
+.hero[data-season="spring"] { --ray: #b7769430; }
+.hero[data-season="summer"] { --ray: #d6a84c30; }
+.hero[data-season="autumn"] { --ray: #c06c3838; }
+.hero[data-season="winter"] { --ray: #83bce238; }
+
+
+.tamilTitle {
+  margin-top: 0;
+}
+
+.journeyPlaque {
+  background: transparent;
+  border: 0;
+  border-left: 3px solid #efb257;
+  outline: none;
+  box-shadow: none;
+  padding: 5px 12px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  color: #e7c99b;
+}
+
+
+/* CHASING SEASONS — Cleaner hero composition */
+
+.seasonTrack {
+  display: none;
+}
+
+.railMotion {
+  left: 50%;
+  right: 0;
+  mask-image: linear-gradient(
+    90deg, transparent, black 25%
+  );
+}
+
+
+/* CHASING SEASONS — Vintage railway tickets */
+
+.seasonTrack {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  width: min(500px,100%);
+  gap: 8px;
+  padding: 0;
+  margin-top: 22px;
+  background: none;
+}
+
+.seasonTrack button {
+  --paper: #f6dfca;
+  --ink: #934c54;
+  min-width: 0;
+  height: 58px;
+  padding: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px double var(--ink);
+  font-family: Georgia, serif;
+  font-size: clamp(9px, .85vw, 13px);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0;
+  clip-path: polygon(
+    8% 0,92% 0,100% 12%,100% 88%,
+    92% 100%,8% 100%,0 88%,0 12%
+  );
+  transition: transform .25s, filter .25s;
+}
+
+.seasonTrack button::before {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0 auto 3px;
+  border: none;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.seasonTrack button:nth-child(1)::before {
+  content: '🌸';
+}
+
+.seasonTrack button:nth-child(2) {
+  --paper: #f3edbd;
+  --ink: #49643a;
+}
+
+.seasonTrack button:nth-child(2)::before {
+  content: '☀';
+}
+
+.seasonTrack button:nth-child(3) {
+  --paper: #f5d5a1;
+  --ink: #a44b24;
+}
+
+.seasonTrack button:nth-child(3)::before {
+  content: '🍁';
+}
+
+.seasonTrack button:nth-child(4) {
+  --paper: #d9e9ed;
+  --ink: #305b77;
+}
+
+.seasonTrack button:nth-child(4)::before {
+  content: '❄';
+}
+
+.seasonTrack button[aria-pressed="true"],
+.seasonTrack button:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+}
+
+.seasonTrack button[aria-pressed="true"]::before {
+  background: none;
+  box-shadow: none;
+}
+
+
+/* Illustrated season tickets */
+.copy .seasonTrack {
+  position: static; inset: auto; transform: none; translate: none;
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+  width: min(500px, 100%); max-width: 100%; gap: 5px;
+  margin: 14px 0 0; padding: 0; background: none; justify-self: start;
+}
+.copy .seasonTrack button {
+  display: block; width: 100%; height: auto; aspect-ratio: 2.45;
+  border: 0; padding: 0; outline-offset: 3px; clip-path: none;
+  background-color: transparent; background-position: center;
+  background-size: contain; background-repeat: no-repeat;
+  font-size: 0; color: transparent; box-shadow: none;
+  filter: drop-shadow(0 3px 2px #0006); transform: none;
+}
+.copy .seasonTrack button::before, .copy .seasonTrack button::after { content: none; display: none; }
+.copy .seasonTrack button:nth-child(1) { background-image: url('/images/retro/seasons/spring-ticket.png'); }
+.copy .seasonTrack button:nth-child(2) { background-image: url('/images/retro/seasons/summer-ticket.png'); }
+.copy .seasonTrack button:nth-child(3) { background-image: url('/images/retro/seasons/autumn-ticket.png'); }
+.copy .seasonTrack button:nth-child(4) { background-image: url('/images/retro/seasons/winter-ticket.png'); }
+.copy .seasonTrack button[aria-pressed="true"] { color: transparent; filter: drop-shadow(0 2px 4px #ffcc7599); transform: translateY(-2px); }
+.copy .seasonTrack button:hover { color: transparent; transform: translateY(-4px); }
+.copy .seasonTrack button:focus-visible { outline: 2px solid #f8d28b; }
+
+/* Cinematic railway environment */
+
+.hero {
+  --hill: #34465c;
+  --terrain: #182e43;
+}
+
+.hero[data-season="summer"] {
+  --hill: #526447;
+  --terrain: #293f39;
+}
+
+.hero[data-season="autumn"] {
+  --hill: #70503c;
+  --terrain: #403239;
+}
+
+.hero[data-season="winter"] {
+  --hill: #66849c;
+  --terrain: #354d64;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 10% 46%;
+  height: 30%;
+  background: var(--hill);
+  clip-path: polygon(
+    0 100%,0 76%,8% 48%,15% 65%,
+    27% 15%,38% 58%,49% 32%,
+    61% 70%,73% 22%,86% 62%,
+    94% 38%,100% 60%,100% 100%
+  );
+  opacity: .45;
+  pointer-events: none;
+  z-index: -1;
+  animation: distantHills 18s ease-in-out infinite alternate;
+  transition: background .8s;
+}
+
+@keyframes distantHills {
+  to { transform: translateX(-8%); }
+}
+
+.hero::after {
+  inset: auto 0 13% 50%;
+  height: 23%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 165px,
+    #142332 165px 170px,
+    transparent 170px 250px
+  );
+  mask-image: linear-gradient(90deg,transparent,black 30%);
+  opacity: .6;
+  z-index: -1;
+  animation: passingPoles 3s linear infinite;
+}
+
+@keyframes passingPoles {
+  to { background-position: -250px 0; }
+}
+
+.tamilTitle {
+  position: relative;
+  width: fit-content;
+}
+
+.tamilTitle::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 0;
+  bottom: -6px;
+  height: 8px;
+  border-top: 4px solid #e8b16b;
+  border-radius: 50%;
+  transform: rotate(-3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after {
+    animation: none;
+  }
+}
+
+
+.seasonTrack::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -18px;
+  height: 2px;
+  background: linear-gradient(
+    90deg, #d7ae70, #d7ae70 85%, transparent
+  );
+}
+
+
+.seasonTrack::after {
+  content: 'Four seasons. A thousand memories.';
+  bottom: -30px;
+  height: auto;
+  background: none;
+  color: #e7c99b;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  text-align: left;
+}
+
+@font-face {
+  font-family: 'SeasonsDialogue';
+  src: url('/fonts/ghilli/Bamini_Tamil_51.ttf') format('truetype');
+  font-display: swap;
+}
+
+.seasonTrack::after {
+  display: none;
+}
+
+.copy {
+  position: relative;
+}
+
+.cinemaDialogue {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  font-family: 'SeasonsDialogue', sans-serif;
+  font-size: clamp(18px, 1.65vw, 28px);
+  color: #f5dfb6;
+  line-height: 1.4;
+  text-shadow: 2px 2px #091725;
+}
+
+.cinemaDialogue strong {
+  color: #efb257;
+  font-weight: normal;
+  margin-left: 8px;
+}
+
+
+.seasonTrack {
+  display: none !important;
+}
+
+.cinemaDialogue {
+  position: relative;
+  inset: auto;
+  margin-top: 20px;
+  font-size: clamp(24px, 2.2vw, 36px);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.cinemaDialogue span,
+.cinemaDialogue strong {
+  display: block;
+  margin: 0;
+}
+
+.copy {
+  padding-bottom: 40px;
+}
+
+
+.hero::after {
+  display: none;
+}
+
+.cinemaDialogue,
+.cinemaDialogue span,
+.cinemaDialogue strong {
+  font-weight: 400;
+  font-size: clamp(22px, 1.9vw, 32px);
+  text-shadow: none;
+  -webkit-text-stroke: 0.45px #0b2034;
+  line-height: 1.45;
+}
+
+
+.cinemaDialogue {
+  line-height: 1.2;
+  margin-top: 18px;
+}
+
+.cinemaDialogue span {
+  font-size: clamp(18px, 1.65vw, 28px);
+  color: #fff0d1;
+  -webkit-text-stroke: 0.55px #0b2034;
+}
+
+.cinemaDialogue strong {
+  font-size: clamp(29px, 2.65vw, 45px);
+  color: #dba34e;
+  -webkit-text-stroke: 0.55px #0b2034;
+  margin-top: 5px;
+}
+
+.cinemaDialogue::after {
+  content: '';
+  display: block;
+  width: 55px;
+  height: 2px;
+  background: #dba34e;
+  margin-top: 12px;
+}
+
+
+.brand {
+  position: relative;
+  display: inline-flex;
+  width: 215px;
+  align-items: center;
+  background: linear-gradient(
+    125deg, #a8d9ed, #69aabc 40%, #e9c477 75%, #f0ab45
+  );
+  mask-image: none;
+}
+
+.brand {
+  background: none;
+}
+
+.brand img {
+  opacity: 0;
+  width: 100%;
+}
+
+.brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg, #a8d9ed, #69aabc 40%, #e9c477 75%, #f0ab45
+  );
+  mask: url('/images/brand/madrastrails-home-logo.png') center / contain no-repeat;
+}
+
+.brand sup {
+  position: absolute;
+  top: 4px;
+  right: -9px;
+  font-size: 8px;
+  line-height: 1;
+  color: #f5cc7b;
+  letter-spacing: 0;
+}
+
+.nav > a:last-child {
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: .12em;
+  color: #ffce79;
+  text-shadow: 2px 2px #794323;
+  transition: color .2s;
+}
+
+.nav > a:last-child:hover {
+  color: #fff0d1;
+}
+
+
+.cinemaDialogue::after {
+  display: none;
+}
+
+
+/* CHASING SEASONS — Cinematic destination discovery */
+
+.worlds {
+  background: #0b2034;
+  padding: 48px 5% 40px;
+}
+
+.worlds h2 {
+  font-size: clamp(42px, 4.5vw, 78px);
+  color: #ffcf80;
+  text-shadow: 3px 3px #98602d, 5px 5px #06131f;
+  margin: 10px 0 32px;
+}
+
+.grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 30px);
+  align-items: start;
+}
+
+.world {
+  min-width: 0;
+  text-align: center;
+}
+
+.art {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 0;
+  image-rendering: pixelated;
+  border-top: 2px solid #c9a269;
+  background-size: cover;
+  background-position: center;
+}
+
+.world[data-world="0"] .art {
+  background-image: url('/images/retro/seasons/spring-panorama.webp');
+}
+
+.world[data-world="1"] .art {
+  background-image: url('/images/retro/seasons/summer-panorama.webp');
+}
+
+.world[data-world="2"] .art {
+  background-image: url('/images/retro/seasons/autumn-panorama.webp');
+}
+
+.world[data-world="3"] .art {
+  background-image: url('/images/retro/seasons/winter-panorama.webp');
+}
+
+.world > small {
+  position: relative;
+  display: inline-block;
+  transform: translateY(-50%) rotate(-2deg);
+  padding: 7px 20px;
+  background: #ecd0a4;
+  color: #693c32;
+  font-family: Impact, sans-serif;
+  font-size: 16px;
+  letter-spacing: .12em;
+  clip-path: polygon(
+    5% 0,95% 0,100% 15%,100% 85%,
+    95% 100%,5% 100%,0 85%,0 15%
+  );
+}
+
+.world[data-world="1"] > small {
+  background: #d9dfa9;
+  color: #354b2d;
+}
+
+.world[data-world="2"] > small {
+  background: #eab46c;
+  color: #783b20;
+}
+
+.world[data-world="3"] > small {
+  background: #c9e1ed;
+  color: #244b6d;
+}
+
+.world h3 {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: clamp(26px, 2.9vw, 50px);
+  font-style: italic;
+  text-transform: uppercase;
+  color: #ffdb94;
+  text-shadow: 2px 3px #95602d, 4px 4px #06131f;
+  margin: -5px 0 10px;
+}
+
+.world em {
+  font-size: 14px;
+  color: #efca96;
+}
+
+.world p {
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 290px;
+  margin: 18px auto 0;
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* CHASING SEASONS — Ghilli-inspired visual hierarchy */
+
+.worlds {
+  background: radial-gradient(
+    ellipse at center,
+    #102d43,
+    #081b2c 85%
+  );
+  padding: 32px 5% 36px;
+}
+
+.worlds > small {
+  color: #dda957;
+  font-size: 12px;
+  letter-spacing: .35em;
+}
+
+.worlds h2 {
+  font-size: clamp(44px, 4.8vw, 84px);
+  line-height: 1;
+  color: #ffd477;
+  text-shadow: 3px 3px #94502d, 5px 5px #06131f;
+  margin: 8px 0 12px;
+}
+
+.worlds h2 strong {
+  color: #e98c45;
+  font-weight: inherit;
+}
+
+.seasonTamilSubtitle {
+  font-family: 'SeasonsDialogue', sans-serif;
+  font-size: clamp(19px, 1.65vw, 28px);
+  font-weight: 400;
+  color: #f3d8aa;
+  line-height: 1.3;
+  margin: 0 0 28px;
+}
+
+.grid {
+  gap: clamp(16px, 1.7vw, 28px);
+}
+
+.world .art {
+  aspect-ratio: 16 / 10;
+}
+
+.world[data-world] > small {
+  background: #183e58;
+  color: #ffd477;
+  border: 1px solid #b99259;
+  clip-path: none;
+  border-radius: 0;
+  box-shadow: 3px 3px #061522;
+  font-family: Impact, sans-serif;
+  font-size: 17px;
+  padding: 6px 17px;
+  letter-spacing: .08em;
+}
+
+.world h3 {
+  margin: -6px 0 8px;
+  font-size: clamp(25px, 2.9vw, 50px);
+}
+
+.world em {
+  font-size: 14px;
+}
+
+.world p {
+  margin: 14px auto 0;
+  line-height: 1.6;
+}
+
+
+/* GHILLI master layout proportions */
+
+@media (min-width: 1024px) {
+  .worlds {
+    box-sizing: border-box;
+    min-height: 100svh;
+    padding: 40px 5% 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .worlds > small {
+    margin: 0;
+  }
+
+  .worlds h2 {
+    font-size: clamp(44px, 4.1vw, 72px);
+    margin: 8px 0 10px;
+    line-height: 1;
+  }
+
+  .seasonTamilSubtitle {
+    margin: 0 0 24px;
+  }
+
+  .grid {
+    gap: 1.8vw;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .world .art {
+    aspect-ratio: 16 / 9;
+  }
+
+  .world h3 {
+    margin: -8px 0 6px;
+  }
+
+  .world p {
+    margin-top: 16px;
+  }
+
+  .world:hover {
+    transform: none;
+  }
+}
+
+.closingPlaque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: fit-content;
+  margin: 24px auto 0;
+  padding: 10px 24px;
+  background: #173c58;
+  border: 2px solid #b99460;
+  outline: 1px dashed #b99460;
+  outline-offset: 4px;
+  color: #ffda91;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+
+/* GHILLI master layout proportions */
+
+@media (min-width: 1024px) {
+  .worlds {
+    box-sizing: border-box;
+    min-height: 100svh;
+    padding: 40px 5% 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .worlds > small {
+    margin: 0;
+  }
+
+  .worlds h2 {
+    font-size: clamp(44px, 4.1vw, 72px);
+    margin: 8px 0 10px;
+    line-height: 1;
+  }
+
+  .seasonTamilSubtitle {
+    margin: 0 0 24px;
+  }
+
+  .grid {
+    gap: 1.8vw;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .world .art {
+    aspect-ratio: 16 / 9;
+  }
+
+  .world h3 {
+    margin: -8px 0 6px;
+  }
+
+  .world p {
+    margin-top: 16px;
+  }
+
+  .world:hover {
+    transform: none;
+  }
+}
+
+.closingPlaque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: fit-content;
+  margin: 24px auto 0;
+  padding: 10px 24px;
+  background: #173c58;
+  border: 2px solid #b99460;
+  outline: 1px dashed #b99460;
+  outline-offset: 4px;
+  color: #ffda91;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+
+.world[data-world] > small,
+.closingPlaque {
+  background: #681309;
+  color: #ffd477;
+}

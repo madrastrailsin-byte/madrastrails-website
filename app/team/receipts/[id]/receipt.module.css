@@ -1,0 +1,263 @@
+
+.page {
+  min-height: 100dvh;
+  background: #e9e6de;
+  color: #292929;
+  padding: 20px;
+  font-family: var(--font-catamaran, Arial), sans-serif;
+}
+
+.toolbar {
+  max-width: 210mm;
+  margin: 0 auto 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.toolbar button {
+  border: 1px solid #cbc8c0;
+  background: #f5f3ec;
+  border-radius: 999px;
+  padding: 7px 20px;
+  font-size: 13px;
+}
+
+.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: auto;
+  padding: 9mm;
+  background: #f5f3ec;
+  box-shadow: 0 8px 36px #0000000d;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #d8d5cd;
+}
+
+.header img {
+  width: 36%;
+  max-height: 24mm;
+  object-fit: contain;
+  object-position: left;
+  height: auto;
+}
+
+.header > div {
+  text-align: right;
+}
+
+.sheet small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #777771;
+}
+
+.header strong {
+  font-family: var(--font-team-outfit), sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.heading {
+  text-align: center;
+  padding: 20px 0 16px;
+}
+
+.heading h1 {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.heading p {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.amount {
+  padding: 18px 12px;
+  text-align: center;
+  background: #eae8df;
+  border: 1px solid #d8d5cd;
+  border-radius: 10px;
+}
+
+.amount strong {
+  display: block;
+  margin: 6px 0 4px;
+  font-family: var(--font-team-outfit), sans-serif;
+  font-size: 34px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount p { font-size: 12px; }
+
+.amount span {
+  display: block;
+  margin-top: 8px;
+  color: #476b57;
+  font-size: 12px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px 20px;
+  padding: 20px 0;
+}
+
+.details p {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.transaction {
+  border-top: 1px solid #d8d5cd;
+  padding-top: 12px;
+}
+
+.transaction h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.transaction > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.transaction strong {
+  font-weight: 400;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.thanks {
+  padding: 22px 0 18px;
+  text-align: center;
+}
+
+.thanks h2 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.thanks p { font-size: 13px; }
+
+.disclaimer {
+  background: #eae8df;
+  padding: 10px;
+  border-radius: 7px;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 16px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 8px 0;
+}
+
+.footer small {
+  letter-spacing: .2em;
+}
+
+@page mtReceipt {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  .page {
+    padding: 0;
+    background: #f5f3ec;
+  }
+
+  .toolbar { display: none !important; }
+
+  .sheet {
+    page: mtReceipt;
+    max-width: none;
+    min-height: 296mm;
+    margin: 0;
+    padding: 10mm;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .header, .amount, .details,
+  .transaction, .thanks, .footer,
+  .disclaimer {
+    break-inside: avoid;
+  }
+}
+
+@media print {
+  :global(html),
+  :global(body) {
+    background: #f5f3ec !important;
+    color-scheme: light !important;
+    box-shadow: none !important;
+  }
+}
+
+.issuer, .billing {
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.issuer { padding-top: 12px; }
+.billing { border-top: 1px solid #d8d5cd; padding: 12px 0; }
+.details > div:last-child { grid-column: 1 / -1; }
+.transaction strong { min-width: 0; max-width: 70%; }
+.toolbar { flex-wrap: wrap; gap: 8px; }
+
+@media print {
+  .page { margin: 0; width: 210mm; page: mtReceipt; }
+  .sheet { width: 210mm; padding: 10mm 13mm; line-height: 1.3; }
+  .sheet p, .sheet h1, .sheet h2 { margin-block: 0; }
+  .sheet .heading { padding: 12px 0; }
+  .sheet .amount { padding: 12px; }
+  .sheet .details { gap: 9px 16px; padding: 14px 0; }
+  .sheet .thanks { padding: 14px 0; }
+  .sheet .footer { padding-top: 10px; }
+  .sheet[data-dense="true"] .details p,
+  .sheet[data-dense="true"] .billing,
+  .sheet[data-dense="true"] .transaction > div { font-size: 11px; line-height: 1.22; }
+  .sheet[data-dense="true"] .billing { padding: 6px 0; }
+  .sheet[data-dense="true"] .socials { display: none; }
+  /* Reserve extra lines for unusually long legal names and registered addresses. */
+  .sheet[data-extended="true"] {
+    zoom: .76;
+    width: calc(210mm / .76);
+    min-height: calc(295mm / .76);
+  }
+}

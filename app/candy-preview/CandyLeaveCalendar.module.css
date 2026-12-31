@@ -1,0 +1,431 @@
+
+.scene {
+    position: relative;
+    isolation: isolate;
+    flex: 0 0 auto;
+    width: clamp(260px,23vw,395px);
+    padding: 12px 28px 0;
+    perspective: 1100px;
+}
+
+.calendar {
+    position: relative;
+    height: clamp(175px,24svh,240px);
+    transform: rotate(-5deg) rotateY(-9deg);
+    transform-style: preserve-3d;
+}
+
+.back {
+    position: absolute;
+    inset: 3px -16px -9px 16px;
+    background: linear-gradient(110deg,#682331,#AE2538);
+    border-radius: 13px;
+    box-shadow: 9px 13px 15px #71322645;
+}
+
+.stack {
+    position: absolute;
+    inset: 0 -5px -6px 0;
+    border-radius: 12px;
+    background: repeating-linear-gradient(
+        0deg,#CDB58D 0 1px,#FFF1D5 1px 3px
+    );
+}
+
+.paper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg,#FFFAEC,#F5E4C6);
+    border-radius: 11px;
+    color: #173D38;
+    box-shadow: 0 3px 5px #65462720;
+    backface-visibility: hidden;
+}
+
+.month {
+    width: 100%;
+    padding: 12px 5px 5px;
+    text-align: center;
+    font-size: clamp(11px,1.1vw,18px);
+    font-weight: 900;
+    letter-spacing: .1em;
+}
+
+.number {
+    font-family: CandyTitan,CandyMassDisplay,Impact,sans-serif;
+    font-weight: 400;
+    font-size: clamp(46px,4.6vw,76px);
+    line-height: .95;
+    margin-top: 7px;
+}
+
+.theme {
+    color: #A82735;
+    font-family: CandyTitan,CandyMassDisplay,Impact,sans-serif;
+    font-size: clamp(13px,1.3vw,22px);
+    line-height: 1.15;
+    text-align: center;
+    margin: 5px 4px;
+}
+
+.destination {
+    font-size: clamp(9px,.7vw,12px);
+    font-weight: 700;
+    text-align: center;
+    padding: 0 5px 5px;
+}
+
+.landscape {
+    flex: 1;
+    width: 100%;
+    min-height: 28px;
+    background:
+      linear-gradient(155deg,transparent 48%,#397F78 49% 75%,transparent 76%),
+      linear-gradient(30deg,#6D9E78 35%,transparent 36%),
+      linear-gradient(#B7DFDB,#EBD6A2);
+    background-size: cover;
+    background-position: center;
+}
+
+.ring {
+    position: absolute;
+    z-index: 3;
+    top: -15px;
+    width: 19px;
+    height: 30px;
+    border: 6px solid #B68128;
+    border-top-color: #FFF0B5;
+    border-right-color: #EBC05D;
+    border-radius: 50%;
+    box-shadow:
+      inset 2px 2px 3px #79521D55,
+      3px 4px 4px #65462740;
+}
+
+.coffee {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    bottom: 48px;
+    width: 37px;
+    height: 47px;
+    border-radius: 6px 6px 12px 12px;
+    background: linear-gradient(
+      90deg,#9B682A,#F7D18B 35%,#C28C3C 75%,#8C602B
+    );
+    box-shadow: 4px 6px 5px #71322635;
+}
+
+.coffee i {
+    position: absolute;
+    top: -3px;
+    left: 1px;
+    right: 1px;
+    height: 12px;
+    border: 3px solid #E5BA70;
+    border-radius: 50%;
+    background: radial-gradient(#C98C4D,#784221);
+}
+
+.camera {
+    position: absolute;
+    z-index: 4;
+    right: -2px;
+    bottom: 48px;
+    width: 62px;
+    height: 43px;
+    border-radius: 7px;
+    transform: rotate(9deg);
+    background: linear-gradient(
+        #FFF0D4 0 27%,#256B63 28% 85%,#D9B581 86%
+    );
+    box-shadow: 4px 6px 5px #71322640;
+}
+
+.camera i {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 4px solid #D6AA63;
+    background: radial-gradient(
+      circle at 35% 25%,#A4CCCF,#274B50 35%,#102D2F 75%
+    );
+    box-shadow: 2px 3px 3px #173D3850;
+}
+
+.camera b {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    width: 12px;
+    height: 7px;
+    border-radius: 2px;
+    background: #173D38;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 17px;
+    color: #57261F;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.controls button {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: 1px solid #57261F45;
+    border-radius: 50%;
+    background: #FFF3D960;
+    color: #57261F;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background: #FFF3D9;
+}
+
+.caption {
+    text-align: center;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .09em;
+    margin-top: 7px;
+}
+
+.flip {
+    transform-origin: center top;
+    animation: pageArrival .65s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes pageArrival {
+    from {
+        transform: rotateX(-85deg);
+        opacity: .5;
+    }
+    to {
+        transform: rotateX(0);
+        opacity: 1;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .flip { animation: none; }
+}
+
+
+/* Premium calendar and continuous page turning */
+
+.calendar {
+    height: clamp(190px,26svh,255px);
+    transform: rotate(-5deg) rotateY(-7deg);
+    perspective: 900px;
+}
+
+.paper {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 15% 23% 15% 9% 38%;
+    align-items: center;
+    justify-items: center;
+    z-index: 1;
+    background: #FFF3D9;
+}
+
+.month {
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    padding: 0 5px;
+    font-size: clamp(12px,1.1vw,19px);
+}
+
+.number {
+    font-size: clamp(35px,3.5vw,57px);
+    line-height: 1;
+    margin: 0;
+}
+
+.theme {
+    font-size: clamp(12px,1.15vw,19px);
+    margin: 0;
+    line-height: 1.1;
+}
+
+.destination {
+    padding: 0 4px;
+    font-size: clamp(9px,.75vw,12px);
+}
+
+.landscape {
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background-size: cover;
+    background-position: center 45%;
+    border-top: 2px solid #D8BB87;
+}
+
+.turning {
+    z-index: 2;
+    transform-origin: center top;
+    backface-visibility: hidden;
+    pointer-events: none;
+    animation: calendarTurn .95s
+        cubic-bezier(.45,.05,.25,1) forwards;
+}
+
+@keyframes calendarTurn {
+    0% {
+        transform: rotateX(0deg);
+        filter: brightness(1);
+    }
+    45% {
+        filter: brightness(.91);
+    }
+    100% {
+        transform: rotateX(115deg);
+    }
+}
+
+.ring {
+    z-index: 5;
+    border: 0;
+    background: conic-gradient(
+        #FFF0B7,
+        #CD922F,
+        #805019,
+        #DCA94D,
+        #FFF5CD
+    );
+    -webkit-mask:
+        radial-gradient(ellipse,#0000 34%,#000 39%);
+    mask:
+        radial-gradient(ellipse,#0000 34%,#000 39%);
+    transform: translateZ(8px);
+    filter: drop-shadow(2px 3px 2px #67431B66);
+}
+
+.back {
+    background: linear-gradient(
+        120deg,#B83C43,#681C2B
+    );
+    box-shadow: 12px 17px 22px #71322640;
+}
+
+.coffee {
+    background: linear-gradient(
+        90deg,#87612A,#FBE4A9 35%,
+        #C99743 70%,#86612D
+    );
+    border-radius: 5px 5px 14px 14px;
+}
+
+.coffee::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: -10px;
+    right: -10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(
+        #F4D28D,#99703B
+    );
+    z-index: -1;
+}
+
+.camera {
+    background: linear-gradient(
+        110deg,#367F74,#164A46
+    );
+    border-top: 9px solid #FFF0D0;
+    border-bottom: 4px solid #C3A16C;
+    box-shadow: 5px 8px 8px #71322640;
+}
+
+.camera i {
+    top: 3px;
+    border: 4px solid #D4AE64;
+    background: radial-gradient(
+        circle at 30% 25%,
+        #B7D5E4,#436A78 20%,
+        #172E37 48%,#081D22 75%
+    );
+    box-shadow:
+        0 0 0 2px #173D38,
+        3px 4px 5px #173D3850;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .turning {
+        animation: none;
+        display: none;
+    }
+}
+
+
+/* Genuine sculpted calendar accessories */
+
+.scene [data-prop-ready="true"] {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    mask: none !important;
+    -webkit-mask: none !important;
+    filter: none !important;
+}
+
+.scene [data-prop-ready="true"]::before,
+.scene [data-prop-ready="true"]::after {
+    display: none !important;
+}
+
+.scene [data-prop-ready="true"] > i,
+.scene [data-prop-ready="true"] > b {
+    display: none !important;
+}
+
+.scene [data-prop-ready="true"] > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(3px 5px 3px #71322635);
+}
+
+.ring[data-prop-ready="true"] {
+    width: 27px;
+    height: 39px;
+    top: -21px;
+}
+
+.coffee[data-prop-ready="true"] {
+    width: 65px;
+    height: 65px;
+    left: -9px;
+    bottom: 46px;
+}
+
+.camera[data-prop-ready="true"] {
+    width: 94px;
+    height: 72px;
+    right: -13px;
+    bottom: 42px;
+    transform: none;
+}

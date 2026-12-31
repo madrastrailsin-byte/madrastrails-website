@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+<defs>
+<filter id="paper">
+<feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/>
+</filter>
+</defs>
+<rect width="800" height="520" rx="8" fill="#E9D8B7"/>
+<rect width="800" height="520" filter="url(#paper)" opacity=".055"/>
+<rect x="12" y="12" width="776" height="496" rx="4" fill="none" stroke="#B7A17B"/>
+<text x="400" y="57" text-anchor="middle" font-family="Georgia" font-size="22" letter-spacing="8" fill="#8B7857">POST CARD</text>
+<path d="M400 95 V470" stroke="#AE9974" stroke-width="1.5"/>
+<rect x="680" y="35" width="75" height="95" fill="none" stroke="#A89470" stroke-dasharray="4 3"/>
+<g stroke="#AE9974" stroke-width="1.5">
+<path d="M440 220 H750 M440 270 H750 M440 320 H750 M440 370 H750 M440 420 H750"/>
+</g>
+<g fill="#938063" font-family="Georgia" font-style="italic" font-size="23">
+<text x="40" y="420">Greetings from around the world...</text>
+</g>
+</svg>

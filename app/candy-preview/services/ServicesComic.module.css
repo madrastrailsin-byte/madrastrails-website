@@ -1,0 +1,1107 @@
+@font-face{font-family:ComicAnton;src:url('/fonts/madras-edition/Anton-Regular.ttf') format('truetype');font-display:swap;font-weight:400}
+@font-face{font-family:ComicBarlow;src:url('/fonts/madras-edition/BarlowCondensed-Bold.ttf') format('truetype');font-display:swap;font-weight:700}
+.comic{--comic-ink:#25242a;--comic-paper:#fff7df;--comic-title:ComicAnton,CandyMassDisplay,Impact,'Arial Black',sans-serif;--comic-letter:ComicBarlow,'Arial Narrow',Arial,sans-serif;position:relative;isolation:isolate;background:radial-gradient(circle at 1px 1px,#7a502716 .7px,transparent .9px) 0 0/6px 6px,#f5e9d3;color:var(--comic-ink);padding:clamp(62px,5vw,84px) 4.5% 26px;font-family:var(--font-catamaran),Arial,sans-serif;text-align:left}
+.comic *{box-sizing:border-box}
+.mast{max-width:1600px;margin:0 auto 16px;display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,4fr) minmax(130px,1fr);align-items:center;gap:15px;padding:17px 23px 19px;background:#f4c93e;border:3px solid var(--comic-ink);box-shadow:5px 5px 0 var(--comic-ink);position:relative;overflow:hidden}
+.mast:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from -12deg at 50% 110%,#ffef9a 0deg 7deg,transparent 7deg 21deg);opacity:.55;pointer-events:none}
+.mast>*{position:relative;z-index:1}
+.issue{font-family:var(--comic-letter);display:flex;flex-direction:column;align-items:flex-start;gap:6px;line-height:1.05;font-size:clamp(15px,1.6vw,23px);color:var(--comic-ink)}
+.issue b{font-weight:700;border:2px solid var(--comic-ink);padding:6px 8px;background:var(--comic-paper);transform:rotate(-3deg)}
+.issue span{font-size:12px;letter-spacing:.055em;font-weight:700}
+.titleWrap{text-align:center;min-width:0}.present{margin:0 0 4px;font-family:var(--comic-letter);font-size:clamp(11px,1.25vw,18px);letter-spacing:.16em;font-weight:700}
+.mast h1{font-family:var(--comic-title);font-weight:400;font-size:clamp(36px,5.1vw,88px);line-height:1.12;letter-spacing:-.01em;margin:0;white-space:nowrap;transform:skew(-6deg);color:var(--comic-paper);-webkit-text-stroke:1.4px var(--comic-ink);text-shadow:3px 4px 0 var(--comic-ink)}
+.mast h1 strong{font-weight:400;color:#e74843;-webkit-text-stroke:1.6px var(--comic-ink)}
+.deck{font-weight:800;font-size:clamp(13px,1.25vw,18px);margin:9px 0 0}
+.teaser{text-align:right;font-family:var(--comic-letter);font-size:clamp(15px,1.6vw,23px);line-height:1.08}.teaser b{color:#a32235}.teaser i{display:block;font:700 12px/1.3 Arial,sans-serif;margin-top:13px}
+.ending{max-width:1600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,3vw,40px);border:3px solid var(--comic-ink);background:#ed5b4f;color:var(--comic-paper);box-shadow:5px 5px 0 var(--comic-ink);position:relative}.ending p{font:700 15px/1 var(--comic-letter);letter-spacing:.12em;margin:0 0 8px}.ending h2{font:400 clamp(38px,5vw,78px)/1 var(--comic-title);text-transform:uppercase;margin:0 0 10px;text-shadow:3px 3px 0 var(--comic-ink)}.ending h2 br{display:none}.ending span{font-weight:700}.cta{min-height:58px;display:inline-flex;align-items:center;justify-content:center;gap:24px;background:#f8cf45;color:var(--comic-ink)!important;box-shadow:4px 4px 0 var(--comic-ink);border:3px solid var(--comic-ink);padding:12px 20px;font:400 clamp(20px,2vw,30px)/1 var(--comic-title);text-align:center;white-space:nowrap}.cta span{font-size:30px}.cta:hover{background:#fff3d1}.note{max-width:1600px;margin:18px auto 0;font-size:12px;line-height:1.4;color:#574d40}
+.dialog{border:3px solid #25242a;background:#fff7df;color:#25242a;padding:0;width:min(560px,calc(100% - 32px));max-height:85dvh;overflow:auto;box-shadow:7px 7px #25242a;font-family:var(--font-catamaran),Arial,sans-serif;margin:auto}
+.dialog::backdrop{background:#17171bd0}
+.details{padding:clamp(24px,4vw,40px);position:relative}.detailKicker{font:700 14px/1.1 var(--comic-letter);letter-spacing:.12em;margin:0 30px 10px 0}.details h2{font:400 clamp(29px,5vw,46px)/1.1 var(--comic-title);text-transform:uppercase;margin:10px 0 18px}.details p,.details li{font-size:17px;line-height:1.45}.details ul{list-style:disc;margin:12px 0 15px;padding-left:20px}.details li{margin:5px 0}.close{position:absolute;top:10px;right:10px;min-width:44px;min-height:44px;background:#ffd744;border:2px solid #25242a;font:700 30px/1 Arial,sans-serif;cursor:pointer}.detailLink{display:inline-block;margin-top:12px;padding:12px 16px;background:#ffd744;border:2px solid #25242a;font-weight:800;color:#25242a!important}
+
+
+/* Edition 04 — independent illustrated scenes, native lettering and service actions. */
+.comic{padding-inline:clamp(12px,4.5vw,80px)}
+.mast{margin-bottom:9px}
+.readHint{max-width:1600px;margin:0 auto 5px;font-size:13px;line-height:1.35;font-weight:700;text-align:right;color:#574d40}
+.story{max-width:1600px;margin:0 auto;background:#fff;padding:4px;display:grid;gap:4px;isolation:isolate;--gutter:4px;--slant:clamp(12px,1.8vw,28px)}
+.comicRow{min-width:0;display:grid;gap:var(--gutter)}
+.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pair[data-row="0"]{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)}
+.pair[data-row="4"]{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr)}
+.pair[data-row="6"]{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+.panel{--tone:#f8ce46;--tone-dark:#c18c30;--ink:#25242a;position:relative;background:var(--ink);padding:2px;min-width:0;display:flex;overflow:hidden}
+.panel[data-tone="mint"]{--tone:#76bba5;--tone-dark:#235849}
+.panel[data-tone="yellow"]{--tone:#f8d34f;--tone-dark:#b57b24}
+.panel[data-tone="coral"]{--tone:#f77565;--tone-dark:#8e283b}
+.panel[data-tone="blue"]{--tone:#54b4ce;--tone-dark:#22556c}
+.panel[data-tone="orange"]{--tone:#ffa354;--tone-dark:#964b24}
+.panel[data-tone="pink"]{--tone:#eda5c5;--tone-dark:#8e385e}
+.panel[data-tone="lime"]{--tone:#cadc78;--tone-dark:#486031}
+.panel[data-tone="aqua"]{--tone:#80cdc6;--tone-dark:#20595b}
+.panelInner{position:relative;display:flex;flex-direction:column;width:100%;min-width:0;background:var(--tone)}
+.pair .panel:first-child{clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%)}
+.pair .panel:first-child .panelInner{clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%)}
+.pair .panel:last-child{margin-left:calc(-1 * var(--slant));clip-path:polygon(var(--slant) 0,100% 0,100% 100%,0 100%)}
+.pair .panel:last-child .panelInner{clip-path:polygon(var(--slant) 0,100% 0,100% 100%,0 100%)}
+.illustration{position:relative;min-width:0;aspect-ratio:var(--art-ratio);overflow:hidden;background:var(--tone-dark);line-height:0}
+.sceneArt{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.pair .illustration{aspect-ratio:1.55;flex:1;min-height:0}
+.panel[data-scene="office"] .sceneArt{object-position:50% 30%}
+.panel[data-scene="flight"] .sceneArt{object-position:50% 55%}
+.panel[data-scene="support"] .sceneArt{object-position:50% 30%}
+.panel[data-scene="insurance"] .sceneArt{object-position:50% 63%}
+.officeBoard{position:absolute;left:61%;top:23%;width:33%;padding:2% 1.3%;background:#fff3db;box-shadow:1px 2px 0 #142e31;transform:rotate(-2deg);pointer-events:none;line-height:0}
+.officeBoard img{display:block;width:100%;height:auto}
+.lettering{position:relative;min-width:0;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:radial-gradient(circle at 1px 1px,#25242a20 .7px,transparent 1px) 0 0/6px 6px,var(--tone);border-top:2px solid var(--ink);min-height:82px}
+.pair .panel:first-child .lettering{padding-right:calc(var(--slant) + 14px)}
+.pair .panel:last-child .lettering{padding-left:18px}
+.panel[data-side="right"] .lettering{flex-direction:row-reverse}
+.narration{margin:0;font:700 clamp(16px,1.45vw,23px)/1.15 var(--comic-letter);max-width:15ch;color:var(--ink)}
+.bubble{position:relative;z-index:1;flex:0 1 auto;max-width:13ch;margin:0;background:#fffdf4;color:var(--ink);border:2px solid var(--ink);border-radius:50% 46% 45% 40% / 43% 50% 46% 50%;padding:10px 15px 12px;font:700 italic clamp(17px,1.65vw,25px)/1.03 var(--comic-letter);text-align:center;transform:rotate(-3deg)}
+.bubble:after{content:'';position:absolute;top:-8px;left:31%;width:13px;height:12px;background:#fffdf4;border-left:2px solid var(--ink);border-top:2px solid var(--ink);transform:skew(16deg,-20deg) rotate(45deg);z-index:-1}
+.panel[data-side="right"] .bubble{transform:rotate(2deg)}
+.sceneBubble{position:absolute;z-index:2;right:4%;top:5%;max-width:13ch;font-size:clamp(17px,1.65vw,26px);box-shadow:2px 2px 0 #25242a35}
+.sceneBubble:after{top:auto;bottom:-7px;left:35%;border-top:0;border-left:0;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.panel[data-scene="office"] .sceneBubble{top:auto;bottom:5%;right:7%;max-width:15ch}
+.panel[data-scene="support"] .sceneBubble{right:auto;left:9%;top:6%;max-width:10ch}
+.panel[data-scene="cruise"] .sceneBubble{right:4%;top:6%;max-width:11ch}
+.panel[data-scene="office"] .lettering{min-height:82px}
+.panel[data-scene="office"] .narration{max-width:none}
+
+.serviceAction{border:0;background:none;color:var(--ink);font:inherit;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:48px;padding:4px 0;cursor:pointer;flex:1 1 auto;transition:transform .16s ease;color:var(--ink)!important}
+.serviceTitle{font:400 clamp(24px,2.5vw,42px)/1.06 var(--comic-title);text-transform:uppercase;letter-spacing:-.015em;transform:skew(-5deg);text-shadow:1.5px 1.5px 0 #fff7df9c;overflow-wrap:normal}
+.openMark{display:grid;place-items:center;flex:none;font:700 25px/1 var(--comic-letter);width:36px;height:36px;border:2px solid var(--ink);background:#fff7df;box-shadow:2px 2px 0 var(--ink);transform:rotate(-3deg)}
+.serviceAction:hover .openMark{background:var(--ink);color:#fff7df;transform:rotate(0deg)}
+.serviceAction:hover .serviceTitle{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.serviceAction:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px!important}
+/* Wide panels combine a complete scene with a distinct editorial comic composition. */
+.wide .panelInner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:0}
+.wide .illustration{aspect-ratio:1.75;border-right:2px solid var(--ink)}
+.wide .panel[data-side="right"] .lettering,.wide .lettering{border-top:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:17px;padding:clamp(20px,3.2vw,50px);background:radial-gradient(circle at 1px 1px,#25242a22 .8px,transparent 1px) 0 0/6px 6px,repeating-conic-gradient(from -12deg at 85% 110%,#fff7df30 0deg 8deg,transparent 8deg 25deg),var(--tone)}
+.wide .panel[data-side="left"] .panelInner{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.wide .panel[data-side="left"] .illustration{grid-column:2;grid-row:1;border-left:2px solid var(--ink);border-right:0}
+.wide .panel[data-side="left"] .lettering{grid-column:1;grid-row:1}
+.wide .serviceAction{flex:0 1 auto;gap:20px;width:100%;max-width:560px;justify-content:space-between;padding:10px 0}
+.wide .serviceTitle{font-size:clamp(36px,4.9vw,78px);line-height:1.05;max-width:12ch;text-shadow:2px 2px #fff7dfb5,4px 4px var(--tone-dark)}
+.wide .bubble{max-width:24ch;font-size:clamp(20px,2vw,32px);padding:13px 21px;align-self:flex-start}
+.wide .bubble:after{display:none}
+.wide .reaction{font:400 italic clamp(26px,3.3vw,52px)/1 var(--comic-title);color:#a32235;border-radius:45% 48% 40% 48%;transform:rotate(-6deg)}
+.wide .openMark{width:44px;height:44px;font-size:32px}
+.wide .panel[data-scene="home"] .lettering{justify-content:center;align-items:center;text-align:center}
+.wide .panel[data-scene="home"] .narration{font:400 clamp(32px,4vw,64px)/1.1 var(--comic-title);text-transform:uppercase;max-width:none}
+.wide .panel[data-scene="home"] .bubble{align-self:center;max-width:19ch}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ending{margin-top:5px}.ending h2{word-spacing:.06em}
+/* Details are actual native dialogs, rather than image-map hotspots. */
+.details{padding:0}.detailHead{position:relative;padding:26px 64px 22px 25px;background:#f8d34f;border-bottom:3px solid #25242a;background-image:radial-gradient(circle at 1px 1px,#25242a20 .7px,transparent 1px);background-size:6px 6px}.detailHead h2{margin:6px 0 0}.detailBody{padding:20px 25px 26px}.detailBody>p{margin:0 0 14px}.detailBody h3{font:700 20px/1.2 var(--comic-letter);text-transform:uppercase;margin:15px 0 5px}.prep{border-left:4px solid #ad2436;padding:10px 14px;background:#f1e5c9}.prep p{margin:4px 0 0;font-size:15px}.detailLink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-top:18px;box-shadow:3px 3px 0 #25242a}.detailLink:hover{background:#ffe88c}
+.panel[data-entered="true"] .bubble{animation:letterIn .28s ease-out both}
+@keyframes letterIn{from{opacity:.4;scale:.96}to{opacity:1;scale:1}}
+@media(max-width:1100px){.pair .lettering{gap:8px;flex-wrap:wrap;min-height:94px}.pair .serviceAction{flex-basis:100%}.pair .bubble{font-size:18px;max-width:24ch;padding:7px 12px}.pair .narration{max-width:23ch}.pair .illustration{aspect-ratio:1.55}.pair .lettering .serviceTitle{font-size:clamp(24px,3vw,36px)}}
+@media(max-width:900px){.comic{padding:66px 3.5% 24px}.mast{grid-template-columns:1fr;gap:8px;padding:14px}.issue{flex-direction:row;justify-content:space-between;align-items:center;gap:8px}.issue b{font-size:14px}.teaser{display:none}.mast h1{white-space:normal;font-size:clamp(34px,7.4vw,65px)}.ending{flex-wrap:wrap}.wide .lettering{padding:20px;gap:12px}.wide .serviceTitle{font-size:clamp(30px,5.5vw,58px)}}
+@media(max-width:650px){.comic{padding-inline:10px}.mast{box-shadow:3px 3px 0 var(--comic-ink)}.mast h1{white-space:normal;font-size:clamp(31px,9vw,52px);line-height:1.15}.mast h1 span,.mast h1 strong{display:inline-block}.issue span,.present{font-size:10px}.readHint{text-align:left;font-size:12px}.story{padding:2px;gap:4px}.pair,.pair[data-row],.wide{grid-template-columns:1fr}.pair .panel:first-child,.pair .panel:last-child,.pair .panel:first-child .panelInner,.pair .panel:last-child .panelInner{margin:0;clip-path:none}.pair .panel:first-child .lettering,.pair .panel:last-child .lettering{padding:10px 13px}.panelInner,.wide .panelInner{display:flex;flex-direction:column}.pair .illustration,.wide .illustration{aspect-ratio:var(--art-ratio);flex:0 0 auto;border:0!important}.wide .panel[data-side="right"] .lettering,.wide .lettering,.panel .lettering{border-top:2px solid var(--ink);padding:12px 13px;gap:9px;flex-wrap:wrap;min-height:0}.wide .panel[data-side="right"] .lettering,.wide .lettering{display:flex;flex-direction:column;align-items:stretch}.wide .serviceTitle,.serviceTitle{font-size:clamp(27px,7.5vw,42px);max-width:none}.wide .serviceAction{max-width:none}.wide .bubble,.bubble{max-width:24ch;font-size:21px;padding:9px 14px}.openMark{width:38px;height:38px}.officeBoard{left:60%;top:23%;width:34%}.sceneBubble{font-size:18px;max-width:12ch;padding:7px 10px}.ending{flex-direction:column;align-items:stretch;padding:20px}.ending h2{font-size:clamp(34px,9vw,55px)}.cta{white-space:normal}.note{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.serviceAction,.panel[data-entered="true"] .bubble{transition:none;animation:none}}
+
+/* EDITION 05 — compact, connected graphic-novel pacing */
+.story{padding:3px;gap:3px;--gutter:3px;--slant:clamp(12px,1.5vw,24px)}
+.story .panel{padding:2px}
+.story .panelInner{min-height:0}
+.story .pair .illustration{height:clamp(245px,24vw,390px);aspect-ratio:auto;flex:0 0 auto}
+.story .pair .sceneArt{object-position:50% 40%}
+.story .pair [data-scene="office"] .sceneArt{object-position:50% 25%}
+.story .pair [data-scene="flight"] .sceneArt{object-position:50% 58%}
+.story .pair [data-scene="insurance"] .sceneArt{object-position:50% 48%}
+.story .pair [data-scene="support"] .sceneArt{object-position:50% 24%}
+.story .pair [data-scene="cruise"] .sceneArt{object-position:50% 35%}
+.story .pair .lettering{min-height:56px;padding-block:5px;gap:8px;flex-wrap:nowrap;flex:1 0 auto}
+.story .pair .panel[data-side="left"] .lettering{justify-content:flex-start}
+.story .pair .panel[data-side="right"] .lettering{justify-content:flex-start}
+.story .pair .serviceAction{width:auto;flex:0 1 auto;min-height:44px;gap:clamp(9px,1.3vw,20px);justify-content:flex-start;padding:4px 0}
+.story .pair .panel[data-side="right"] .serviceAction{flex-direction:row;text-align:right}
+.story .pair .serviceTitle{font-size:clamp(22px,2.2vw,35px);line-height:1.08;letter-spacing:0;text-shadow:1px 1px #fff7df9c}
+.story .openMark{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;background:var(--comic-paper);color:var(--ink);border:1.5px solid var(--ink);width:auto;height:auto;min-height:32px;padding:6px 10px;font:700 14px/1 var(--comic-letter);box-shadow:2px 2px 0 var(--ink);transform:skew(-5deg)}
+.story .openMark span{font:700 17px/1 Arial,sans-serif}
+.story .serviceAction:hover .openMark,.story .serviceAction:focus-visible .openMark{background:var(--ink);color:var(--comic-paper);transform:skew(-5deg) translateY(-1px)}
+.story .serviceAction:focus-visible{outline:2px dashed var(--ink)!important;outline-offset:2px!important}
+.story .pair .narration{font-size:clamp(15px,1.3vw,20px);max-width:15ch}
+.story .plotCaption{position:absolute;bottom:10px;left:10px;z-index:2;margin:0;padding:5px 9px;background:var(--comic-paper);border:1.5px solid var(--ink);font:700 clamp(14px,1.15vw,18px)/1.2 var(--comic-letter)}
+.story .pair .sceneBubble{font-size:clamp(16px,1.45vw,23px);padding:8px 12px;max-width:17ch;box-shadow:2px 2px #25242a33}
+.story .pair [data-scene="office"] .sceneBubble{right:7%;bottom:5%;max-width:17ch}
+.story .pair [data-scene="support"] .sceneBubble{left:8%;max-width:12ch}
+/* Keep the logo at its original position relative to the image, not the cropped container. */
+.story .pair [data-scene="office"] .illustration{container-type:inline-size}
+.story .pair [data-scene="office"] .officeBoard{left:61%;top:calc(25% - 1.5cqw);width:33%;padding:1.7% 1%}
+/* Full-width story beats: artwork-led compositions with a compact editorial finish. */
+.story .wide .panelInner,.story .wide .panel[data-side="left"] .panelInner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:0}
+.story .wide .panel[data-side="left"] .panelInner{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.story .wide .illustration{height:clamp(250px,27vw,430px);aspect-ratio:auto;border:0!important}
+.story .wide .sceneArt{object-position:50% 40%}
+.story .wide [data-scene="visa"] .sceneArt{object-position:50% 44%}
+.story .wide [data-scene="stays"] .sceneArt{object-position:50% 37%}
+.story .wide [data-scene="forex"] .sceneArt{object-position:50% 44%}
+.story .wide [data-scene="home"] .sceneArt{object-position:50% 28%}
+.story .wide .panel[data-side="right"] .lettering,.story .wide .lettering{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:clamp(15px,2.3vw,34px);border:0;isolation:isolate;overflow:visible;min-width:0}
+.story .wide .lettering:before{content:'';position:absolute;top:0;bottom:0;left:-19px;width:20px;background:var(--tone);clip-path:polygon(100% 0,100% 100%,0 100%);z-index:-1}
+.story .wide [data-side="left"] .lettering:before{left:auto;right:-19px;clip-path:polygon(0 0,100% 0,0 100%)}
+.story .wide .serviceAction{order:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;padding:0;width:fit-content;max-width:100%;min-height:44px}
+.story .wide .serviceTitle{font-size:clamp(32px,3.7vw,58px);line-height:1.02;max-width:100%;text-shadow:1.5px 1.5px #fff7df,3px 3px var(--tone-dark)}
+.story .wide .openMark{order:2;min-height:36px;padding:7px 13px;font-size:16px}
+.story .wideNote{order:1;margin:0;font:700 clamp(15px,1.25vw,19px)/1.25 var(--comic-letter);max-width:27ch;color:var(--ink)}
+.story .wide .bubble{order:0;font-size:clamp(18px,1.65vw,25px);padding:8px 14px;max-width:23ch}
+.story .wide .reaction{font-size:clamp(25px,2.7vw,40px);color:#a32235}
+.story .wide [data-scene="home"] .lettering{align-items:center;justify-content:center;text-align:center}
+.story .wide [data-scene="home"] .narration{font-size:clamp(32px,3.8vw,58px)}
+.story .wide [data-scene="home"] .bubble{align-self:center;max-width:22ch}
+@media(max-width:1100px) and (min-width:651px){
+ .story .pair .lettering{min-height:64px;flex-wrap:wrap}
+ .story .pair .serviceAction{flex-wrap:wrap;gap:5px 9px}
+ .story .pair .serviceTitle{font-size:clamp(20px,2.7vw,31px)}
+ .story .openMark{min-height:30px;padding:5px 7px;font-size:13px}
+ .story .wide .serviceTitle{font-size:clamp(28px,4.3vw,48px)}
+ .story .wide .lettering{gap:7px}
+}
+@media(max-width:650px){
+ .story .pair .illustration,.story .wide .illustration{height:auto;aspect-ratio:var(--art-ratio);flex:0 0 auto}
+ .story .pair [data-scene] .sceneArt,.story .wide [data-scene] .sceneArt{object-position:center}
+ .story .wide .panelInner,.story .wide .panel[data-side="left"] .panelInner{display:flex;flex-direction:column}
+ .story .wide .lettering:before{display:none}
+ .story .wide .panel[data-side="right"] .lettering,.story .wide .lettering,.story .pair .lettering{padding:10px 12px;gap:8px;border-top:2px solid var(--ink);min-height:0}
+ .story .pair .serviceAction,.story .pair .panel[data-side="right"] .serviceAction,.story .wide .serviceAction{width:100%;max-width:none;display:flex;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;gap:8px}
+ .story .pair .serviceTitle,.story .wide .serviceTitle{font-size:clamp(22px,6vw,34px);max-width:75%;line-height:1.1}
+ .story .wide .bubble{align-self:flex-start}
+ .story .wideNote{font-size:15px;flex-basis:100%;order:3}.story .wide .serviceAction{flex-wrap:wrap}
+ .story .pair [data-scene="office"] .officeBoard{top:23%;left:61%;width:33%}
+ .story .wide [data-scene="home"] .lettering{align-items:center}
+}
+@media(prefers-reduced-motion:reduce){.story .openMark{transition:none}}
+
+/* EDITION 06 — OFFICE SCENE */
+
+.story .pair [data-scene="office"] .illustration {
+    container-type: size;
+    --office-art-width: max(100cqw, 133.0065cqh);
+    --office-art-height: max(100cqh, 75.1843cqw);
+}
+
+.story .pair [data-scene="office"] .sceneArt {
+    object-position: 50% 25%;
+}
+
+/* Illustrated signboard using the original brand logo */
+
+.story .pair [data-scene="office"] .officeBoard {
+    left: calc(50% + var(--office-art-width) * .279);
+    top: calc(25% + var(--office-art-height) * .044);
+    width: calc(var(--office-art-width) * .33);
+    padding: 1.8% 1.2%;
+    box-sizing: border-box;
+    background: #efdaa8;
+    border: 1px solid #ae8852;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    box-shadow:
+        inset 0 0 9px #ac784744,
+        2px 3px 0 #152f36;
+    overflow: hidden;
+}
+
+.story .pair [data-scene="office"] .officeBoard img {
+    mix-blend-mode: multiply;
+    filter: saturate(.9) contrast(1.12);
+}
+
+.story .pair [data-scene="office"] .officeBoard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+        #644b2b55 .5px,
+        transparent .8px
+    );
+    background-size: 3px 3px;
+    opacity: .32;
+}
+
+/* Natural comic speech bubble */
+
+.story .pair [data-scene="office"] .sceneBubble {
+    top: auto;
+    bottom: 10%;
+    right: max(8%, 30px);
+    width: max-content;
+    max-width: 36%;
+    box-sizing: border-box;
+    padding: 12px 17px;
+    font-size: clamp(15px, 1.4vw, 23px);
+    line-height: 1.12;
+    background: #fff9e9;
+    border: 2px solid #242424;
+    border-radius: 48% 46% 44% 45%;
+    transform: none;
+    box-shadow: 2px 3px 0 #24242433;
+}
+
+/* Speech tail directed towards the couple */
+
+.story .pair [data-scene="office"] .sceneBubble::before,
+.story .pair [data-scene="office"] .sceneBubble::after {
+    content: "";
+    position: absolute;
+    top: 34%;
+    bottom: auto;
+    border: 0;
+    transform: none;
+    clip-path: polygon(0 0, 100% 25%, 100% 100%);
+}
+
+.story .pair [data-scene="office"] .sceneBubble::before {
+    left: -17px;
+    width: 20px;
+    height: 21px;
+    background: #242424;
+}
+
+.story .pair [data-scene="office"] .sceneBubble::after {
+    left: -12px;
+    width: 17px;
+    height: 16px;
+    background: #fff9e9;
+    z-index: 1;
+}
+
+.story .pair [data-scene="office"] .narration {
+    max-width: none;
+    width: 100%;
+    font-size: clamp(16px, 1.35vw, 21px);
+}
+
+@media (max-width: 650px) {
+    .story .pair [data-scene="office"] .sceneBubble {
+        right: 7%;
+        bottom: 9%;
+        max-width: 39%;
+        padding: 9px 11px;
+        font-size: 16px;
+    }
+}
+
+/* EDITION 07 — OFFICE EXTERIOR */
+
+.story .pair [data-scene="office"] .illustration {
+    isolation: isolate;
+}
+
+.story .pair [data-scene="office"] .sceneArt {
+    object-fit: cover;
+    object-position: center top;
+}
+
+.shopfrontLogo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    filter: saturate(.94) contrast(1.06);
+    z-index: 1;
+}
+
+/* Keep the speech bubble away from the shop sign. */
+
+.story .pair [data-scene="office"] .sceneBubble {
+    top: auto;
+    bottom: 9%;
+    right: 7%;
+    max-width: 34%;
+    padding: 11px 15px;
+    font-size: clamp(16px, 1.4vw, 23px);
+    line-height: 1.12;
+    transform: none;
+    z-index: 3;
+}
+
+.story .pair [data-scene="office"] .narration {
+    width: auto;
+    max-width: none;
+    white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+    .story .pair [data-scene="office"] .sceneBubble {
+        right: 7%;
+        bottom: 9%;
+        max-width: 38%;
+        font-size: 15px;
+        padding: 8px 10px;
+    }
+}
+
+/* EDITION 08 — PREMIUM VISA SCENE */
+
+.story .wide [data-scene="visa"] .illustration {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1405 / 684;
+    align-self: center;
+}
+
+.story .wide [data-scene="visa"] .sceneArt {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.story .wide [data-scene="visa"] .lettering {
+    justify-content: center;
+}
+
+.story .wide [data-scene="visa"] .bubble {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .story .wide [data-scene="visa"] .illustration {
+        height: auto;
+        aspect-ratio: 1405 / 684;
+    }
+}
+
+/* EDITION 09 — PREMIUM FLIGHTS */
+
+.story .pair [data-scene="flight"] .sceneArt {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+/* EDITION 10 — PREMIUM AIRPORT TRANSFERS */
+
+.story .pair [data-scene="transfer"] .sceneArt {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* EDITION 11 — PREMIUM LUXURY STAYS */
+
+.story .wide [data-scene="stays"] .illustration {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--art-ratio);
+    align-self: center;
+}
+
+.story .wide [data-scene="stays"] .sceneArt {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* EDITION 12 — PREMIUM SIGHTSEEING */
+
+.story .pair [data-scene="explore"] .sceneArt {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+}
+
+/* EDITION 13 — PREMIUM CUSTOMER SUPPORT */
+
+.story .pair [data-scene="support"] .sceneArt {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.story .pair [data-scene="support"] .illustration {
+    background: #242424;
+}
+
+.story .pair [data-scene="support"] .sceneBubble {
+    display: none;
+}
+
+/* EDITION 14 — PREMIUM FOREX */
+
+.story .wide [data-scene="forex"] .illustration {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1755 / 896;
+    align-self: center;
+}
+
+.story .wide [data-scene="forex"] .sceneArt {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* EDITION 15 — PREMIUM TRAVEL INSURANCE */
+
+.story .pair [data-scene="insurance"] .sceneArt {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.story .pair [data-scene="insurance"] .illustration {
+    background: #242424;
+}
+
+/* EDITION 16 — PREMIUM LUXURY CRUISES */
+
+.story .pair [data-scene="cruise"] .sceneArt {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* EDITION 17 — PREMIUM BACK HOME */
+
+.story .wide [data-scene="home"] .illustration {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1755 / 896;
+    align-self: center;
+}
+
+.story .wide [data-scene="home"] .sceneArt {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* EDITION 18 — COMIC LAYOUT SWAPS */
+
+.story {
+    container-type: inline-size;
+    gap: 4px;
+    padding: 3px;
+    --gutter: 4px;
+    --slant: 14px;
+}
+
+/* Compact, artwork-first service lettering */
+
+.story .comicRow.pair .panel[data-scene] .lettering {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    min-height: 58px;
+    gap: 5px;
+    padding: 7px 14px;
+    flex: 1 0 auto;
+}
+
+.story .comicRow.pair .panel[data-scene] .serviceAction {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    min-height: 44px;
+    gap: 5px 12px;
+    padding: 0;
+    text-align: left;
+}
+
+.story .comicRow.pair .panel[data-scene] .serviceTitle {
+    font-size: clamp(19px,1.95vw,32px);
+    line-height: 1.1;
+    max-width: none;
+    overflow-wrap: normal;
+}
+
+.story .comicRow.pair .openMark {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 14px;
+    min-height: 32px;
+    padding: 6px 9px;
+}
+
+.story .comicRow.pair .wideNote {
+    grid-column: 1;
+    grid-row: 2;
+    font: 700 clamp(13px,1.1vw,17px)/1.2 var(--comic-letter);
+    margin: 0;
+    max-width: none;
+}
+
+.story .comicRow.pair .lettering > .bubble {
+    font-size: clamp(14px,1.15vw,18px);
+    padding: 5px 10px;
+    max-width: 100%;
+    align-self: flex-start;
+}
+
+.story .comicRow.pair .lettering > .bubble:after {
+    display: none;
+}
+
+.story .comicRow.pair .narration {
+    max-width: none;
+    font-size: clamp(16px,1.4vw,22px);
+}
+
+@media (min-width: 851px) {
+
+    /* Row 1: Opening + featured Custom Holidays */
+    .story .comicRow.pair[data-row="0"] {
+        grid-template-columns: minmax(0,40fr) minmax(0,60fr);
+        --scene-height: clamp(230px,25cqw,400px);
+    }
+
+    /* Row 2: Compact visa + larger Flights */
+    .story .comicRow.pair[data-row="1"] {
+        grid-template-columns: minmax(0,32fr) minmax(0,68fr);
+        --scene-height: clamp(250px,28cqw,448px);
+    }
+
+    /* Row 3: Smaller transfer + premium Stays */
+    .story .comicRow.pair[data-row="2"] {
+        grid-template-columns: minmax(0,38fr) minmax(0,62fr);
+        --scene-height: clamp(230px,25cqw,400px);
+    }
+
+    /* Row 4: Featured Sightseeing + Support */
+    .story .comicRow.pair[data-row="3"] {
+        grid-template-columns: minmax(0,65fr) minmax(0,35fr);
+        --scene-height: clamp(250px,28cqw,448px);
+    }
+
+    /* Row 5: Forex + Insurance */
+    .story .comicRow.pair[data-row="4"] {
+        grid-template-columns: minmax(0,48fr) minmax(0,52fr);
+        --scene-height: clamp(210px,23cqw,368px);
+    }
+
+    /* Row 6: Luxury cruise + compact return home */
+    .story .comicRow.pair[data-row="5"] {
+        grid-template-columns: minmax(0,63fr) minmax(0,37fr);
+        --scene-height: clamp(240px,26cqw,416px);
+    }
+
+    .story .comicRow.pair .panel[data-scene] .illustration {
+        width: 100%;
+        height: var(--scene-height);
+        aspect-ratio: auto;
+        flex: 0 0 auto;
+        align-self: stretch;
+    }
+
+    .story .comicRow.pair .panel[data-scene] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    /* Alternate straight and diagonal comic dividers. */
+    .story .comicRow.pair:not([data-row="0"]):not([data-row="2"]) .panel,
+    .story .comicRow.pair:not([data-row="0"]):not([data-row="2"]) .panelInner {
+        clip-path: none;
+        margin-left: 0;
+    }
+
+    .story .comicRow.pair[data-row="0"] .panel:first-child .lettering,
+    .story .comicRow.pair[data-row="2"] .panel:first-child .lettering {
+        padding-right: 28px;
+    }
+
+    /* Protect illustrations containing important documents
+       and embedded dialogue from aggressive cropping. */
+    .story .comicRow.pair .panel[data-scene="visa"] .sceneArt,
+    .story .comicRow.pair .panel[data-scene="support"] .sceneArt,
+    .story .comicRow.pair .panel[data-scene="insurance"] .sceneArt,
+    .story .comicRow.pair .panel[data-scene="home"] .sceneArt {
+        object-fit: contain;
+    }
+
+    .story .comicRow.pair .panel[data-scene="flight"] .sceneArt {
+        object-position: center 52%;
+    }
+
+    .story .comicRow.pair .panel[data-scene="office"] .sceneArt {
+        object-position: center 30%;
+    }
+}
+
+/* Keep smaller screens readable and preserve full artwork. */
+@media (max-width: 850px) {
+
+    .story .comicRow.pair[data-row] {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .story .comicRow.pair .panel,
+    .story .comicRow.pair .panelInner {
+        clip-path: none;
+        margin-left: 0;
+    }
+
+    .story .comicRow.pair .panel[data-scene] .illustration {
+        width: 100%;
+        height: auto;
+        aspect-ratio: var(--art-ratio);
+        flex: 0 0 auto;
+    }
+
+    .story .comicRow.pair .panel[data-scene] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .story .comicRow.pair .panel[data-scene] .serviceTitle {
+        font-size: clamp(20px,5vw,32px);
+    }
+}
+
+/* EDITION 19 — ADAPTIVE COMIC PANELS */
+
+@media (min-width: 851px) {
+
+    .story .comicRow.pair[data-row="1"] {
+        grid-template-columns:
+            minmax(0,0.504292fr)
+            minmax(0,0.495708fr);
+        --scene-height:
+            calc(27.89840cqw - 3.36713px);
+    }
+
+    .story .comicRow.pair[data-row="1"] .panel,
+    .story .comicRow.pair[data-row="1"] .panelInner {
+        clip-path: none;
+        margin-left: 0;
+    }
+
+    .story .comicRow.pair[data-row="1"] .panel[data-scene] .illustration {
+        width: 100%;
+        height: var(--scene-height);
+        aspect-ratio: auto;
+        flex: 0 0 auto;
+        align-self: stretch;
+        overflow: hidden;
+    }
+
+    .story .comicRow.pair[data-row="1"] .panel[data-scene] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .story .comicRow.pair[data-row="1"] .panel[data-scene="flight"] .illustration {
+        height: auto;
+        aspect-ratio: var(--art-ratio);
+        background: var(--tone);
+    }
+
+    .story .comicRow.pair[data-row="1"] .panel[data-scene="flight"] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .story .comicRow.pair[data-row="1"] .panel[data-scene] .lettering {
+        padding: 7px 14px;
+        min-height: 58px;
+    }
+
+
+    .story .comicRow.pair[data-row="2"] {
+        grid-template-columns:
+            minmax(0,0.412836fr)
+            minmax(0,0.587164fr);
+        --scene-height:
+            calc(23.23435cqw - 3.18057px);
+    }
+
+    .story .comicRow.pair[data-row="2"] .panel,
+    .story .comicRow.pair[data-row="2"] .panelInner {
+        clip-path: none;
+        margin-left: 0;
+    }
+
+    .story .comicRow.pair[data-row="2"] .panel[data-scene] .illustration {
+        width: 100%;
+        height: var(--scene-height);
+        aspect-ratio: auto;
+        flex: 0 0 auto;
+        align-self: stretch;
+        overflow: hidden;
+    }
+
+    .story .comicRow.pair[data-row="2"] .panel[data-scene] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .story .comicRow.pair[data-row="2"] .panel[data-scene="transfer"] .illustration {
+        height: auto;
+        aspect-ratio: var(--art-ratio);
+        background: var(--tone);
+    }
+
+    .story .comicRow.pair[data-row="2"] .panel[data-scene="transfer"] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .story .comicRow.pair[data-row="2"] .panel[data-scene] .lettering {
+        padding: 7px 14px;
+        min-height: 58px;
+    }
+
+
+    .story .comicRow.pair[data-row="3"] {
+        grid-template-columns:
+            minmax(0,0.519874fr)
+            minmax(0,0.480126fr);
+        --scene-height:
+            calc(24.00630cqw - 2.96025px);
+    }
+
+    .story .comicRow.pair[data-row="3"] .panel,
+    .story .comicRow.pair[data-row="3"] .panelInner {
+        clip-path: none;
+        margin-left: 0;
+    }
+
+    .story .comicRow.pair[data-row="3"] .panel[data-scene] .illustration {
+        width: 100%;
+        height: var(--scene-height);
+        aspect-ratio: auto;
+        flex: 0 0 auto;
+        align-self: stretch;
+        overflow: hidden;
+    }
+
+    .story .comicRow.pair[data-row="3"] .panel[data-scene] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .story .comicRow.pair[data-row="3"] .panel[data-scene="support"] .illustration {
+        height: auto;
+        aspect-ratio: var(--art-ratio);
+        background: var(--tone);
+    }
+
+    .story .comicRow.pair[data-row="3"] .panel[data-scene="support"] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .story .comicRow.pair[data-row="3"] .panel[data-scene] .lettering {
+        padding: 7px 14px;
+        min-height: 58px;
+    }
+
+
+    .story .comicRow.pair[data-row="4"] {
+        grid-template-columns:
+            minmax(0,0.493534fr)
+            minmax(0,0.506466fr);
+        --scene-height:
+            calc(28.63292cqw - 3.40671px);
+    }
+
+    .story .comicRow.pair[data-row="4"] .panel,
+    .story .comicRow.pair[data-row="4"] .panelInner {
+        clip-path: none;
+        margin-left: 0;
+    }
+
+    .story .comicRow.pair[data-row="4"] .panel[data-scene] .illustration {
+        width: 100%;
+        height: var(--scene-height);
+        aspect-ratio: auto;
+        flex: 0 0 auto;
+        align-self: stretch;
+        overflow: hidden;
+    }
+
+    .story .comicRow.pair[data-row="4"] .panel[data-scene] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .story .comicRow.pair[data-row="4"] .panel[data-scene="insurance"] .illustration {
+        height: auto;
+        aspect-ratio: var(--art-ratio);
+        background: var(--tone);
+    }
+
+    .story .comicRow.pair[data-row="4"] .panel[data-scene="insurance"] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .story .comicRow.pair[data-row="4"] .panel[data-scene] .lettering {
+        padding: 7px 14px;
+        min-height: 58px;
+    }
+
+
+    .story .comicRow.pair[data-row="5"] {
+        grid-template-columns:
+            minmax(0,0.549451fr)
+            minmax(0,0.450549fr);
+        --scene-height:
+            calc(23.00241cqw - 2.96226px);
+    }
+
+    .story .comicRow.pair[data-row="5"] .panel,
+    .story .comicRow.pair[data-row="5"] .panelInner {
+        clip-path: none;
+        margin-left: 0;
+    }
+
+    .story .comicRow.pair[data-row="5"] .panel[data-scene] .illustration {
+        width: 100%;
+        height: var(--scene-height);
+        aspect-ratio: auto;
+        flex: 0 0 auto;
+        align-self: stretch;
+        overflow: hidden;
+    }
+
+    .story .comicRow.pair[data-row="5"] .panel[data-scene] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .story .comicRow.pair[data-row="5"] .panel[data-scene="home"] .illustration {
+        height: auto;
+        aspect-ratio: var(--art-ratio);
+        background: var(--tone);
+    }
+
+    .story .comicRow.pair[data-row="5"] .panel[data-scene="home"] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .story .comicRow.pair[data-row="5"] .panel[data-scene] .lettering {
+        padding: 7px 14px;
+        min-height: 58px;
+    }
+
+
+    /* Keep the visa approval letter visible. */
+    .story .comicRow.pair[data-row="1"]
+    .panel[data-scene="visa"] .sceneArt {
+        object-position: 58% center;
+    }
+
+    /* Preserve the resort atmosphere. */
+    .story .comicRow.pair[data-row="2"]
+    .panel[data-scene="stays"] .sceneArt {
+        object-position: center 42%;
+    }
+
+    .story .comicRow.pair[data-row="3"]
+    .panel[data-scene="explore"] .sceneArt {
+        object-position: center 40%;
+    }
+
+    .story .comicRow.pair[data-row="5"]
+    .panel[data-scene="cruise"] .sceneArt {
+        object-position: center 42%;
+    }
+}
+
+@media (max-width: 850px) {
+    .story .comicRow.pair .panel[data-scene] .illustration {
+        width: 100%;
+        height: auto;
+        aspect-ratio: var(--art-ratio);
+        flex: 0 0 auto;
+    }
+
+    .story .comicRow.pair .panel[data-scene] .sceneArt {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+}
+
+/* Compact service lettering */
+.story .wideNote {
+    display: none !important;
+}
+
+/* Stays — integrated comic dialogue */
+.story .comicRow.pair .panel[data-scene="stays"] .sceneBubble {
+    position: absolute;
+    top: 43%;
+    right: 6%;
+    left: auto;
+    bottom: auto;
+    max-width: 16ch;
+    padding: 10px 16px;
+    font-size: clamp(16px,1.5vw,24px);
+    transform: rotate(-3deg);
+}
+
+.story .comicRow.pair .panel[data-scene="stays"] .sceneBubble:after {
+    top: 55%;
+    left: -8px;
+    bottom: auto;
+    transform: rotate(135deg);
+}
+
+/* Forex — integrated comic dialogue */
+.story .comicRow.pair .panel[data-scene="forex"] .sceneBubble {
+    top: 29%;
+    left: 34%;
+    right: auto;
+    bottom: auto;
+    max-width: 25%;
+    padding: 8px 12px;
+    font-size: clamp(15px,1.4vw,23px);
+    transform: rotate(-3deg);
+}
+
+.story .comicRow.pair .panel[data-scene="forex"] .sceneBubble:after {
+    top: 35%;
+    left: -8px;
+    bottom: auto;
+    border: 0;
+    border-left: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    transform: rotate(45deg);
+}
+
+/* Cruise — natural dialogue placement */
+.story .comicRow.pair .panel[data-scene="cruise"] .sceneBubble {
+    top: 17%;
+    left: 42%;
+    right: auto;
+    bottom: auto;
+    max-width: 25%;
+    padding: 8px 14px;
+    font-size: clamp(15px,1.4vw,23px);
+    transform: rotate(-3deg);
+}
+
+/* Back Home — bittersweet ending */
+.story .comicRow.pair .panel[data-scene="home"] .sceneBubble {
+    top: auto;
+    right: 4%;
+    bottom: 16%;
+    left: auto;
+    max-width: 25%;
+    padding: 8px 12px;
+    font-size: clamp(15px,1.3vw,21px);
+    transform: rotate(3deg);
+}
+
+.story .comicRow.pair .panel[data-scene="home"] .sceneBubble:after {
+    top: 40%;
+    left: -8px;
+    bottom: auto;
+    border: 0;
+    border-left: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    transform: rotate(45deg);
+}
+
+/* Back Home — remove additional dialogue */
+.story .panel[data-scene="home"] .bubble {
+    display: none !important;
+}
+
+/* Office — illustrated signboard finish */
+.story .panel[data-scene="office"] .shopfrontLogo {
+    mix-blend-mode: multiply;
+    opacity: .90;
+    filter: saturate(.84) contrast(.94) blur(.25px);
+}
+
+/* Integrated office signage */
+.story .panel[data-scene="office"] .shopfrontLogo {
+    display: none !important;
+}
+
+
+/* SERVICE SPOTLIGHT STANDARD */
+
+.comic.spotlight {
+    min-height: 100svh;
+    padding: 0 !important;
+    background: #237671 !important;
+}
+
+/* Replace the visible comic backdrop with Candy artwork. */
+.comic .dialog::backdrop {
+    background:
+        url('/images/candy/journeys-doodles.svg')
+        center top / 1000px 700px repeat,
+        #237671 !important;
+    backdrop-filter: none !important;
+    opacity: 1 !important;
+}
+
+/* Retain the existing card and its typography. */
+.comic .dialog {
+    max-height: calc(100svh - 48px);
+    overflow-y: auto;
+}
+
+
+/* CANDY — TRUE IN-PLACE SERVICE MODAL */
+
+.comic.liveServicePortal {
+    display: contents !important;
+}
+
+.comic.liveServicePortal .dialog:not([open]) {
+    display: none !important;
+}
+
+.comic .dialog::backdrop,
+.comic.liveServicePortal .dialog::backdrop {
+    background: rgba(10,25,25,.85) !important;
+    background-image: none !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+.comic .dialog {
+    max-height: calc(100svh - 48px);
+    overflow-y: auto;
+}

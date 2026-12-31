@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /team
+Disallow: /api/
+Disallow: /itinerary/
+Disallow: /candy-preview
+Disallow: /our-story/preview
+Disallow: /plan/atelier
+
+Sitemap: https://www.madrastrails.in/sitemap.xml

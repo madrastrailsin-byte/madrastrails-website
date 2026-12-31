@@ -1,0 +1,36 @@
+diff --git a/build/three.module.js b/build/three.module.js
+--- a/build/three.module.js
++++ b/build/three.module.js
+@@ -16416 +16416 @@
+-		let programCache, materials, renderLists, renderStates, clipping, shadowMap;
++		let programCache, materials, renderLists, renderStates, clipping, shadowMap, dfgLUT;
+@@ -17073,0 +17074 @@
++			dfgLUT?.dispose();
+@@ -18697 +18698,2 @@
+-				m_uniforms.dfgLUT.value = getDFGLUT();
++				// Keep WebGL disposal listeners local to this renderer.
++				m_uniforms.dfgLUT.value = dfgLUT ??= getDFGLUT().clone();
+diff --git a/build/three.cjs b/build/three.cjs
+--- a/build/three.cjs
++++ b/build/three.cjs
+@@ -76394 +76394 @@
+-		let programCache, materials, renderLists, renderStates, clipping, shadowMap;
++		let programCache, materials, renderLists, renderStates, clipping, shadowMap, dfgLUT;
+@@ -77051,0 +77052 @@
++			dfgLUT?.dispose();
+@@ -78675 +78676,2 @@
+-				m_uniforms.dfgLUT.value = getDFGLUT();
++				// Keep WebGL disposal listeners local to this renderer.
++				m_uniforms.dfgLUT.value = dfgLUT ??= getDFGLUT().clone();
+diff --git a/src/renderers/WebGLRenderer.js b/src/renderers/WebGLRenderer.js
+--- a/src/renderers/WebGLRenderer.js
++++ b/src/renderers/WebGLRenderer.js
+@@ -422 +422 @@
+-		let programCache, materials, renderLists, renderStates, clipping, shadowMap;
++		let programCache, materials, renderLists, renderStates, clipping, shadowMap, dfgLUT;
+@@ -1079,0 +1080 @@
++			dfgLUT?.dispose();
+@@ -2703 +2704,2 @@
+-				m_uniforms.dfgLUT.value = getDFGLUT();
++				// Keep WebGL disposal listeners local to this renderer.
++				m_uniforms.dfgLUT.value = dfgLUT ??= getDFGLUT().clone();
