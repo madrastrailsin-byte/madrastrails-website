@@ -346,3 +346,8 @@
   }
 }
 /* END CANDY MANI PORTRAIT V4.8 */
+
+/* Phones: a smaller dock so it covers less of the page. */
+@media (max-width: 760px) {
+  .shell[data-candy-mani=true][data-candy-dock-page=true] { right: 8px; scale: .8; transform-origin: bottom right; }
+}

@@ -233,3 +233,7 @@
         translate: 45px 0;
     }
 }
+
+@media (max-width: 760px) {
+  .labels span, .labels strong { font-size: 10.5px; }
+}

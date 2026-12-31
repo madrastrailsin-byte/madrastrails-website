@@ -7,6 +7,7 @@ import localFont from 'next/font/local'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { THEME_SWITCHING_ENABLED } from '@/lib/theme-config'
+import ScrollToTop from './ScrollToTop'
 
 const catamaran = Catamaran({
   variable: '--font-catamaran',
@@ -117,6 +118,7 @@ const initialTheme =
   >
   <body>
     <ThemeProvider initialTheme={initialTheme}>
+  <ScrollToTop />
   {children}
 </ThemeProvider>
     <div data-mani-dock style={{ display: "contents" }}><ManiTravelCompanion /></div>

@@ -12,6 +12,7 @@ import { CandyHeroLogo, CandyHeroCinema, CandyHeroMotionControl } from './CandyH
 import CandyEditorialMotion from './CandyEditorialMotion'
 import CandyFooterContact from './CandyFooterContact'
 import CandyNav from './CandyNav'
+import CandyCarousel from './CandyCarousel'
 import CandyMood from './CandyMood'
 import CandyExpress from './CandyExpress'
 import CandyMotion from './CandyMotion'
@@ -33,9 +34,9 @@ const services = [
 const photoSizes = [
   '(max-width: 760px) 90vw, (max-width: 1720px) 48vw, 820px',
   '(max-width: 760px) 48vw, (max-width: 1720px) 28vw, 480px',
-  '(max-width: 760px) 45vw, (max-width: 1720px) 42vw, 720px',
-  '(max-width: 760px) 45vw, (max-width: 1720px) 42vw, 720px',
-  '(max-width: 760px) 45vw, (max-width: 1720px) 42vw, 720px',
+  '(max-width: 760px) 75vw, (max-width: 1720px) 42vw, 720px',
+  '(max-width: 760px) 75vw, (max-width: 1720px) 42vw, 720px',
+  '(max-width: 760px) 75vw, (max-width: 1720px) 42vw, 720px',
   '(max-width: 760px) 90vw, (max-width: 1720px) 48vw, 800px',
   '(max-width: 760px) 90vw, (max-width: 1720px) 48vw, 800px',
 ]
@@ -148,7 +149,7 @@ export default function CandyPreview() {
       <section className={`${s.places} ${s.surface}`} id="places" data-candy-doodle-surface="true">
         <div className={s.sectionLabel}><span>PICK YOUR PLAYGROUND</span><span>THE WORLD IS CALLING.</span></div>
         <div className={s.placesGrid}>
-          <div className={s.placesCopy}><h2>ENGA<br/><em>POLAM?</em>
+          <div className={s.placesCopy}><h2>ENGA{' '}<br/><em>POLAM?</em>
 <span data-place-bubble="left">EPPO POLAM?</span>
 <span data-place-bubble="right">EPDI POLAM?</span>
 </h2><p data-side="left" data-place-side="left">
@@ -157,10 +158,10 @@ export default function CandyPreview() {
     <p data-side="right" data-place-side="right">
         <strong>A little adventure</strong><br/>or a lot of nothing?
     </p><Link className={s.darkButton} href="/destinations">Discover destinations</Link></div>
-          <div className={s.placeCards}>{[2,3,4].map((p,i)=><Link href={`/destinations?country=${["egypt","indonesia","kenya"][i]}&from=discover`} className={s.placeCard} data-candy-card="" key={p}><Photo index={p}/><div className={s.placeCaption}><span>{['EGYPT','INDONESIA','KENYA'][i]}</span><strong>{['The scenic route','Slow days','Into the wild'][i]}</strong></div></Link>)}
+          <CandyCarousel className={s.placeCards} label="Destination ideas">{[2,3,4].map((p,i)=><Link href={`/destinations?country=${["egypt","indonesia","kenya"][i]}&from=discover`} className={s.placeCard} data-candy-card="" key={p}><Photo index={p}/><div className={s.placeCaption}><span>{['EGYPT','INDONESIA','KENYA'][i]}</span><strong>{['The scenic route','Slow days','Into the wild'][i]}</strong></div></Link>)}
     <Link href="/destinations?country=japan&from=discover" className={s.placeCard} data-candy-card="">
       <div className={s.photo}>
-        <Image src="/images/destinations/japan/japan-mount-fuji-sunrise.webp" alt="JAPAN" fill sizes="(max-width: 760px) 45vw, 18vw"/>
+        <Image src="/images/destinations/japan/japan-mount-fuji-sunrise.webp" alt="JAPAN" fill sizes="(max-width: 760px) 75vw, 18vw"/>
       </div>
       <div className={s.placeCaption}>
         <span>JAPAN</span>
@@ -170,14 +171,14 @@ export default function CandyPreview() {
 
     <Link href="/destinations?country=greece&from=discover" className={s.placeCard} data-candy-card="">
       <div className={s.photo}>
-        <Image src="/images/destinations/greece/greece-mykonos-hero.webp" alt="GREECE" fill sizes="(max-width: 760px) 45vw, 18vw"/>
+        <Image src="/images/destinations/greece/greece-mykonos-hero.webp" alt="GREECE" fill sizes="(max-width: 760px) 75vw, 18vw"/>
       </div>
       <div className={s.placeCaption}>
         <span>GREECE</span>
         <strong>Island time</strong>
       </div>
     </Link>
-    </div>
+    </CandyCarousel>
         </div>
         <div className={s.placeFoot}>LESS ORDINARY <span>MORE EXTRAORDINARY</span></div>
 

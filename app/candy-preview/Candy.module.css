@@ -9108,3 +9108,423 @@
     row-gap: 8px;
   }
 }
+
+
+/* ==========================================================================
+   PHONE LAYOUT
+   Kept last so these phone-only rules win over the earlier section themes.
+   ========================================================================== */
+
+.carouselDots { display: none; }
+
+@media (max-width: 760px) {
+
+  /* ENGA POLAM on one line */
+  .candy.candy.candy .places .placesCopy h2 {
+    font-size: clamp(46px, 15vw, 92px) !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    margin-block: 4px 16px;
+  }
+
+  .candy.candy.candy .places .placesCopy h2 > br { display: none; }
+
+  .candy.candy.candy .places .placesCopy h2 > em {
+    display: inline !important;
+    white-space: nowrap;
+  }
+
+  /* Destination cards: swipeable rail that bleeds to the screen edges */
+  .candy.candy.candy .places .placesGrid { grid-template-columns: minmax(0, 1fr); }
+
+  .candy.candy.candy .places .placeCards {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100vw;
+    max-width: 100vw;
+    margin-top: 8px;
+    margin-inline: calc(50% - 50vw);
+    padding: 6px 13vw 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .candy.candy .placeCards::-webkit-scrollbar { display: none; }
+
+  .candy.candy.candy .places .placeCard:nth-child(n) {
+    flex: 0 0 74vw;
+    max-width: 340px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .candy.candy.candy .places .placeCaption span { font-size: 12px; }
+  .candy.candy.candy .places .placeCaption strong { font-size: 19px; }
+
+  .candy.candy .carouselDots {
+    display: flex;
+    justify-content: center;
+    margin-top: -34px;
+  }
+
+  .candy.candy .carouselDots button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .candy.candy .carouselDots button::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: #153f3c40;
+    transition: width .25s ease, background-color .25s ease;
+  }
+
+  .candy.candy .carouselDots button[aria-current="true"]::before {
+    width: 22px;
+    background: #153f3c;
+  }
+
+  /* Travel mood: compact selector on top, result straight underneath */
+  .candy.candy .moodClub .moodControls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 30rem;
+    margin: 0 auto 14px;
+    padding: 0;
+  }
+
+  .candy.candy .moodClub .moodHeading { grid-column: 1 / -1; }
+  .candy.candy .moodClub .moodHeading h2 { margin-block: 4px 12px; }
+
+  .candy.candy .moodClub .moodControls button {
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 96px;
+    padding: 8px 4px 9px;
+    border-width: 2px;
+    border-radius: 16px;
+    box-shadow: 0 3px 0 #153f3c30;
+    transform: none;
+    text-align: center;
+  }
+
+  .candy.candy .moodClub .moodControls button > :first-child {
+    width: 58px;
+    height: 52px;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .candy.candy .moodClub .moodControls strong {
+    font-size: 15px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .candy.candy .moodClub .moodControls small { display: none; }
+
+  .candy.candy .moodClub .moodControls button[aria-pressed="true"] {
+    outline: 3px solid #153f3c;
+    outline-offset: 0;
+    border-color: #fff3d9;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 #153f3c38;
+  }
+
+  .candy.candy .moodClub .moodResult {
+    gap: 0;
+    padding: 8px 8px 16px;
+    border-radius: 24px;
+    box-shadow: 0 7px 0 #153f3c30;
+  }
+
+  .candy.candy .moodClub .moodPhoto { aspect-ratio: 16 / 9; border-radius: 18px; }
+  .candy.candy .moodClub .moodCopy { padding: 14px 10px 0; text-align: center; }
+  .candy.candy .moodClub .moodCopy h3 { font-size: clamp(28px, 8.4vw, 44px); line-height: 1.02; margin-block: 8px; }
+  .candy.candy .moodClub .moodCopy p { margin: 0; }
+  .candy.candy .moodClub .moodCopy a { margin-top: 14px; }
+
+  /* Holidays: small photo on the left, headline on the right */
+  .candy.candy.candy .holidays .holidayGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    grid-template-areas:
+      "photo kicker"
+      "photo title"
+      "text text"
+      "note note"
+      "browse browse"
+      "pass pass";
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 0;
+    align-items: center;
+  }
+
+  .candy.candy.candy .holidays .holidayCopy { display: contents; }
+
+  .candy.candy.candy .holidays .holidayPhoto {
+    grid-area: photo;
+    align-self: stretch;
+    height: auto;
+    min-height: 210px;
+    padding: 0;
+    border-width: 5px;
+    border-radius: 14px;
+    transform: rotate(-3deg);
+    box-shadow: 0 10px 20px #3c2e2030;
+  }
+
+  .candy.candy.candy .holidays .holidayPhoto .photo { position: absolute; inset: 0; height: 100%; margin: 0; }
+  .candy.candy .holidays .holidayPhoto :is(.holidayCaption, .holidayBadge) { display: none; }
+  .candy.candy.candy .holidays .holidayPhoto img { object-position: 16% 50%; }
+
+  .candy.candy.candy .holidays .holidayCopy > .kicker {
+    grid-area: kicker;
+    align-self: end;
+    justify-self: start;
+    max-width: 100%;
+    margin: 0 0 10px;
+    padding: 7px 9px;
+    font-size: 10.5px;
+    letter-spacing: .1em;
+  }
+
+  .candy.candy.candy .holidays .holidayCopy > h2 {
+    grid-area: title;
+    align-self: start;
+    margin: 0;
+    font-size: clamp(46px, 15vw, 88px);
+    line-height: .94;
+  }
+
+  .candy.candy.candy .holidays .holidayCopy > p {
+    grid-area: text;
+    max-width: none;
+    margin: 24px 0 0;
+    text-align: center;
+  }
+
+  .candy.candy.candy .holidays .holidayEscapeNote {
+    grid-area: note;
+    position: static;
+    margin: 18px 0 0;
+    text-align: center;
+  }
+
+  .candy.candy.candy .holidays .holidayBrowse {
+    grid-area: browse;
+    min-width: 0;
+    align-items: center;
+    gap: 16px !important;
+    margin-block: 20px 8px !important;
+  }
+
+  .candy.candy.candy .holidays .holidayCopy .collectiblePass {
+    grid-area: pass;
+    justify-self: center;
+    width: 100%;
+  }
+
+  /* Holiday types: one swipeable row */
+  .candy.candy.candy .holidays .holidayBrowse .pills {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100vw;
+    max-width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding: 2px 5.4vw 7px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 5.4vw;
+    scrollbar-width: none;
+  }
+
+  .candy.candy .holidayBrowse .pills::-webkit-scrollbar { display: none; }
+
+  .candy.candy.candy .holidays .holidayBrowse .pills > span {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding-inline: 18px;
+    font-size: 13px;
+    scroll-snap-align: start;
+  }
+
+  /* Leave calendar section */
+  .candy.candy .calendar .calendarTop { gap: 18px; }
+
+  .candy.candy .calendar .calendarTop .darkButton {
+    grid-column: 1 / -1;
+    justify-self: center;
+    align-self: center;
+    margin-inline: auto;
+    min-height: 48px;
+    padding-inline: 30px;
+  }
+
+  /* Small print that was under 10px */
+  .candy.candy .leaveApproved small { font-size: 10px; }
+  .candy.candy .sectionLabel,
+  .candy.candy .moodLabel { font-size: 9.5px; letter-spacing: .05em; }
+
+  /* Season cards: quarter, title and ideas stacked so the text has room */
+  .candy.candy.candy .calendar .season {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    padding-inline: 14px;
+  }
+
+  .candy.candy.candy .calendar .season > div { align-self: stretch; margin-inline: 0; }
+  .candy.candy.candy .calendar .season .seasonNo { margin: 4px 0 0; line-height: 1; }
+  .candy.candy.candy .calendar .season strong { margin: 0; font-size: 16px; line-height: 1.2; }
+  .candy.candy.candy .calendar .season small { margin: 0; font-size: 12.5px; line-height: 1.4; }
+
+  /* Footer: left-aligned contact directory */
+  .candy.candy .footer .candyContactGrid.footerCompactGrid { gap: 0 !important; }
+
+  .candy.candy .footer .footerInlineLogo {
+    justify-self: start;
+    max-width: 210px;
+    margin: 0 0 18px;
+  }
+
+  .candy.candy .footer :is(.footerCompactColumn, .footerCompactContact, .footerCompactMiddle) {
+    display: grid;
+    gap: 0;
+    width: 100%;
+  }
+
+  .candy.candy .footer .footerCompactGrid .footerTile {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    column-gap: 14px;
+    min-height: 0;
+    padding: 14px 0 !important;
+    border-top: 1px solid #153f3c1f !important;
+    text-align: left !important;
+  }
+
+  .candy.candy .footer .footerCompactGrid .footerTile > svg {
+    display: block;
+    box-sizing: border-box;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0;
+    padding: 11px;
+    border-radius: 50%;
+    background: #153f3c;
+    color: #fff3db;
+  }
+
+  .candy.candy .footer .footerCompactGrid .footerTile > div {
+    display: grid;
+    gap: 3px !important;
+    justify-items: start;
+    min-width: 0;
+    text-align: left !important;
+  }
+
+  .candy.candy .footer .footerCompactGrid .footerTile small,
+  .candy.candy .footer .footerCompactMiddle .socialBlock p {
+    margin: 0 !important;
+    color: #153f3cb3;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: .14em !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+  }
+
+  .candy.candy .footer .footerCompactGrid .footerTile :is(a, address) {
+    margin: 0;
+    font-size: 16px !important;
+    font-style: normal;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .candy.candy .footer .footerCompactMiddle .socialBlock {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 16px 0 18px !important;
+    border: 0 !important;
+    border-top: 1px solid #153f3c1f !important;
+  }
+
+  .candy.candy .footer .footerCompactMiddle .socialBlock > div {
+    display: grid;
+    gap: 12px;
+    justify-items: start !important;
+    align-items: start !important;
+    width: 100%;
+  }
+
+  .candy.candy .footer .footerCompactMiddle .socialBlock a {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .candy.candy .footer .footerCompactMiddle .socialBlock a svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .candy.candy .footer .footerCompactMiddle .socialBlock div:has(> a) {
+    display: flex;
+    justify-content: flex-start !important;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .candy.candy .footer .footerCompactMiddle .socialBlock div:empty { display: none; }
+
+  .candy.candy .footer .footerLegalBar {
+    justify-items: start;
+    text-align: left;
+    padding-top: 16px;
+  }
+
+  .candy.candy .footer .footerLegalNav {
+    justify-content: flex-start !important;
+    gap: 6px 18px;
+  }
+
+  .candy.candy .footer .footerLegalNav > :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .candy.candy .footer .footerLegalNav > a + a::before { content: none; }
+}
