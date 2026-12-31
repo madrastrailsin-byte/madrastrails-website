@@ -9,16 +9,24 @@ export const socialImage = {
   alt: 'MadrasTrails — Curated journeys for travellers who seek stories, not itineraries.',
 }
 
-export function publicMetadata(path: string, title: string, description: string): Metadata {
+export function publicMetadata(
+  path: string,
+  title: string,
+  description: string,
+  imagePath?: string | null,
+): Metadata {
   const fullTitle = title.includes('MadrasTrails') ? title : `${title} | MadrasTrails`
+  const ogImage = imagePath && imagePath.startsWith('/')
+    ? { url: imagePath, alt: fullTitle }
+    : socialImage
   return {
     title: { absolute: fullTitle },
     description,
     alternates: { canonical: path },
     openGraph: {
       type: 'website', siteName: 'MadrasTrails', locale: 'en_US',
-      url: path, title: fullTitle, description, images: [socialImage],
+      url: path, title: fullTitle, description, images: [ogImage],
     },
-    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [socialImage] },
+    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [ogImage] },
   }
 }

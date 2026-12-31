@@ -2,26 +2,18 @@ import SeasonLink from 'next/link'
 import { editorialPhotos } from '../CandyEditorialAssets'
 import type { Metadata } from 'next'
 import CandyRoom from '../CandyRoom'
+import { seasonExtraPhotos, seasonQuarters as quarters } from '@/lib/candyCatalog'
 import s from './Postcard.module.css'
 
 export const metadata: Metadata = {
   alternates: {canonical:null},
   description: "Find seasonal travel inspiration and discover destinations for your next holiday.", title: "Where to Travel by Season", robots: { index: false, follow: false } }
-const quarters = [
-  {id:'1',months:'JAN – MAR',name:'Fresh starts',line:'NEW YEAR. NEW VIEWS.',tone:'mango',ideas:[['Thailand','Explore city streets and choose coastal stays suited to your dates.'],['Sri Lanka','Consider cultural sites and a coastal escape; choose the coast for the season.'],['United Arab Emirates','Combine city sights and outdoor experiences as conditions allow.']]},
-  {id:'2',months:'APR – JUN',name:'Sun seekers',line:'LONG DAYS. BIG PLANS.',tone:'cobalt',ideas:[['Japan','Discover gardens, neighbourhoods and cultural landmarks; weather varies across the country.'],['Switzerland','Consider lakes, towns and scenic rail travel; mountain access varies by date.'],['Italy','Mix historic cities and coastal scenery, with room for local discoveries.']]},
-  {id:'3',months:'JUL – SEP',name:'Go a little wild',line:'TAKE THE SCENIC ROUTE.',tone:'lime',ideas:[['Kenya','Consider wildlife experiences and open landscapes; sightings are never guaranteed.'],['Indonesia','Explore cultural landmarks and coastal stays, checking conditions for your island.'],['Tanzania','Consider wildlife outings and nature experiences suited to your group.']]},
-  {id:'4',months:'OCT – DEC',name:'Finish in style',line:'MAKE THE YEAR COUNT.',tone:'pink',ideas:[['Vietnam','Explore food, cities and landscapes; choose regions around local weather.'],['United Arab Emirates','Mix urban attractions, cultural landmarks and outdoor activities.'],['Singapore','Enjoy a city break with food, gardens and family-friendly experiences.']]},
-] as const
 
 export default async function SeasonalEscapes({searchParams}:{searchParams:Promise<{quarter?:string|string[]}>}) {
   const params=await searchParams
   const active=quarters.find(q=>q.id===(typeof params.quarter==='string'?params.quarter.replace(/^0(?=[1-4]$)/,''):''))
   const season=active ?? quarters[0]
-  const photos: Record<string,string> = {
-    Switzerland:'/images/retro/seasons/switzerland.webp',
-    Singapore:'/images/home/hotels/marina-bay-sands.webp',
-  }
+  const photos = seasonExtraPhotos
   return <CandyRoom theme="seasons" label="Chasing Seasons">
     <div className={s.stage} data-tone={season.tone}>
       <div className={s.scene}>

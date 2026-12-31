@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import CandyRoom from '../CandyRoom'
 import CandyRoomCallback from '../CandyRoomCallback'
+import { holidayStyles as cards } from '@/lib/candyCatalog'
 import s from './HolidayMagazine.module.css'
 
 export const metadata: Metadata = {
@@ -11,63 +12,6 @@ export const metadata: Metadata = {
   title: "Tailor-Made Holidays",
   robots: { index: false, follow: false }
 }
-
-const cards = [
-  {
-    "id": "family",
-    "name": "Family holidays",
-    "headline": "TOGETHER IS BETTER.",
-    "copy": "Kid-friendly experiences, comfortable stays and fun for every generation.",
-    "places": "Singapore · Sri Lanka · Switzerland",
-    "tone": "sky",
-    "photo": "/images/destinations/asia/sri-lanka.webp"
-  },
-  {
-    "id": "couples",
-    "name": "Couples & honeymoons",
-    "headline": "JUST US TWO.",
-    "copy": "Romantic escapes, scenic stays and unforgettable moments together.",
-    "places": "Maldives · Greece · Mauritius",
-    "tone": "pink",
-    "photo": "/images/destinations/greece/greece-mykonos-hero.webp"
-  },
-  {
-    "id": "friends",
-    "name": "Friends & groups",
-    "headline": "GOOD COMPANY.",
-    "copy": "Shared adventures, lively destinations and experiences made for the gang.",
-    "places": "Thailand · Vietnam · UAE",
-    "tone": "lime",
-    "photo": "/images/destinations/asia/thailand.webp"
-  },
-  {
-    "id": "bespoke",
-    "name": "Luxury & bespoke",
-    "headline": "YOUR TRIP. YOUR RULES.",
-    "copy": "Handpicked stays, private experiences and personalised itineraries.",
-    "places": "Italy · Japan · Seychelles",
-    "tone": "lavender",
-    "photo": "/images/destinations/italy/italy-amalfi-coast.jpg"
-  },
-  {
-    "id": "solo",
-    "name": "Solo escapes",
-    "headline": "ME. MYSELF. WORLD.",
-    "copy": "Independent exploration, cultural discoveries and flexible itineraries.",
-    "places": "Japan · Vietnam · Türkiye",
-    "tone": "mango",
-    "photo": "/images/destinations/japan/atlas-autumn.webp"
-  },
-  {
-    "id": "senior",
-    "name": "Senior-friendly holidays",
-    "headline": "NO RUSH. JUST JOY.",
-    "copy": "Comfortable journeys, relaxed sightseeing and thoughtfully paced itineraries.",
-    "places": "New Zealand · Sri Lanka · Singapore",
-    "tone": "peach",
-    "photo": "/images/destinations/new-zealand/rotorua-geothermal-landscape.webp"
-  }
-]
 
 export default async function Holidays({
   searchParams
