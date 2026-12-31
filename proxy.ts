@@ -52,7 +52,7 @@ export async function proxy(request: NextRequest) {
     return new NextResponse(null, { status: 403, headers })
   }
   const nonce = api ? '' : Buffer.from(crypto.randomUUID()).toString('base64')
-  if (nonce) headers['Content-Security-Policy'] = browserPolicy(nonce)
+  if (nonce) headers['Content-Security-Policy'] = browserPolicy(nonce, { allowAnalytics: false })
   function nextResponse() {
     const forwarded = new Headers(request.headers)
     if (preview) forwarded.delete('authorization')

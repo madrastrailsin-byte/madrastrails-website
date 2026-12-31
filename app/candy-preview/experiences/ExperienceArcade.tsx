@@ -115,7 +115,7 @@ export default function ExperienceArcade({worlds}:{worlds:readonly World[]}) {
     <div className={s.grid} aria-label="Select an experience">
       {worlds.map((w,i) => <button type="button" className={s.world} data-candy-card="" data-tone={w.tone} key={w.title} aria-pressed={choice===i} aria-label={`${labels[i]} — ${subtitles[i]}`} onClick={()=>{setChoice(i);setOpened(null)}} ref={el=>{buttons.current[i]=el}}>
         <div className={s.photo}>
-          {experiencePhotos[keys[i]] ? <Image src={experiencePhotos[keys[i]]!} alt="" fill sizes="(max-width: 650px) 45vw, (max-width: 1000px) 45vw, 24vw"/> : <span className={s.photoFallback}>{w.title}</span>}
+          {experiencePhotos[keys[i]] ? <Image src={experiencePhotos[keys[i]]!} alt={`${labels[i]} travel experience — ${w.places}`} fill sizes="(max-width: 650px) 45vw, (max-width: 1000px) 45vw, 24vw"/> : <span className={s.photoFallback}>{w.title}</span>}
         </div>
         <span className={s.selection} aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
         <div className={s.label}><strong>{labels[i]}</strong><small>{subtitles[i]}</small></div>
@@ -131,7 +131,7 @@ export default function ExperienceArcade({worlds}:{worlds:readonly World[]}) {
     </div>
     {active && opened!==null && <div className={s.detailViewport} ref={scene}><section className={s.detail} data-tone={active.tone} ref={detail} tabIndex={-1} aria-label={active.title} key={active.title}>
       <div className={s.worldCinema}>
-        <div className={s.detailPhoto}>{experiencePhotos[keys[opened]] ? <Image src={experiencePhotos[keys[opened]]!} alt="" fill sizes="100vw"/> : <span className={s.photoFallback}>{active.title}</span>}</div>
+        <div className={s.detailPhoto}>{experiencePhotos[keys[opened]] ? <Image src={experiencePhotos[keys[opened]]!} alt={`${labels[opened]} travel scenery — ${active.places}`} fill sizes="100vw"/> : <span className={s.photoFallback}>{active.title}</span>}</div>
         <div className={s.worldScreenTop}>
           <span>THE MADRASTRAILS EXPERIENCE CLUB</span>
           <button type="button" className={s.close} onClick={close}>BACK TO WORLDS ×</button>

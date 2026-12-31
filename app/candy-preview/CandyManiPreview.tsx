@@ -4,7 +4,7 @@
 import { useManiInteractions } from './useManiInteractions'
 import CandyManiHeadMeasure from './CandyManiHeadMeasure'
 
-import { Suspense, useLayoutEffect, useState } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { useHydrated } from '@/components/useHydrated'
 import { createPortal } from 'react-dom'
 import dynamic from 'next/dynamic'
@@ -19,7 +19,20 @@ function Preview() {
   const pathname = usePathname()
   const params = useSearchParams()
   const hydrated = useHydrated()
-  return hydrated && (pathname === '/' || pathname === '/candy-preview') && params.get('mani') !== '0'
+  const [requested, setRequested] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.dataset.candyManiRequested === 'true'
+  )
+
+  // Defer mounting the heavy 3D mascot (~13.4 MB WebGL textures/animations) until requested.
+  // ManiTravelCompanion sets dataset.candyManiRequested='true' before dispatching launch-v5,
+  // and useManiInteractions auto-launches on mount when that flag is present.
+  useEffect(() => {
+    const onLaunch = () => setRequested(true)
+    window.addEventListener('candy-mani:launch-v5', onLaunch)
+    return () => window.removeEventListener('candy-mani:launch-v5', onLaunch)
+  }, [])
+
+  return hydrated && requested && (pathname === '/' || pathname === '/candy-preview') && params.get('mani') !== '0'
     ? <ManiStage /> : null
 }
 

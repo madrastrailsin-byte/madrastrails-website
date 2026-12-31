@@ -57,7 +57,7 @@ export default async function Holidays({
               <div className={s.photograph}>
                 <Image
                   src={card.photo}
-                  alt=""
+                  alt={`${card.name} — ${card.places}`}
                   fill
                   preload={i === 0}
                   sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 40vw"

@@ -54,7 +54,7 @@ const nextConfig = {
   },
   async headers() {
     const routeSecurityHeaders = [
-      { key: 'Content-Security-Policy', value: browserPolicy() },
+      { key: 'Content-Security-Policy', value: browserPolicy('', { allowAnalytics: false }) },
       { key: 'X-Frame-Options', value: 'DENY' },
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'Referrer-Policy', value: 'no-referrer' },

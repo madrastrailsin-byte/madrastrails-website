@@ -239,7 +239,7 @@ setExpanded('');trigger.current?.focus({preventScroll:true})}
 
   const serviceDialog = (
     <dialog id="comic-service-dialog" className={s.dialog} ref={dialog} onClose={closeDetails} onClick={e=>{if(e.target===e.currentTarget) dialog.current?.close()}} aria-labelledby="comic-detail-title">
-      {active&&<ServiceDetails active={active} onClose={()=>dialog.current?.close()}/>}
+      {active&&<ServiceDetails active={active} asHeading={standalone} onClose={()=>dialog.current?.close()}/>}
     </dialog>
   )
 
@@ -269,14 +269,16 @@ setExpanded('');trigger.current?.focus({preventScroll:true})}
 
 
 export function ServiceDetails({
- active,onClose,titleId='comic-detail-title'
+ active,onClose,titleId='comic-detail-title',asHeading=false
 }:{
  active:Service;
  onClose:()=>void;
- titleId?:string
+ titleId?:string;
+ asHeading?:boolean
 }){
+ const Heading=asHeading?'h1':'h2'
  return (<div className={s.details}>
-        <div className={s.detailHead}><p className={s.detailKicker}>MADRASTRAILS · TRAVEL SERVICES</p><h2 id={titleId}>{active.name}</h2><button type="button" className={s.close} onClick={()=>onClose()} aria-label="Close service details" autoFocus>×</button></div>
+        <div className={s.detailHead}><p className={s.detailKicker}>MADRASTRAILS · TRAVEL SERVICES</p><Heading id={titleId}>{active.name}</Heading><button type="button" className={s.close} onClick={()=>onClose()} aria-label="Close service details" autoFocus>×</button></div>
         <div className={s.detailBody}><p>{active.copy}</p><h3>What we can help with</h3><ul>{active.details.map(detail=><li key={detail}>{detail}</li>)}</ul><div className={s.prep}><b>Have this ready</b><p>{active.prep}</p></div><Link className={s.detailLink} href={routes[active.id]||
       `/contact?service=${encodeURIComponent(active.id)}`}>{routeLabels[active.id]||'Talk to us'} <span aria-hidden="true">→</span></Link></div>
       </div>)

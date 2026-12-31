@@ -3,21 +3,26 @@
 // CANDY HOMEPAGE PRIVACY V1
 import { useHydrated } from '@/components/useHydrated'
 import CandyPrivacyPlacement from './CandyPrivacyPlacement'
-import {useEffect,useState,useRef} from 'react'
-import {usePathname} from 'next/navigation'
+import { Suspense, useEffect, useState, useRef } from 'react'
+import { usePathname, useSearchParams } from 'next/navigation'
 import {
-  GA_ID,analyticsHost,disableAnalyticsKey,productionAnalytics,safeLocation
+  GA_ID,
+  analyticsHost,
+  disableAnalyticsKey,
+  productionAnalytics,
+  safeLocation,
+  trackCandy,
 } from './CandyAnalytics'
 
-type Consent='granted'|'denied'|''
+type Consent = 'granted' | 'denied' | ''
 
-const key='mt:analytics-consent'
+const key = 'mt:analytics-consent'
 
-const denied={
-  analytics_storage:'denied',
-  ad_storage:'denied',
-  ad_user_data:'denied',
-  ad_personalization:'denied'
+const denied = {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
 }
 
 function savedConsent(): Consent {
@@ -38,146 +43,202 @@ function clearAnalyticsCookies() {
   }
 }
 
-export default function CandyAnalyticsProvider(){
-  return useHydrated() ? <PrivacyChoices /> : null
+export default function CandyAnalyticsProvider() {
+  return useHydrated() ? (
+    <Suspense fallback={null}>
+      <PrivacyChoices />
+    </Suspense>
+  ) : null
 }
 
-function PrivacyChoices(){
-  const pathname=usePathname()
-  const [consent,setConsent]=useState<Consent>(savedConsent)
-  const [open,setOpen]=useState(!consent)
-  const lastPage=useRef('')
-  const initialized=useRef(false)
+function PrivacyChoices() {
+  const pathname = usePathname()
+  const searchKey = useSearchParams().toString()
+  const [consent, setConsent] = useState<Consent>(savedConsent)
+  const [open, setOpen] = useState(!consent)
+  const lastLocation = useRef('')
+  const initialized = useRef(false)
 
-  useEffect(()=>{
-    if(consent!=='granted')return
+  useEffect(() => {
+    function handleContactClick(event: MouseEvent) {
+      if (consent !== 'granted' || !(event.target instanceof Element)) return
+      const link = event.target.closest<HTMLAnchorElement>('a[href]')
+      if (!link) return
+      const href = link.getAttribute('href') || ''
+      if (href.startsWith('tel:')) trackCandy('contact_click', 'phone')
+      else if (href.startsWith('mailto:')) trackCandy('contact_click', 'email')
+      else if (/^https?:\/\/wa\.me\//i.test(href)) trackCandy('contact_click', 'whatsapp')
+    }
+    document.addEventListener('click', handleContactClick, true)
+    return () => document.removeEventListener('click', handleContactClick, true)
+  }, [consent])
 
-    if(!productionAnalytics()){
-      if(lastPage.current!==pathname){
-        console.info('[MadrasTrails Analytics — local test]','page_view',safeLocation())
-        lastPage.current=pathname
+  useEffect(() => {
+    if (consent !== 'granted') return
+
+    const currentLocation = safeLocation()
+
+    if (!productionAnalytics()) {
+      if (lastLocation.current !== currentLocation) {
+        console.info('[MadrasTrails Analytics — local test]', 'page_view', currentLocation)
+        lastLocation.current = currentLocation
       }
       return
     }
 
-    const host=analyticsHost()
+    const host = analyticsHost()
 
-    if(!initialized.current){
-      host.dataLayer=host.dataLayer||[]
-
-      host.gtag=(...args)=>{
+    if (!initialized.current) {
+      host.dataLayer = host.dataLayer || []
+      host.gtag = (...args) => {
         host.dataLayer!.push(args)
       }
 
-      host.gtag('consent','default',denied)
-      host.gtag('consent','update',{
-        ...denied,analytics_storage:'granted'
+      host.gtag('consent', 'default', denied)
+      host.gtag('consent', 'update', {
+        ...denied,
+        analytics_storage: 'granted',
       })
 
-      host.gtag('js',new Date())
-
-      host.gtag('config',GA_ID,{
-        send_page_view:false,
-        allow_google_signals:false,
-        allow_ad_personalization_signals:false,
-        page_location:safeLocation(),
-        page_referrer:''
+      host.gtag('js', new Date())
+      host.gtag('config', GA_ID, {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        page_location: currentLocation,
+        page_referrer: '',
       })
 
-      const script=document.createElement('script')
-      script.async=true
-      script.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID
+      const script = document.createElement('script')
+      script.async = true
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID
       document.head.appendChild(script)
-      initialized.current=true
+      initialized.current = true
     }
 
-    if(lastPage.current!==pathname){
-      let referrer=''
-      try{
-        referrer=lastPage.current
-          ?window.location.origin+lastPage.current
-          :document.referrer?new URL(document.referrer).origin:''
-      }catch{}
+    if (lastLocation.current !== currentLocation) {
+      let referrer = ''
+      try {
+        referrer = lastLocation.current
+          ? lastLocation.current
+          : document.referrer
+            ? new URL(document.referrer).origin
+            : ''
+      } catch {}
 
-      host.gtag?.('set',{
-        page_location:safeLocation(),
-        page_referrer:referrer
+      host.gtag?.('set', {
+        page_location: currentLocation,
+        page_referrer: referrer,
       })
 
-      host.gtag?.('event','page_view',{
-        page_location:safeLocation(),
-        page_referrer:referrer,
-        page_title:document.title
+      host.gtag?.('event', 'page_view', {
+        page_location: currentLocation,
+        page_referrer: referrer,
+        page_title: document.title,
       })
 
-      lastPage.current=pathname
+      lastLocation.current = currentLocation
     }
-  },[consent,pathname])
+  }, [consent, pathname, searchKey])
 
-  function choose(value:Consent){
-    try{
-      localStorage.setItem(key,value)
-    }catch{
+  function choose(value: Consent) {
+    try {
+      localStorage.setItem(key, value)
+    } catch {
       // Declining must also work in browsers that block storage.
-      if(value==='granted'){setConsent('denied');setOpen(false);return}
+      if (value === 'granted') {
+        setConsent('denied')
+        setOpen(false)
+        return
+      }
     }
 
-    if(value==='denied'){
-      const host=analyticsHost()
-      host[disableAnalyticsKey]=true
-
+    if (value === 'denied') {
+      const host = analyticsHost()
+      host[disableAnalyticsKey] = true
       clearAnalyticsCookies()
-
       setConsent(value)
       setOpen(false)
-
-      if(initialized.current)window.location.reload()
+      if (initialized.current) window.location.reload()
       return
     }
 
-    const host=analyticsHost()
-    host[disableAnalyticsKey]=false
-
+    const host = analyticsHost()
+    host[disableAnalyticsKey] = false
     setConsent(value)
     setOpen(false)
   }
 
-  return <aside style={{
-    position:'fixed',bottom:14,left:14,zIndex:1000,
-    maxWidth:'calc(100vw - 28px)',fontFamily:'system-ui,sans-serif'
-  }} aria-label="Analytics privacy choices">
-
-    {open?<div style={{
-      background:'#fffdf8',color:'#173f37',
-      border:'1px solid #173f37',
-      borderRadius:12,padding:16,width:310,maxWidth:'100%',
-      boxShadow:'0 4px 22px #0002'
-    }}>
-      <strong>YOUR PRIVACY. YOUR CHOICE.</strong>
-      <p style={{fontSize:13,lineHeight:1.5,margin:'10px 0'}}>
-        Optional analytics help us improve your travel experience.
-        You can accept or decline and change your preference anytime.
-      </p>
-      <div style={{display:'flex',gap:8}}>
-        {(['granted','denied'] as const).map(value=>
-          <button key={value} type="button"
-            onClick={()=>choose(value)}
-            style={{
-              flex:1,padding:10,border:'1px solid #173f37',
-              borderRadius:6,background:'#fffdf8',
-              color:'#173f37',cursor:'pointer'
-            }}>
-            {value==='granted'?'Accept analytics':'Decline'}
-          </button>
-        )}
-      </div>
-    </div>:<CandyPrivacyPlacement><button type="button" onClick={()=>setOpen(true)}
+  return (
+    <aside
       style={{
-        padding:'6px 10px',fontSize:11,
-        border:'1px solid #173f37',borderRadius:5,
-        background:'#fffdf8',color:'#173f37',cursor:'pointer'
-      }}>
-      Privacy choices
-    </button></CandyPrivacyPlacement>}
-  </aside>
+        position: 'fixed',
+        bottom: 14,
+        left: 14,
+        zIndex: 1000,
+        maxWidth: 'calc(100vw - 28px)',
+        fontFamily: 'system-ui,sans-serif',
+      }}
+      aria-label="Analytics privacy choices"
+    >
+      {open ? (
+        <div
+          style={{
+            background: '#fffdf8',
+            color: '#173f37',
+            border: '1px solid #173f37',
+            borderRadius: 12,
+            padding: 16,
+            width: 310,
+            maxWidth: '100%',
+            boxShadow: '0 4px 22px #0002',
+          }}
+        >
+          <strong>YOUR PRIVACY. YOUR CHOICE.</strong>
+          <p style={{ fontSize: 13, lineHeight: 1.5, margin: '10px 0' }}>
+            Optional analytics help us improve your travel experience.
+            You can accept or decline and change your preference anytime.
+          </p>
+          <div style={{ display: 'flex', gap: 8 }}>
+            {(['granted', 'denied'] as const).map(value => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => choose(value)}
+                style={{
+                  flex: 1,
+                  padding: 10,
+                  border: '1px solid #173f37',
+                  borderRadius: 6,
+                  background: '#fffdf8',
+                  color: '#173f37',
+                  cursor: 'pointer',
+                }}
+              >
+                {value === 'granted' ? 'Accept analytics' : 'Decline'}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <CandyPrivacyPlacement>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            style={{
+              padding: '6px 10px',
+              fontSize: 11,
+              border: '1px solid #173f37',
+              borderRadius: 5,
+              background: '#fffdf8',
+              color: '#173f37',
+              cursor: 'pointer',
+            }}
+          >
+            Privacy choices
+          </button>
+        </CandyPrivacyPlacement>
+      )}
+    </aside>
+  )
 }

@@ -56,7 +56,7 @@ export default function CandyServiceCinema(){
   return <>
     <div ref={frame} className={s.serviceCinemaFrame} data-playing={playing}>
       <div className={s.serviceCinemaScreen}>
-        {showVideo ? <video key={scene.src} ref={video} src={scene.src} poster={poster} muted playsInline loop preload="none" aria-hidden="true" onPlay={()=>setStarted(true)} onError={()=>setIndex(i=>(i+1)%scenes.length)}/> : <img key={scene.src} src={scene.kind==='photo'?scene.src:poster} alt="" decoding="async" loading="lazy"/>}
+        {showVideo ? <video key={scene.src} ref={video} src={scene.src} poster={poster} muted playsInline loop preload="none" aria-hidden="true" onPlay={()=>setStarted(true)} onError={()=>setIndex(i=>(i+1)%scenes.length)}/> : <img key={scene.src} src={scene.kind==='photo'?scene.src:poster} alt="Curated international destination and resort scenery" decoding="async" loading="lazy"/>}
       </div>
       <div className={s.serviceCinemaCaption}><span>THE GOOD STUFF</span><button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?'Play travel reel':'Pause travel reel'} disabled={reduced}>{paused?'▶':'Ⅱ'}</button></div>
     </div>
