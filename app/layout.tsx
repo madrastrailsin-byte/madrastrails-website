@@ -1,4 +1,4 @@
-import { siteOrigin, socialImage } from '@/lib/publicMetadata'
+import { siteOrigin } from '@/lib/publicMetadata'
 import ManiTravelCompanion from '@/components/ManiTravelCompanion'
 import { cookies } from 'next/headers'
 import type { Metadata, Viewport } from 'next'
@@ -72,17 +72,17 @@ export const metadata: Metadata = {
       'Curated global journeys, crafted personally. Travel like a local with MadrasTrails.',
     url: '/',
     siteName: 'MadrasTrails',
-    images: [socialImage],
+    images: [],
     locale: 'en_US',
     type: 'website',
   },
 
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'MadrasTrails — Beyond Boundaries',
     description:
       'Curated global journeys, crafted personally. Travel like a local with MadrasTrails.',
-    images: [socialImage],
+    images: [],
   },
 
   icons: {
